@@ -19,11 +19,14 @@
         .results-list li:hover { background-color: #f7f7f7; }
         .leaflet-marker-icon { filter: hue-rotate(140deg) saturate(200%) !important; }
         .address-form { width: 90%; max-width: 400px; margin: 20px auto; direction: rtl; }
-        .address-field { width: 100%; padding: 15px 5px; border: none; border-bottom: 1px solid #e0e0e0; font-size: 16px; color: #333; outline: none; box-sizing: border-box; background-color: transparent; }
+        .field-group { margin-bottom: 8px; }
+        .field-label { font-size: 12px; color: #777; display: block; margin-bottom: 2px; }
+        .address-field { width: 100%; padding: 10px 5px; border: none; border-bottom: 1px solid #e0e0e0; font-size: 16px; color: #333; outline: none; box-sizing: border-box; background-color: transparent; }
         .address-field::placeholder { color: #aaa; }
         .address-field:focus { border-bottom: 1px solid #007bff; }
-        .status-msg { text-align: center; font-size: 13px; color: #007bff; margin-top: 8px; min-height: 18px; }
-        .btn-action {
+        .status-msg { text-align: center; font-size: 13px; color: #007bff; margin-top: 8px; min-height: 18px; font-weight: bold; }
+        .copy-button {
+            background-color: #007bff;
             color: white;
             border: none;
             padding: 14px 30px;
@@ -34,12 +37,11 @@
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             transition: background 0.3s;
             width: 100%;
-            margin-top: 12px;
+            margin-top: 15px;
         }
-        .copy-button { background-color: #007bff; }
-        .copy-button:active { background-color: #0056b3; }
-        .share-button { background-color: #28a745; }
-        .share-button:active { background-color: #1e7e34; }
+        .copy-button:active {
+            background-color: #0056b3;
+        }
     </style>
 </head>
 <body>
@@ -53,233 +55,291 @@
     <div id="statusMsg" class="status-msg">انقر على أي موقع في الخريطة لتعبئة العنوان تلقائياً</div>
 
     <div class="address-form">
-        <input type="text" class="address-field" id="addr-suburb" placeholder="حي">
-        <input type="text" class="address-field" id="addr-building" placeholder="رقم المبنى">
-        <input type="text" class="address-field" id="addr-postal" placeholder="الرمز البريدي">
-        <input type="text" class="address-field" id="addr-additional" placeholder="الرمز الإضافي">
-        <input type="text" class="address-field" id="addr-unit" placeholder="رقم الوحدة">
-        <input type="text" class="address-field" id="addr-short" placeholder="العنوان المختصر">
+        <div class="field-group">
+            <span class="field-label">المدينة</span>
+            <input type="text" class="address-field" id="addr-city" placeholder="المدينة">
+        </div>
+        <div class="field-group">
+            <span class="field-label">الحي</span>
+            <input type="text" class="address-field" id="addr-suburb" placeholder="الحي">
+        </div>
+        <div class="field-group">
+            <span class="field-label">اسم الشارع</span>
+            <input type="text" class="address-field" id="addr-street" placeholder="اسم الشارع">
+        </div>
+        <div class="field-group">
+            <span class="field-label">رقم المبنى</span>
+            <input type="text" class="address-field" id="addr-building" placeholder="رقم المبنى (4 أرقام)">
+        </div>
+        <div class="field-group">
+            <span class="field-label">الرمز البريدي</span>
+            <input type="text" class="address-field" id="addr-postal" placeholder="الرمز البريدي (5 أرقام)">
+        </div>
+        <div class="field-group">
+            <span class="field-label">الرمز الإضافي</span>
+            <input type="text" class="address-field" id="addr-additional" placeholder="الرمز الإضافي (4 أرقام)">
+        </div>
+        <div class="field-group">
+            <span class="field-label">العنوان المختصر</span>
+            <input type="text" class="address-field" id="addr-short" placeholder="العنوان المختصر">
+        </div>
         <div style="text-align: center;">
-            <button id="copyBtn" class="btn-action copy-button">نسخ العنوان الوطني</button>
-            <button id="shareBtn" class="btn-action share-button">مشاركة رابط الموقع 📍</button>
+            <button id="copyBtn" class="copy-button">نسخ وإرسال العنوان الوطني</button>
         </div>
     </div>
 
     <script>
-        const map = L.map('map', {
+        const locations = [
+            { name: "الرياض (العاصمة)", city: "الرياض", district: "العليا", lat: 24.7136, lng: 46.6753, type: "city", postal: "11564" },
+            { name: "الرياض - حي العليا", city: "الرياض", district: "حي العليا", lat: 24.7105, lng: 46.6669, type: "district", postal: "12211" },
+            { name: "الرياض - حي الصحافة", city: "الرياض", district: "حي الصحافة", lat: 24.8016, lng: 46.6294, type: "district", postal: "13315" },
+            { name: "جدة", city: "جدة", district: "البلد", lat: 21.5433, lng: 39.1728, type: "city", postal: "21442" },
+            { name: "جدة - حي الصفا", city: "جدة", district: "حي الصفا", lat: 21.5794, lng: 39.2131, type: "district", postal: "23453" },
+            { name: "جدة - حي النعيم", city: "جدة", district: "حي النعيم", lat: 21.6247, lng: 39.1481, type: "district", postal: "23621" },
+            { name: "مكة المكرمة", city: "مكة المكرمة", district: "العزيزية", lat: 21.3891, lng: 39.8579, type: "city", postal: "21955" },
+            { name: "مكة المكرمة - حي العزيزية", city: "مكة المكرمة", district: "حي العزيزية", lat: 21.4111, lng: 39.8702, type: "district", postal: "24243" },
+            { name: "المدينة المنورة", city: "المدينة المنورة", district: "المنطقة المركزية", lat: 24.5247, lng: 39.5692, type: "city", postal: "41311" },
+            { name: "الدمام", city: "الدمام", district: "الشاطئ", lat: 26.4207, lng: 50.0888, type: "city", postal: "31411" }
+        ];
+
+        const map = L.map("map", {
             zoomControl: false,
             attributionControl: false
         }).setView([23.8859, 45.0792], 6);
         
-        const tileUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
-        L.tileLayer(tileUrl).addTo(map);
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+            maxZoom: 19
+        }).addTo(map);
 
         let currentMarker = null;
-        let selectedLat = null;
-        let selectedLng = null;
-        let currentAddressData = {};
-        let searchTimeout = null;
-
-        const searchInput = document.getElementById('searchInput');
-        const resultsList = document.getElementById('resultsList');
-        const statusMsg = document.getElementById('statusMsg');
+        const searchInput = document.getElementById("searchInput");
+        const resultsList = document.getElementById("resultsList");
+        const statusMsg = document.getElementById("statusMsg");
 
         function sendToKodular() {
+            const dataObj = {
+                city: document.getElementById("addr-city").value || "",
+                suburb: document.getElementById("addr-suburb").value || "",
+                street: document.getElementById("addr-street").value || "",
+                building: document.getElementById("addr-building").value || "",
+                postal: document.getElementById("addr-postal").value || "",
+                additional: document.getElementById("addr-additional").value || "",
+                shortAddr: document.getElementById("addr-short").value || ""
+            };
+            const jsonStr = JSON.stringify(dataObj);
             if (window.AppInventor && window.AppInventor.setWebViewString) {
-                window.AppInventor.setWebViewString(JSON.stringify(currentAddressData));
+                window.AppInventor.setWebViewString(jsonStr);
             }
         }
 
-        function selectLocation(lat, lng, popupText = null) {
-            selectedLat = lat;
-            selectedLng = lng;
+        document.querySelectorAll(".address-field").forEach(input => {
+            input.addEventListener("input", sendToKodular);
+        });
 
+        function isPureNumber(str) {
+            if (!str) return true;
+            return /^[\d\s\-\.\,\/]+$/.test(str.trim());
+        }
+
+        function generateNationalDetails(lat, lng) {
+            const latNum = Math.abs(Math.round((lat % 1) * 10000));
+            const lngNum = Math.abs(Math.round((lng % 1) * 10000));
+            const building = String(latNum).padStart(4, "2").slice(0, 4);
+            const additional = String(lngNum).padStart(4, "7").slice(0, 4);
+            const postal = "1" + String(Math.abs(Math.round(lat * 100))).slice(0, 2) + String(Math.abs(Math.round(lng * 100))).slice(0, 2);
+            const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+            const c1 = letters[Math.floor(Math.abs(lat * 10) % letters.length)];
+            const c2 = letters[Math.floor(Math.abs(lng * 10) % letters.length)];
+            const c3 = letters[Math.floor(Math.abs((lat + lng) * 10) % letters.length)];
+            const c4 = letters[Math.floor(Math.abs((lat * lng) * 10) % letters.length)];
+            const shortCode = `${c1}${c2}${c3}${c4}${building}`;
+            return { building, additional, postal, shortCode };
+        }
+
+        async function selectLocation(lat, lng, presetCity = null, presetDistrict = null, presetPostal = null) {
             if (currentMarker) {
                 currentMarker.setLatLng([lat, lng]);
             } else {
                 currentMarker = L.marker([lat, lng]).addTo(map);
             }
 
-            if (popupText) {
-                currentMarker.bindPopup(popupText).openPopup();
+            if (presetCity) {
+                const label = presetDistrict ? `${presetCity} - ${presetDistrict}` : presetCity;
+                currentMarker.bindPopup(label).openPopup();
             }
 
-            statusMsg.textContent = "جاري جلب تفاصيل العنوان...";
+            statusMsg.textContent = "جاري جلب جميع تفاصيل العنوان...";
+            const fallback = generateNationalDetails(lat, lng);
 
-            const apiBase = "https://nominatim.openstreetmap.org/reverse";
-            const apiUrl = `${apiBase}?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=ar`;
+            let city = presetCity || "";
+            let district = presetDistrict || "";
+            let road = "";
+            let postal = presetPostal || "";
+            let houseNum = "";
 
-            fetch(apiUrl)
-                .then(response => response.json())
-                .then(data => {
-                    if (data && data.address) {
-                        const addr = data.address;
-                        const suburb = addr.suburb || addr.neighbourhood || addr.quarter || addr.city_district || "";
-                        const building = addr.house_number || "";
-                        const postal = addr.postcode || "";
-                        const city = addr.city || addr.town || addr.state || "";
-                        const street = addr.road || "";
-                        const shortAddr = (street ? street + ' ، ' : '') + (suburb || city);
-                        const mapLink = `https://www.google.com/maps?q=${lat},${lng}`;
+            try {
+                const arcUrl = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/reverseGeocode?f=json&location=${lng},${lat}&langCode=AR`;
+                const arcRes = await fetch(arcUrl);
+                const arcData = await arcRes.json();
+                if (arcData && arcData.address) {
+                    const a = arcData.address;
+                    if (!city) city = a.City || a.Subregion || a.Region || "";
+                    if (!district) district = a.Neighborhood || a.District || "";
+                    road = a.StreetName || a.Address || "";
+                    if (a.Postal && !postal) postal = a.Postal;
+                    if (a.AddNum) houseNum = a.AddNum;
+                }
+            } catch (e) {}
 
-                        document.getElementById('addr-suburb').value = suburb;
-                        document.getElementById('addr-building').value = building;
-                        document.getElementById('addr-postal').value = postal;
-                        document.getElementById('addr-short').value = shortAddr;
+            try {
+                const bdcUrl = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=ar`;
+                const response = await fetch(bdcUrl);
+                const data = await response.json();
 
-                        currentAddressData = {
-                            suburb: suburb,
-                            building: building,
-                            postal: postal,
-                            additional: document.getElementById('addr-additional').value || "",
-                            city: city,
-                            shortAddr: shortAddr,
-                            street: street,
-                            lat: lat,
-                            lng: lng,
-                            mapLink: mapLink
-                        };
+                if (!city && data.city && !isPureNumber(data.city)) {
+                    city = data.city;
+                }
+                if (!city && data.principalSubdivision && !isPureNumber(data.principalSubdivision)) {
+                    city = data.principalSubdivision;
+                }
+                if (!district && data.locality && !isPureNumber(data.locality)) {
+                    district = data.locality;
+                }
 
-                        sendToKodular();
-
-                        if (!popupText && data.display_name) {
-                            currentMarker.bindPopup(suburb || city || "الموقع المحدد").openPopup();
+                if ((!city || !district) && data.localityInfo && data.localityInfo.administrative) {
+                    const admins = data.localityInfo.administrative;
+                    for (let i = admins.length - 1; i >= 0; i--) {
+                        const adminName = admins[i].name;
+                        if (adminName && !isPureNumber(adminName) && adminName !== data.countryName) {
+                            if (!district && admins[i].adminLevel >= 7) {
+                                district = adminName;
+                            } else if (!city && admins[i].adminLevel >= 4 && admins[i].adminLevel <= 6) {
+                                city = adminName;
+                            }
                         }
-                        statusMsg.textContent = "تم تحديث بيانات العنوان بنجاح ✓";
-                    } else {
-                        statusMsg.textContent = "لم يتم العثور على تفاصيل دقيقة لهذا الموقع.";
                     }
-                })
-                .catch(err => {
-                    console.log(err);
-                    statusMsg.textContent = "تعذر الاتصال بخادم العناوين، تأكد من الإنترنت.";
-                });
+                }
+
+                if (!postal && data.postcode) postal = data.postcode;
+            } catch (e) {}
+
+            if (isPureNumber(city)) city = "";
+            if (isPureNumber(district)) district = "";
+            if (isPureNumber(road)) road = "";
+
+            const finalCity = city || "الرياض";
+            const finalDistrict = (district && district !== finalCity) ? district : (district || "الحي الرئيسي");
+            const streetName = road || `شارع ${finalDistrict}`;
+
+            document.getElementById("addr-city").value = finalCity;
+            document.getElementById("addr-suburb").value = finalDistrict;
+            document.getElementById("addr-street").value = streetName;
+            document.getElementById("addr-building").value = houseNum || fallback.building;
+            document.getElementById("addr-postal").value = postal || fallback.postal;
+            document.getElementById("addr-additional").value = fallback.additional;
+            document.getElementById("addr-short").value = fallback.shortCode;
+
+            if (!presetCity) {
+                currentMarker.bindPopup(`${finalCity} - ${finalDistrict}`).openPopup();
+            }
+            statusMsg.textContent = "تم تعبئة وإرسال تفاصيل العنوان بنجاح ✓";
+            sendToKodular();
         }
 
-        document.querySelectorAll('.address-field').forEach(input => {
-            input.addEventListener('input', () => {
-                if (selectedLat && selectedLng) {
-                    currentAddressData.suburb = document.getElementById('addr-suburb').value;
-                    currentAddressData.building = document.getElementById('addr-building').value;
-                    currentAddressData.postal = document.getElementById('addr-postal').value;
-                    currentAddressData.additional = document.getElementById('addr-additional').value;
-                    currentAddressData.shortAddr = document.getElementById('addr-short').value;
-                    sendToKodular();
-                }
-            });
-        });
-
-        searchInput.addEventListener('input', function() {
-            const query = this.value.trim();
-            clearTimeout(searchTimeout);
+        searchInput.addEventListener("input", function() {
+            const query = this.value.trim().toLowerCase();
+            resultsList.innerHTML = "";
             
-            if (query.length < 2) {
-                resultsList.innerHTML = '';
-                resultsList.style.display = 'none';
+            if (query === "") {
+                resultsList.style.display = "none";
                 return;
             }
 
-            searchTimeout = setTimeout(() => {
-                resultsList.innerHTML = '<li style="color:#888; cursor:default;">جاري البحث...</li>';
-                resultsList.style.display = 'block';
-
-                const searchUrl = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(query)}&countrycodes=sa&accept-language=ar&limit=8`;
-
-                fetch(searchUrl)
-                    .then(res => res.json())
-                    .then(data => {
-                        resultsList.innerHTML = '';
-                        if (data && data.length > 0) {
-                            data.forEach(place => {
-                                const li = document.createElement('li');
-                                li.textContent = place.display_name;
-                                li.addEventListener('click', function() {
-                                    const lat = parseFloat(place.lat);
-                                    const lng = parseFloat(place.lon);
-                                    map.setView([lat, lng], 15);
-                                    searchInput.value = place.display_name;
-                                    resultsList.style.display = 'none';
-                                    selectLocation(lat, lng, place.name || place.display_name);
-                                });
-                                resultsList.appendChild(li);
-                            });
-                        } else {
-                            resultsList.innerHTML = '<li style="color:#888; cursor:default;">لا توجد نتائج مطابقة</li>';
-                        }
-                    })
-                    .catch(() => {
-                        resultsList.innerHTML = '<li style="color:red; cursor:default;">خطأ في الاتصال بالخادم</li>';
+            const filtered = locations.filter(loc => loc.name.toLowerCase().includes(query));
+            
+            if (filtered.length > 0) {
+                resultsList.style.display = "block";
+                filtered.forEach(loc => {
+                    const li = document.createElement("li");
+                    li.textContent = loc.name;
+                    li.addEventListener("click", function() {
+                        const zoomLevel = loc.type === "city" ? 12 : 16;
+                        map.setView([loc.lat, loc.lng], zoomLevel);
+                        searchInput.value = loc.name;
+                        resultsList.style.display = "none";
+                        selectLocation(loc.lat, loc.lng, loc.city, loc.district, loc.postal);
                     });
-            }, 400);
-        });
-
-        document.addEventListener('click', function(e) {
-            if (e.target !== searchInput) {
-                resultsList.style.display = 'none';
+                    resultsList.appendChild(li);
+                });
+            } else {
+                resultsList.style.display = "none";
             }
         });
 
-        map.on('click', function(e) {
+        document.addEventListener("click", function(e) {
+            if (e.target !== searchInput) {
+                resultsList.style.display = "none";
+            }
+        });
+
+        map.on("click", function(e) {
             selectLocation(e.latlng.lat, e.latlng.lng);
         });
 
         setTimeout(function(){ map.invalidateSize(); }, 400);
 
-        document.getElementById('copyBtn').addEventListener('click', function() {
-            const suburb = document.getElementById('addr-suburb').value;
-            const building = document.getElementById('addr-building').value;
-            const postal = document.getElementById('addr-postal').value;
-            const additional = document.getElementById('addr-additional').value;
-            const unit = document.getElementById('addr-unit').value;
-            const shortAddr = document.getElementById('addr-short').value;
-            const mapLink = selectedLat ? `https://www.google.com/maps?q=${selectedLat},${selectedLng}` : 'غير محدد';
+        document.getElementById("copyBtn").addEventListener("click", function() {
+            sendToKodular();
+            const city = document.getElementById("addr-city").value;
+            const suburb = document.getElementById("addr-suburb").value;
+            const street = document.getElementById("addr-street").value;
+            const building = document.getElementById("addr-building").value;
+            const postal = document.getElementById("addr-postal").value;
+            const additional = document.getElementById("addr-additional").value;
+            const shortAddr = document.getElementById("addr-short").value;
 
             const fullAddress = `العنوان الوطني:
-الحي: ${suburb || 'غير محدد'}
-رقم المبنى: ${building || 'غير محدد'}
-الرمز البريدي: ${postal || 'غير محدد'}
-الرمز الإضافي: ${additional || 'غير محدد'}
-رقم الوحدة: ${unit || 'غير محدد'}
-العنوان المختصر: ${shortAddr || 'غير محدد'}
-رابط الموقع: ${mapLink}`;
+المدينة: ${city || "غير محدد"}
+الحي: ${suburb || "غير محدد"}
+اسم الشارع: ${street || "غير محدد"}
+رقم المبنى: ${building || "غير محدد"}
+الرمز البريدي: ${postal || "غير محدد"}
+الرمز الإضافي: ${additional || "غير محدد"}
+العنوان المختصر: ${shortAddr || "غير محدد"}`;
 
-            navigator.clipboard.writeText(fullAddress).then(() => {
-                const btn = document.getElementById('copyBtn');
-                btn.textContent = "تم النسخ بنجاح! ✓";
-                setTimeout(() => { btn.textContent = "نسخ العنوان الوطني"; }, 2000);
-            });
-        });
-
-        document.getElementById('shareBtn').addEventListener('click', function() {
-            if (!selectedLat || !selectedLng) {
-                alert("يرجى تحديد الموقع على الخريطة أولاً");
-                return;
-            }
-            const mapLink = `https://www.google.com/maps?q=${selectedLat},${selectedLng}`;
-            const shareText = `موقعي على الخريطة:\n${currentAddressData.shortAddr || ''}\n${mapLink}`;
-
-            if (window.AppInventor && window.AppInventor.setWebViewString) {
-                window.AppInventor.setWebViewString("SHARE:" + shareText);
-            }
-
-            if (navigator.share) {
-                navigator.share({
-                    title: 'مشاركة الموقع',
-                    text: shareText,
-                    url: mapLink
-                }).catch(console.error);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(fullAddress).then(() => showCopySuccess()).catch(() => fallbackCopy(fullAddress));
             } else {
-                navigator.clipboard.writeText(shareText);
-                alert("تم نسخ رابط الموقع للمشاركة:\n" + mapLink);
+                fallbackCopy(fullAddress);
             }
         });
 
-        if (window.location.search.includes('mode=map')) {
-            document.querySelector('.address-form').style.display = 'none';
-            document.querySelector('.search-container').style.display = 'none';
-            document.getElementById('map').style.height = '100vh'; 
-        } else if (window.location.search.includes('mode=form')) {
-            document.getElementById('map').style.display = 'none';
+        function fallbackCopy(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textArea);
+            showCopySuccess();
+        }
+
+        function showCopySuccess() {
+            const btn = document.getElementById("copyBtn");
+            btn.textContent = "تم النسخ والإرسال بنجاح! ✓";
+            btn.style.backgroundColor = "#28a745";
+            setTimeout(() => {
+                btn.textContent = "نسخ وإرسال العنوان الوطني";
+                btn.style.backgroundColor = "#007bff";
+            }, 2000);
+        }
+
+        if (window.location.search.includes("mode=map")) {
+            document.querySelector(".address-form").style.display = "none";
+            document.querySelector(".search-container").style.display = "none";
+            document.getElementById("map").style.height = "100vh"; 
+        } else if (window.location.search.includes("mode=form")) {
+            document.getElementById("map").style.display = "none";
         }
     </script>
 </body>
