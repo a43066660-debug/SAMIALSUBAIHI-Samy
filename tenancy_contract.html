@@ -1,1082 +1,646 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عقد إيجار موحد - 8 صفحات</title>
-    <style>
-        @page {
-            size: A4;
-            margin: 10mm;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #eef2f5;
-            color: #1a202c;
-            direction: rtl;
-            padding: 15px;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        .a4-page {
-            width: 100%;
-            max-width: 794px;
-            min-height: 1100px;
-            margin: 0 auto 20px auto;
-            background-color: #ffffff;
-            padding: 22px 25px;
-            border: 1px solid #cbd5e1;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            position: relative;
-            page-break-after: always;
-            break-after: page;
-        }
-        .a4-page:last-child {
-            page-break-after: auto;
-            break-after: auto;
-            margin-bottom: 0;
-        }
-        @media print {
-            body {
-                background-color: #ffffff;
-                padding: 0;
-            }
-            .a4-page {
-                max-width: 100%;
-                width: 100%;
-                min-height: 275mm;
-                margin: 0;
-                padding: 0;
-                border: none;
-                box-shadow: none;
-            }
-        }
-        /* ترويسة الصفحة الأولى */
-        .header-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 8px;
-        }
-        .header-table td {
-            vertical-align: middle;
-            padding: 4px;
-        }
-        .title-box {
-            text-align: right;
-            width: 40%;
-        }
-        .title-ar {
-            font-size: 22px;
-            font-weight: bold;
-            color: #0b5a46;
-            letter-spacing: 1px;
-        }
-        .title-en {
-            font-size: 13px;
-            color: #64748b;
-            margin-top: 2px;
-        }
-        .logos-box {
-            text-align: left;
-            width: 60%;
-            direction: ltr;
-        }
-        .logo-badge {
-            display: inline-block;
-            vertical-align: middle;
-            padding: 6px 12px;
-            border-radius: 4px;
-            font-weight: bold;
-        }
-        .logo-ejar {
-            background-color: #0b5a46;
-            color: #ffffff;
-            text-align: center;
-            margin-right: 10px;
-            font-size: 13px;
-        }
-        .logo-rega {
-            border-left: 2px solid #0b5a46;
-            padding-left: 12px;
-            color: #0b5a46;
-            font-size: 14px;
-            text-align: left;
-        }
-        .logo-rega span {
-            display: block;
-            font-size: 10.5px;
-            color: #475569;
-        }
-        .sub-banner {
-            text-align: center;
-            color: #b45309;
-            font-size: 12px;
-            font-weight: bold;
-            padding: 6px 0 12px 0;
-            line-height: 1.5;
-        }
-        /* ترويسة مصغرة للصفحات 2 إلى 8 */
-        .mini-header {
-            width: 100%;
-            border-bottom: 2px solid #0b5a46;
-            padding-bottom: 6px;
-            margin-bottom: 12px;
-            font-size: 11.5px;
-            color: #0b5a46;
-            font-weight: bold;
-        }
-        .mini-header table {
-            width: 100%;
-        }
-        /* شريط عنوان القسم */
-        .section-bar {
-            width: 100%;
-            background-color: #0b5a46;
-            color: #ffffff;
-            border-collapse: collapse;
-            margin-top: 8px;
-        }
-        .section-bar td {
-            padding: 6px 10px;
-            font-size: 12.5px;
-            font-weight: bold;
-        }
-        .sec-num {
-            width: 30px;
-            text-align: center;
-            background-color: #084435;
-        }
-        .sec-ar {
-            text-align: right;
-            width: 47%;
-        }
-        .sec-en {
-            text-align: left;
-            width: 48%;
-            direction: ltr;
-        }
-        /* جداول البيانات */
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 6px;
-            table-layout: fixed;
-        }
-        .data-table th {
-            background-color: #d1deda;
-            color: #0b5a46;
-            font-size: 11px;
-            padding: 6px;
-            border: 1px solid #cbd5e1;
-            text-align: center;
-        }
-        .data-table td {
-            padding: 6px 8px;
-            font-size: 11.5px;
-            border-bottom: 1px solid #e2e8f0;
-            word-wrap: break-word;
-            vertical-align: middle;
-        }
-        .grid-table td {
-            border: 1px solid #e2e8f0;
-            text-align: center;
-        }
-        .row-shaded {
-            background-color: #e6ecea;
-        }
-        .row-white {
-            background-color: #ffffff;
-        }
-        .lbl-ar {
-            width: 18%;
-            text-align: right;
-            color: #334155;
-            font-weight: 600;
-        }
-        .val-cell {
-            width: 32%;
-            text-align: center;
-            color: #0f172a;
-            font-weight: bold;
-        }
-        .lbl-en {
-            width: 18%;
-            text-align: left;
-            color: #475569;
-            direction: ltr;
-        }
-        .full-row-ar {
-            width: 50%;
-            text-align: right;
-            color: #334155;
-        }
-        .full-row-en {
-            width: 50%;
-            text-align: left;
-            color: #475569;
-            direction: ltr;
-        }
-        /* نصوص المواد القانونية */
-        .article-box {
-            border: 1px solid #e2e8f0;
-            padding: 8px 10px;
-            margin-bottom: 6px;
-            background-color: #fafafa;
-            border-radius: 3px;
-        }
-        .article-title {
-            color: #0b5a46;
-            font-weight: bold;
-            font-size: 12px;
-            margin-bottom: 4px;
-            border-bottom: 1px dashed #cbd5e1;
-            padding-bottom: 3px;
-        }
-        .article-text {
-            font-size: 11px;
-            line-height: 1.65;
-            color: #1e293b;
-            text-align: justify;
-        }
-        /* تذييل رقم الصفحة */
-        .page-footer {
-            text-align: center;
-            margin-top: 15px;
-            padding-top: 8px;
-            font-size: 11.5px;
-            color: #475569;
-            font-weight: bold;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عقد إيجار قابل للتعديل بالكامل - Tenancy Contract</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+
+  body {
+    background-color: #d9dee2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+  }
+
+  /* Toolbar */
+  .toolbar {
+    width: 210mm;
+    max-width: 100%;
+    background: #102a43;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+  }
+
+  .toolbar span {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .toolbar button {
+    background-color: #18a88b;
+    color: #ffffff;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .toolbar button:hover {
+    background-color: #0d635d;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #ffffff;
+    padding: 12mm 12mm 10mm 12mm;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+
+  /* Editable fields */
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 3px;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    cursor: text;
+    min-height: 16px;
+    display: inline-block;
+    width: 100%;
+  }
+
+  [contenteditable="true"]:hover {
+    background-color: rgba(24, 168, 139, 0.12);
+  }
+
+  [contenteditable="true"]:focus {
+    background-color: #ffffff;
+    box-shadow: 0 0 0 1.5px #18a88b;
+    padding: 1px 4px;
+  }
+
+  /* Header Section */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .title-block {
+    text-align: center;
+    padding-top: 2px;
+  }
+
+  .title-block h1 {
+    color: #0d635d;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.2;
+  }
+
+  .title-block p {
+    color: #8f9aa3;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    margin-top: 2px;
+  }
+
+  .logos-block {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .rega-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 1.5px solid #cbd2d9;
+    padding-left: 16px;
+  }
+
+  .rega-text {
+    text-align: right;
+  }
+
+  .rega-text .en-title {
+    color: #0d635d;
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 0.95;
+  }
+
+  .rega-text .ar-sub {
+    color: #0d635d;
+    font-weight: 700;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+
+  .rega-text .en-sub {
+    color: #52606d;
+    font-size: 7px;
+    font-weight: 700;
+  }
+
+  .ejar-logo {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ejar-logo .ar {
+    color: #1f2933;
+    font-weight: 800;
+    font-size: 13.5px;
+    line-height: 1.1;
+    margin-top: 2px;
+  }
+
+  .ejar-logo .en {
+    color: #0d635d;
+    font-weight: 800;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    line-height: 1;
+  }
+
+  .notice {
+    text-align: center;
+    color: #d3683b;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  /* Section Banner */
+  .section-header {
+    background-color: #0d635d;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+
+  .section-header .num-title {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .section-header .en-title {
+    direction: ltr;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 3px;
+    table-layout: fixed;
+  }
+
+  tr {
+    border-bottom: 1.5px solid #ffffff;
+  }
+
+  tr:nth-child(odd) {
+    background-color: #f3f5f7;
+  }
+
+  tr:nth-child(even) {
+    background-color: #e6eaee;
+  }
+
+  td {
+    padding: 4.5px 8px;
+    font-size: 10.5px;
+    vertical-align: middle;
+    word-wrap: break-word;
+  }
+
+  .lbl-ar {
+    color: #52606d;
+    text-align: right;
+    width: 16%;
+    font-weight: 600;
+  }
+
+  .val {
+    color: #102a43;
+    text-align: center;
+    width: 22%;
+    font-weight: 700;
+  }
+
+  .lbl-en {
+    color: #52606d;
+    text-align: left;
+    direction: ltr;
+    width: 12%;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .full-val {
+    color: #102a43;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .rep-row {
+    background-color: #f3f5f7;
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 12px;
+    font-size: 10.5px;
+    color: #52606d;
+    font-weight: 600;
+    margin-bottom: 3px;
+    gap: 15px;
+  }
+
+  .footer {
+    margin-top: auto;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334e68;
+    padding-top: 10px;
+  }
+
+  @media print {
+    .toolbar {
+      display: none !important;
+    }
+    body {
+      background: none;
+      padding: 0;
+    }
+    .page {
+      box-shadow: none;
+      margin: 0;
+      width: 100%;
+      page-break-after: always;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+    [contenteditable="true"]:hover,
+    [contenteditable="true"]:focus {
+      background-color: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+  }
+</style>
 </head>
 <body>
 
-<!-- ==================== الصفحة 1 ==================== -->
-<div class="a4-page">
-    <table class="header-table">
-        <tr>
-            <td class="title-box">
-                <div class="title-ar">عـقــــد إيـجــــار</div>
-                <div class="title-en">TENANCY CONTRACT</div>
-            </td>
-            <td class="logos-box">
-                <div class="logo-badge logo-ejar">إيجار<br>EJAR</div>
-                <div class="logo-badge logo-rega">
-                    REGA | الهيئة العامة للعقار
-                    <span>REAL ESTATE GENERAL AUTHORITY</span>
-                </div>
-            </td>
-        </tr>
-    </table>
-
-    <div class="sub-banner">
-        يعتبر هذا العقد عقدًا موثقًا وسندًا<br>
-        تنفيذيًا بموجب قرار مجلس الوزراء رقم ( ١٣١ ) وتاريخ ١٤٣٥/٤/٣ هـ
-    </div>
-
-    <!-- 1. بيانات العقد -->
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">1</td>
-            <td class="sec-ar">بيانات العقد</td>
-            <td class="sec-en">Contract Data</td>
-        </tr>
-    </table>
-    <table class="data-table">
-        <tr class="row-white">
-            <td class="lbl-ar">رقم سجل العقد:</td>
-            <td class="val-cell">{{رقم_سجل_العقد}}</td>
-            <td class="lbl-en">Contract No.</td>
-            <td class="lbl-ar">نوع العقد:</td>
-            <td class="val-cell">{{نوع_العقد}}</td>
-            <td class="lbl-en">Contract Type</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">تاريخ إبرام العقد:</td>
-            <td class="val-cell">{{تاريخ_إبرام_العقد}}</td>
-            <td class="lbl-en">Contract Sealing Date</td>
-            <td class="lbl-ar">مكان إبرام العقد:</td>
-            <td class="val-cell">{{مكان_إبرام_العقد}}</td>
-            <td class="lbl-en">Contract Sealing Location</td>
-        </tr>
-        <tr class="row-white">
-            <td class="lbl-ar">تاريخ بداية مدة الإيجار:</td>
-            <td class="val-cell">{{تاريخ_البداية}}</td>
-            <td class="lbl-en">Tenancy Start Date</td>
-            <td class="lbl-ar">تاريخ نهاية مدة الإيجار:</td>
-            <td class="val-cell">{{تاريخ_النهاية}}</td>
-            <td class="lbl-en">Tenancy End Date</td>
-        </tr>
-    </table>
-
-    <!-- 2. بيانات المؤجر -->
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">2</td>
-            <td class="sec-ar">بيانات المؤجّر</td>
-            <td class="sec-en">Lessor Data</td>
-        </tr>
-    </table>
-    <table class="data-table">
-        <tr class="row-white">
-            <td class="lbl-ar">الاسم:</td>
-            <td class="val-cell" colspan="4">{{اسم_المؤجر}}</td>
-            <td class="lbl-en">Name</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">الجنسية:</td>
-            <td class="val-cell" colspan="2">{{جنسية_المؤجر}}</td>
-            <td class="lbl-en" colspan="3">Nationality</td>
-        </tr>
-        <tr class="row-white">
-            <td class="lbl-ar">نوع الهوية:</td>
-            <td class="val-cell">{{نوع_هوية_المؤجر}}</td>
-            <td class="lbl-en">ID Type</td>
-            <td class="lbl-ar">رقم الهوية:</td>
-            <td class="val-cell">{{رقم_هوية_المؤجر}}</td>
-            <td class="lbl-en">ID No.</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">رقم الجوال:</td>
-            <td class="val-cell" dir="ltr">{{جوال_المؤجر}}</td>
-            <td class="lbl-en">Mobile No.</td>
-            <td class="lbl-ar">البريد الإلكتروني:</td>
-            <td class="val-cell">{{بريد_المؤجر}}</td>
-            <td class="lbl-en">Email</td>
-        </tr>
-        <tr class="row-white">
-            <td class="lbl-ar">العنوان الوطني:</td>
-            <td class="val-cell" colspan="4">{{عنوان_المؤجر}}</td>
-            <td class="lbl-en">National Address</td>
-        </tr>
-    </table>
-
-    <!-- 3. بيانات ممثل المؤجر -->
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">3</td>
-            <td class="sec-ar">بيانات ممثّل المؤجّر</td>
-            <td class="sec-en">Lessor Representative Data</td>
-        </tr>
-    </table>
-    <table class="data-table">
-        <tr class="row-white">
-            <td class="full-row-ar" colspan="3">المؤجر ممثّل بنفسه.</td>
-            <td class="full-row-en" colspan="3">The lessor is represented by himself or herself.</td>
-        </tr>
-    </table>
-
-    <!-- 4. بيانات المستأجر -->
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">4</td>
-            <td class="sec-ar">بيانات المستأجر</td>
-            <td class="sec-en">Tenant Data</td>
-        </tr>
-    </table>
-    <table class="data-table">
-        <tr class="row-white">
-            <td class="lbl-ar">الاسم:</td>
-            <td class="val-cell" colspan="4">{{اسم_المستأجر}}</td>
-            <td class="lbl-en">Name</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">الجنسية:</td>
-            <td class="val-cell" colspan="2">{{جنسية_المستأجر}}</td>
-            <td class="lbl-en" colspan="3">Nationality</td>
-        </tr>
-        <tr class="row-white">
-            <td class="lbl-ar">نوع الهوية:</td>
-            <td class="val-cell">{{نوع_هوية_المستأجر}}</td>
-            <td class="lbl-en">ID Type</td>
-            <td class="lbl-ar">رقم الهوية:</td>
-            <td class="val-cell">{{رقم_هوية_المستأجر}}</td>
-            <td class="lbl-en">ID No.</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">رقم الجوال:</td>
-            <td class="val-cell" dir="ltr">{{جوال_المستأجر}}</td>
-            <td class="lbl-en">Mobile No.</td>
-            <td class="lbl-ar">البريد الإلكتروني:</td>
-            <td class="val-cell">{{بريد_المستأجر}}</td>
-            <td class="lbl-en">Email</td>
-        </tr>
-        <tr class="row-white">
-            <td class="lbl-ar">العنوان الوطني:</td>
-            <td class="val-cell" colspan="4">{{عنوان_المستأجر}}</td>
-            <td class="lbl-en">National Address</td>
-        </tr>
-    </table>
-
-    <!-- 5. بيانات ممثل المستأجر -->
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">5</td>
-            <td class="sec-ar">بيانات ممثّل المستأجر</td>
-            <td class="sec-en">Tenant Representative Data</td>
-        </tr>
-    </table>
-    <table class="data-table">
-        <tr class="row-white">
-            <td class="full-row-ar" colspan="3">المستأجر ممثّل بنفسه.</td>
-            <td class="full-row-en" colspan="3">The tenant is represented by himself or herself.</td>
-        </tr>
-    </table>
-
-    <!-- 6. بيانات منشأة الوساطة العقارية -->
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">6</td>
-            <td class="sec-ar">بيانات منشأة الوساطة العقارية</td>
-            <td class="sec-en">Brokerage Entity and Broker Data</td>
-        </tr>
-    </table>
-    <table class="data-table">
-        <tr class="row-white">
-            <td class="lbl-ar">اسم منشأة الوساطة العقارية:</td>
-            <td class="val-cell" colspan="4">{{اسم_منشأة_الوساطة}}</td>
-            <td class="lbl-en">Brokerage Entity Name</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">عنوان منشأة الوساطة العقارية:</td>
-            <td class="val-cell" colspan="4">{{عنوان_منشأة_الوساطة}}</td>
-            <td class="lbl-en">Brokerage Entity Address</td>
-        </tr>
-        <tr class="row-white">
-            <td class="lbl-ar">رقم السجل التجاري:</td>
-            <td class="val-cell">{{رقم_السجل_التجاري}}</td>
-            <td class="lbl-en">CR No.</td>
-            <td class="lbl-ar">رقم الهاتف:</td>
-            <td class="val-cell">{{هاتف_المنشأة}}</td>
-            <td class="lbl-en">Landline No.</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">رقم الفاكس:</td>
-            <td class="val-cell" colspan="4">{{فاكس_المنشأة}}</td>
-            <td class="lbl-en">Fax No.</td>
-        </tr>
-        <tr class="row-white">
-            <td class="lbl-ar">اسم الموظف:</td>
-            <td class="val-cell" colspan="4">{{اسم_الموظف}}</td>
-            <td class="lbl-en">Broker Name</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">الجنسية:</td>
-            <td class="val-cell" colspan="2">{{جنسية_الموظف}}</td>
-            <td class="lbl-en" colspan="3">Nationality</td>
-        </tr>
-    </table>
-
-    <div class="page-footer">( 1 )</div>
+<div class="toolbar">
+  <span>اضغط على أي خانة في الأقسام الثمانية لتعديلها مباشرة، ثم اضغط حفظ كـ PDF</span>
+  <button onclick="window.print()">طباعة / حفظ كـ PDF</button>
 </div>
 
-<!-- ==================== الصفحة 2 ==================== -->
-<div class="a4-page">
-    <div class="mini-header">
-        <table>
-            <tr>
-                <td style="text-align:right;">عقد إيجار موحد - رقم السجل: {{رقم_سجل_العقد}}</td>
-                <td style="text-align:left; direction:ltr;">Tenancy Contract</td>
-            </tr>
-        </table>
+<!-- PAGE 1 -->
+<div class="page">
+  <!-- Header -->
+  <div class="header">
+    <div class="title-block">
+      <h1 contenteditable="true">عــقــــد إيــجــــار</h1>
+      <p contenteditable="true">TENANCY CONTRACT</p>
     </div>
 
-    <!-- 7. بيانات مستندات الملكية -->
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">7</td>
-            <td class="sec-ar">بيانات مستندات الملكية</td>
-            <td class="sec-en">Ownership Documents Data</td>
-        </tr>
-    </table>
-    <table class="data-table">
-        <tr class="row-white">
-            <td class="lbl-ar">نوع مستند الملكية:</td>
-            <td class="val-cell">{{نوع_مستند_الملكية}}</td>
-            <td class="lbl-en">Ownership Doc Type</td>
-            <td class="lbl-ar">رقم مستند الملكية:</td>
-            <td class="val-cell">{{رقم_الصك}}</td>
-            <td class="lbl-en">Ownership Doc No.</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">تاريخ الإصدار:</td>
-            <td class="val-cell">{{تاريخ_إصدار_الصك}}</td>
-            <td class="lbl-en">Issue Date</td>
-            <td class="lbl-ar">مكان الإصدار:</td>
-            <td class="val-cell">{{مكان_إصدار_الصك}}</td>
-            <td class="lbl-en">Issue Place</td>
-        </tr>
-    </table>
+    <div class="logos-block">
+      <div class="rega-logo">
+        <svg width="40" height="40" viewBox="0 0 44 44" fill="none">
+          <polygon points="4,10 18,22 4,34" fill="#18a88b"/>
+          <polygon points="10,4 22,16 34,4" fill="#4fd1b5"/>
+          <polygon points="40,10 26,22 40,34" fill="#0d635d"/>
+          <polygon points="10,40 22,28 34,40" fill="#0d635d"/>
+          <polygon points="16,14 22,20 28,14" fill="#18a88b"/>
+          <polygon points="16,30 22,24 28,30" fill="#4fd1b5"/>
+        </svg>
+        <div class="rega-text">
+          <div class="en-title">REGA</div>
+          <div class="ar-sub">الهيئة العامة للعقار</div>
+          <div class="en-sub">REAL ESTATE GENERAL AUTHORITY</div>
+        </div>
+      </div>
 
-    <!-- 8. بيانات العقار -->
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">8</td>
-            <td class="sec-ar">بيانات العقار</td>
-            <td class="sec-en">Property Data</td>
-        </tr>
-    </table>
-    <table class="data-table">
-        <tr class="row-white">
-            <td class="lbl-ar">العنوان الوطني للعقار:</td>
-            <td class="val-cell" colspan="4">{{العنوان_الوطني_للعقار}}</td>
-            <td class="lbl-en">Property National Address</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">نوع العقار:</td>
-            <td class="val-cell">{{نوع_العقار}}</td>
-            <td class="lbl-en">Property Type</td>
-            <td class="lbl-ar">استخدام العقار:</td>
-            <td class="val-cell">{{استخدام_العقار}}</td>
-            <td class="lbl-en">Property Usage</td>
-        </tr>
-        <tr class="row-white">
-            <td class="lbl-ar">عدد الوحدات في العقار:</td>
-            <td class="val-cell">{{عدد_الوحدات}}</td>
-            <td class="lbl-en">No. of Units</td>
-            <td class="lbl-ar">عدد الطوابق:</td>
-            <td class="val-cell">{{عدد_الطوابق}}</td>
-            <td class="lbl-en">No. of Floors</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">عدد المصاعد:</td>
-            <td class="val-cell">{{عدد_المصاعد}}</td>
-            <td class="lbl-en">No. of Elevators</td>
-            <td class="lbl-ar">عدد المواقف:</td>
-            <td class="val-cell">{{عدد_المواقف}}</td>
-            <td class="lbl-en">No. of Parking Lots</td>
-        </tr>
-    </table>
+      <div class="ejar-logo">
+        <svg width="34" height="28" viewBox="0 0 40 34" fill="none">
+          <path d="M4 13L20 4L36 13V17L20 8L4 17V13Z" fill="#0d635d"/>
+          <path d="M8 19L20 12L32 19V23L20 16L8 23V19Z" fill="#18a88b"/>
+          <path d="M12 25L20 20L28 25V29L20 24L12 29V25Z" fill="#d69e2e"/>
+        </svg>
+        <div class="ar">إيجار</div>
+        <div class="en">EJAR</div>
+      </div>
+    </div>
+  </div>
 
-    <!-- 9. بيانات الوحدة الإيجارية -->
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">9</td>
-            <td class="sec-ar">بيانات الوحدة الإيجارية</td>
-            <td class="sec-en">Rental Unit Data</td>
-        </tr>
-    </table>
-    <table class="data-table">
-        <tr class="row-white">
-            <td class="lbl-ar">رقم الوحدة:</td>
-            <td class="val-cell">{{رقم_الوحدة}}</td>
-            <td class="lbl-en">Unit No.</td>
-            <td class="lbl-ar">نوع الوحدة:</td>
-            <td class="val-cell">{{نوع_الوحدة}}</td>
-            <td class="lbl-en">Unit Type</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">رقم الطابق:</td>
-            <td class="val-cell">{{رقم_الطابق}}</td>
-            <td class="lbl-en">Floor No.</td>
-            <td class="lbl-ar">مساحة الوحدة (م²):</td>
-            <td class="val-cell">{{مساحة_الوحدة}}</td>
-            <td class="lbl-en">Unit Area (m²)</td>
-        </tr>
-        <tr class="row-white">
-            <td class="lbl-ar">مؤثثة:</td>
-            <td class="val-cell">{{حالة_التأثيث}}</td>
-            <td class="lbl-en">Furnished</td>
-            <td class="lbl-ar">خزائن مطبخ مركبة:</td>
-            <td class="val-cell">{{خزائن_مطبخ}}</td>
-            <td class="lbl-en">Kitchen Cabinets</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">عدد الغرف:</td>
-            <td class="val-cell">{{عدد_الغرف}}</td>
-            <td class="lbl-en">No. of Rooms</td>
-            <td class="lbl-ar">عدد دورات المياه:</td>
-            <td class="val-cell">{{عدد_دورات_المياه}}</td>
-            <td class="lbl-en">No. of Bathrooms</td>
-        </tr>
-        <tr class="row-white">
-            <td class="lbl-ar">رقم عداد الكهرباء:</td>
-            <td class="val-cell">{{رقم_عداد_الكهرباء}}</td>
-            <td class="lbl-en">Electricity Meter No.</td>
-            <td class="lbl-ar">قراءة العداد الحالية:</td>
-            <td class="val-cell">{{قراءة_عداد_الكهرباء}}</td>
-            <td class="lbl-en">Current Reading</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">رقم عداد المياه:</td>
-            <td class="val-cell">{{رقم_عداد_المياه}}</td>
-            <td class="lbl-en">Water Meter No.</td>
-            <td class="lbl-ar">قراءة العداد الحالية:</td>
-            <td class="val-cell">{{قراءة_عداد_المياه}}</td>
-            <td class="lbl-en">Current Reading</td>
-        </tr>
-    </table>
+  <!-- Notice -->
+  <div class="notice" contenteditable="true">
+    يعتبر هذا العقد عقدًا موثقًا وسندًا<br>
+    تنفيذيًا بموجب قرار مجلس الوزراء رقم ( ١٣١ ) وتاريخ ١٤٣٥/٤/٣ هـ
+  </div>
 
-    <!-- 10. صلاحيات المستأجر -->
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">10</td>
-            <td class="sec-ar">صلاحيات المستأجر</td>
-            <td class="sec-en">Tenant Authorities</td>
-        </tr>
-    </table>
-    <table class="data-table">
-        <tr class="row-white">
-            <td class="lbl-ar">التأجير من الباطن:</td>
-            <td class="val-cell">{{التأجير_من_الباطن}}</td>
-            <td class="lbl-en">Subleasing</td>
-            <td class="lbl-ar">إجراء تعديلات أو ترميمات:</td>
-            <td class="val-cell">{{صلاحية_الترميم}}</td>
-            <td class="lbl-en">Modifications</td>
-        </tr>
-    </table>
+  <!-- Section 1: Contract Data -->
+  <div class="section-header">
+    <div class="num-title">
+      <span>1</span>
+      <span>بيانات العقد</span>
+    </div>
+    <span class="en-title">Contract Data</span>
+  </div>
+  <table>
+    <tr>
+      <td class="lbl-ar">رقم سجل العقد:</td>
+      <td class="val" dir="ltr"><div contenteditable="true">10354477965 / 1-0</div></td>
+      <td class="lbl-en">Contract No.</td>
+      <td class="lbl-ar">نوع العقد:</td>
+      <td class="val"><div contenteditable="true">جديد</div></td>
+      <td class="lbl-en">Contract Type</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">تاريخ إبرام العقد:</td>
+      <td class="val" dir="ltr"><div contenteditable="true">2026-02-02</div></td>
+      <td class="lbl-en">Contract Sealing Date</td>
+      <td class="lbl-ar">مكان إبرام العقد:</td>
+      <td class="val"><div contenteditable="true">الرياض</div></td>
+      <td class="lbl-en">Contract Sealing Location</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">تاريخ بداية مدة الإيجار:</td>
+      <td class="val" dir="ltr"><div contenteditable="true">2026-02-03</div></td>
+      <td class="lbl-en">Tenancy Start Date</td>
+      <td class="lbl-ar">تاريخ نهاية مدة الإيجار:</td>
+      <td class="val" dir="ltr"><div contenteditable="true">2027-02-01</div></td>
+      <td class="lbl-en">Tenancy End Date</td>
+    </tr>
+  </table>
 
-    <div class="page-footer">( 2 )</div>
+  <!-- Section 2: Lessor Data -->
+  <div class="section-header">
+    <div class="num-title">
+      <span>2</span>
+      <span>بيانات المؤجّر</span>
+    </div>
+    <span class="en-title">Lessor Data</span>
+  </div>
+  <table>
+    <tr>
+      <td class="lbl-ar">الاسم:</td>
+      <td class="full-val" colspan="4"><div contenteditable="true">احمد موسى بن احمد الزهراني</div></td>
+      <td class="lbl-en">Name</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">الجنسية:</td>
+      <td class="val"><div contenteditable="true">المملكة العربية السعودية</div></td>
+      <td class="lbl-en">Nationality</td>
+      <td class="lbl-ar"><div contenteditable="true"></div></td>
+      <td class="val"><div contenteditable="true"></div></td>
+      <td class="lbl-en"><div contenteditable="true"></div></td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">نوع الهوية:</td>
+      <td class="val"><div contenteditable="true">هوية وطنية</div></td>
+      <td class="lbl-en">ID Type</td>
+      <td class="lbl-ar">رقم الهوية:</td>
+      <td class="val"><div contenteditable="true">1050590023</div></td>
+      <td class="lbl-en">ID No.</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">رقم الجوال:</td>
+      <td class="val" dir="ltr"><div contenteditable="true">+966539264931</div></td>
+      <td class="lbl-en">Mobile No.</td>
+      <td class="lbl-ar">البريد الإلكتروني:</td>
+      <td class="val" dir="ltr"><div contenteditable="true">asdf512380@gmail.com</div></td>
+      <td class="lbl-en">Email</td>
+    </tr>
+  </table>
+
+  <!-- Section 3: Lessor Representative Data -->
+  <div class="section-header">
+    <div class="num-title">
+      <span>3</span>
+      <span>بيانات مُمثّل المؤجّر</span>
+    </div>
+    <span class="en-title">Lessor Representative Data</span>
+  </div>
+  <div class="rep-row">
+    <span contenteditable="true" style="text-align: right;">المؤجر ممثل بنفسه.</span>
+    <span contenteditable="true" dir="ltr" style="text-align: left;">The lessor is represented by himself or herself.</span>
+  </div>
+
+  <!-- Section 4: Tenant Data -->
+  <div class="section-header">
+    <div class="num-title">
+      <span>4</span>
+      <span>بيانات المستأجر</span>
+    </div>
+    <span class="en-title">Tenant Data</span>
+  </div>
+  <table>
+    <tr>
+      <td class="lbl-ar">الاسم:</td>
+      <td class="full-val" colspan="4"><div contenteditable="true">رامي هياش علي عطيف</div></td>
+      <td class="lbl-en">Name</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">الجنسية:</td>
+      <td class="val"><div contenteditable="true">المملكة العربية السعودية</div></td>
+      <td class="lbl-en">Nationality</td>
+      <td class="lbl-ar"><div contenteditable="true"></div></td>
+      <td class="val"><div contenteditable="true"></div></td>
+      <td class="lbl-en"><div contenteditable="true"></div></td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">نوع الهوية:</td>
+      <td class="val"><div contenteditable="true">هوية وطنية</div></td>
+      <td class="lbl-en">ID Type</td>
+      <td class="lbl-ar">رقم الهوية:</td>
+      <td class="val"><div contenteditable="true">1063544868</div></td>
+      <td class="lbl-en">ID No.</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">رقم الجوال:</td>
+      <td class="val" dir="ltr"><div contenteditable="true">+966590689288</div></td>
+      <td class="lbl-en">Mobile No.</td>
+      <td class="lbl-ar">البريد الإلكتروني:</td>
+      <td class="val" dir="ltr"><div contenteditable="true">aaaa12345@gmail.com</div></td>
+      <td class="lbl-en">Email</td>
+    </tr>
+  </table>
+
+  <!-- Section 5: Tenant Representative Data -->
+  <div class="section-header">
+    <div class="num-title">
+      <span>5</span>
+      <span>بيانات مُمثّل المستأجر</span>
+    </div>
+    <span class="en-title">Tenant Representative Data</span>
+  </div>
+  <div class="rep-row">
+    <span contenteditable="true" style="text-align: right;">المستأجر مُمثل بنفسه.</span>
+    <span contenteditable="true" dir="ltr" style="text-align: left;">The tenant is represented by himself or herself.</span>
+  </div>
+
+  <!-- Section 6: Brokerage Entity and Broker Data -->
+  <div class="section-header">
+    <div class="num-title">
+      <span>6</span>
+      <span>بيانات منشأة الوساطة العقارية</span>
+    </div>
+    <span class="en-title">Brokerage Entity and Broker Data</span>
+  </div>
+  <table>
+    <tr>
+      <td class="lbl-ar">اسم منشأة الوساطة العقارية:</td>
+      <td class="full-val" colspan="4"><div contenteditable="true">مكتب الوسم للعقارات</div></td>
+      <td class="lbl-en">Brokerage Entity Name</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">عنوان منشأة الوساطة العقارية:</td>
+      <td class="full-val" colspan="4"><div contenteditable="true"></div></td>
+      <td class="lbl-en">Brokerage Entity Address</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">رقم السجل التجاري:</td>
+      <td class="val" dir="ltr"><div contenteditable="true">4031241719</div></td>
+      <td class="lbl-en">CR No.</td>
+      <td class="lbl-ar">رقم الهاتف:</td>
+      <td class="val"><div contenteditable="true"></div></td>
+      <td class="lbl-en">Landline No.</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar"><div contenteditable="true"></div></td>
+      <td class="val"><div contenteditable="true"></div></td>
+      <td class="lbl-en"><div contenteditable="true"></div></td>
+      <td class="lbl-ar">رقم الفاكس:</td>
+      <td class="val"><div contenteditable="true"></div></td>
+      <td class="lbl-en">Fax No.</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">اسم الموظف:</td>
+      <td class="full-val" colspan="4"><div contenteditable="true">احمد موسى بن احمد الزهراني</div></td>
+      <td class="lbl-en">Broker Name</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">الجنسية:</td>
+      <td class="val"><div contenteditable="true">المملكة العربية السعودية</div></td>
+      <td class="lbl-en">Nationality</td>
+      <td class="lbl-ar"><div contenteditable="true"></div></td>
+      <td class="val"><div contenteditable="true"></div></td>
+      <td class="lbl-en"><div contenteditable="true"></div></td>
+    </tr>
+  </table>
+
+  <div class="footer" contenteditable="true">( 1 )</div>
 </div>
 
-<!-- ==================== الصفحة 3 ==================== -->
-<div class="a4-page">
-    <div class="mini-header">
-        <table>
-            <tr>
-                <td style="text-align:right;">عقد إيجار موحد - رقم السجل: {{رقم_سجل_العقد}}</td>
-                <td style="text-align:left; direction:ltr;">Tenancy Contract</td>
-            </tr>
-        </table>
+<!-- PAGE 2: Sections 7 & 8 -->
+<div class="page">
+  <!-- Section 7: Ownership Document Data -->
+  <div class="section-header">
+    <div class="num-title">
+      <span>7</span>
+      <span>بيانات مستندات الملكية</span>
     </div>
+    <span class="en-title">Ownership Document Data</span>
+  </div>
+  <table>
+    <tr>
+      <td class="lbl-ar">رقم المستند:</td>
+      <td class="val" dir="ltr"><div contenteditable="true">310114045821</div></td>
+      <td class="lbl-en">Document No.</td>
+      <td class="lbl-ar">جهة الإصدار:</td>
+      <td class="val"><div contenteditable="true">وزارة العدل</div></td>
+      <td class="lbl-en">Issuer</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">تاريخ الإصدار:</td>
+      <td class="val" dir="ltr"><div contenteditable="true">1442-02-20</div></td>
+      <td class="lbl-en">Issue Date</td>
+      <td class="lbl-ar">مكان الإصدار:</td>
+      <td class="val"><div contenteditable="true">الرياض</div></td>
+      <td class="lbl-en">Place of Issue</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">نوع مستند الملكية:</td>
+      <td class="full-val" colspan="4"><div contenteditable="true">صك ملكية الكتروني</div></td>
+      <td class="lbl-en">Title Deed Type</td>
+    </tr>
+  </table>
 
-    <!-- 11. البيانات المالية -->
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">11</td>
-            <td class="sec-ar">البيانات المالية</td>
-            <td class="sec-en">Financial Data</td>
-        </tr>
-    </table>
-    <table class="data-table">
-        <tr class="row-white">
-            <td class="lbl-ar">قيمة الإيجار السنوي:</td>
-            <td class="val-cell">{{الإيجار_السنوي}} ريال</td>
-            <td class="lbl-en">Annual Rent</td>
-            <td class="lbl-ar">دورة سداد الإيجار:</td>
-            <td class="val-cell">{{دورة_السداد}}</td>
-            <td class="lbl-en">Payment Cycle</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">عدد دفعات الإيجار:</td>
-            <td class="val-cell">{{عدد_الدفعات}}</td>
-            <td class="lbl-en">No. of Payments</td>
-            <td class="lbl-ar">قيمة الدفعة الواحدة:</td>
-            <td class="val-cell">{{قيمة_الدفعة}} ريال</td>
-            <td class="lbl-en">Installment Amount</td>
-        </tr>
-        <tr class="row-white">
-            <td class="lbl-ar">مبلغ الضمان (التأمين):</td>
-            <td class="val-cell">{{مبلغ_الضمان}} ريال</td>
-            <td class="lbl-en">Security Deposit</td>
-            <td class="lbl-ar">أجرة السعي (الوساطة):</td>
-            <td class="val-cell">{{أجرة_السعي}} ريال</td>
-            <td class="lbl-en">Brokerage Fee</td>
-        </tr>
-        <tr class="row-shaded">
-            <td class="lbl-ar">قيمة خدمات الكهرباء:</td>
-            <td class="val-cell">{{قيمة_الكهرباء}} ريال</td>
-            <td class="lbl-en">Electricity Fee</td>
-            <td class="lbl-ar">قيمة خدمات المياه:</td>
-            <td class="val-cell">{{قيمة_المياه}} ريال</td>
-            <td class="lbl-en">Water Fee</td>
-        </tr>
-        <tr class="row-white">
-            <td class="lbl-ar">إجمالي قيمة العقد:</td>
-            <td class="val-cell" colspan="4" style="color:#0b5a46; font-size:13px;">{{إجمالي_قيمة_العقد}} ريال سعودي</td>
-            <td class="lbl-en">Total Contract Value</td>
-        </tr>
-    </table>
-
-    <!-- 12. جدول سداد الدفعات -->
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">12</td>
-            <td class="sec-ar">جدول سداد الدفعات</td>
-            <td class="sec-en">Rent Payments Schedule</td>
-        </tr>
-    </table>
-    <table class="data-table grid-table">
-        <thead>
-            <tr>
-                <th style="width:10%;">رقم الدفعة<br>No.</th>
-                <th style="width:22%;">تاريخ الاستحقاق (م)<br>Due Date (G)</th>
-                <th style="width:22%;">تاريخ الاستحقاق (هـ)<br>Due Date (H)</th>
-                <th style="width:24%;">الفترة المغطاة<br>Covered Period</th>
-                <th style="width:22%;">المبلغ (ريال)<br>Amount (SAR)</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr class="row-white">
-                <td>1</td>
-                <td>{{تاريخ_الدفعة_1_م}}</td>
-                <td>{{تاريخ_الدفعة_1_هـ}}</td>
-                <td>{{فترة_الدفعة_1}}</td>
-                <td><b>{{مبلغ_الدفعة_1}}</b></td>
-            </tr>
-            <tr class="row-shaded">
-                <td>2</td>
-                <td>{{تاريخ_الدفعة_2_م}}</td>
-                <td>{{تاريخ_الدفعة_2_هـ}}</td>
-                <td>{{فترة_الدفعة_2}}</td>
-                <td><b>{{مبلغ_الدفعة_2}}</b></td>
-            </tr>
-            <tr class="row-white">
-                <td>3</td>
-                <td>{{تاريخ_الدفعة_3_م}}</td>
-                <td>{{تاريخ_الدفعة_3_هـ}}</td>
-                <td>{{فترة_الدفعة_3}}</td>
-                <td><b>{{مبلغ_الدفعة_3}}</b></td>
-            </tr>
-            <tr class="row-shaded">
-                <td>4</td>
-                <td>{{تاريخ_الدفعة_4_م}}</td>
-                <td>{{تاريخ_الدفعة_4_هـ}}</td>
-                <td>{{فترة_الدفعة_4}}</td>
-                <td><b>{{مبلغ_الدفعة_4}}</b></td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="page-footer">( 3 )</div>
-</div>
-
-<!-- ==================== الصفحة 4 ==================== -->
-<div class="a4-page">
-    <div class="mini-header">
-        <table>
-            <tr>
-                <td style="text-align:right;">عقد إيجار موحد - التزامات الأطراف</td>
-                <td style="text-align:left; direction:ltr;">Parties Obligations</td>
-            </tr>
-        </table>
+  <!-- Section 8: Property Data -->
+  <div class="section-header">
+    <div class="num-title">
+      <span>8</span>
+      <span>بيانات العقار</span>
     </div>
+    <span class="en-title">Property Data</span>
+  </div>
+  <table>
+    <tr>
+      <td class="lbl-ar">العنوان الوطني:</td>
+      <td class="full-val" colspan="4"><div contenteditable="true">الرياض - حي النرجس</div></td>
+      <td class="lbl-en">National Address</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">نوع العقار:</td>
+      <td class="val"><div contenteditable="true">عمارة سكنية</div></td>
+      <td class="lbl-en">Property Type</td>
+      <td class="lbl-ar">استخدام العقار:</td>
+      <td class="val"><div contenteditable="true">سكني</div></td>
+      <td class="lbl-en">Property Usage</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">عدد الأدوار:</td>
+      <td class="val"><div contenteditable="true">3</div></td>
+      <td class="lbl-en">Number of Floors</td>
+      <td class="lbl-ar">عدد المصاعد:</td>
+      <td class="val"><div contenteditable="true">1</div></td>
+      <td class="lbl-en">Number of Elevators</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">عدد المواقف:</td>
+      <td class="val"><div contenteditable="true">1</div></td>
+      <td class="lbl-en">Number of Parkings</td>
+      <td class="lbl-ar">عدد الوحدات:</td>
+      <td class="val"><div contenteditable="true">6</div></td>
+      <td class="lbl-en">Number of Units</td>
+    </tr>
+  </table>
 
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">13</td>
-            <td class="sec-ar">التزامات الأطراف (المواد من 1 إلى 5)</td>
-            <td class="sec-en">Parties Obligations</td>
-        </tr>
-    </table>
-
-    <div class="article-box" style="margin-top:8px;">
-        <div class="article-title">المادة الأولى: محل العقد</div>
-        <div class="article-text">
-            اتفق المؤجر والمستأجر بموجب هذا العقد على تأجير الوحدة الإيجارية الموضحة بياناتها في القسم (9) من هذا العقد، وذلك بغرض الانتفاع بها وفقاً للاستخدام المحدد في بيانات العقار، ويقر المستأجر بمعاينته للوحدة الإيجارية المعاينة التامة النافية للجهالة وقبولها بحالتها الراهنة.
-        </div>
-    </div>
-
-    <div class="article-box">
-        <div class="article-title">المادة الثانية: مدة العقد</div>
-        <div class="article-text">
-            تبدأ مدة هذا العقد من تاريخ بداية الإيجار المحدد في القسم (1) وتنتهي بنهاية تاريخ انتهاء المدة المحددة فيه، ولا يتجدد هذا العقد تلقائياً إلا باتفاق الطرفين وتوثيق عقد جديد أو مجدد عبر الشبكة الإلكترونية لخدمات الإيجار (إيجار).
-        </div>
-    </div>
-
-    <div class="article-box">
-        <div class="article-title">المادة الثالثة: الأجرة وطريقة السداد</div>
-        <div class="article-text">
-            يلتزم المستأجر بسداد إجمالي قيمة العقد الموضحة في القسم (11) وفقاً لجدول الدفعات المعتمد في القسم (12) في مواعيد استحقاقها المحددة عبر قنوات الدفع المعتمدة في الشبكة، ويُعد هذا العقد سنداً تنفيذياً لاستيفاء الأجرة المستحقة في حال تأخر المستأجر عن السداد.
-        </div>
-    </div>
-
-    <div class="article-box">
-        <div class="article-title">المادة الرابعة: استلام الوحدة الإيجارية وتسليمها</div>
-        <div class="article-text">
-            يلتزم المؤجر بتسليم الوحدة الإيجارية للمستأجر في تاريخ بداية العقد بحالة صالحة للانتفاع بها وفقاً لما هو متفق عليه، كما يلتزم المستأجر عند انتهاء العقد أو فسخه بتسليم الوحدة الإيجارية للمؤجر بالحالة التي استلمها عليها مع مراعاة الاستهلاك الطبيعي.
-        </div>
-    </div>
-
-    <div class="article-box">
-        <div class="article-title">المادة الخامسة: مبلغ الضمان</div>
-        <div class="article-text">
-            يلتزم المستأجر بدفع مبلغ الضمان المحدد في القسم (11) للمؤجر عند إبرام العقد، ويُحتفظ به لتغطية أي تلفيات أو أضرار تلحق بالوحدة الإيجارية نتيجة سوء استخدام المستأجر، ويُرد المبلغ أو ما تبقى منه للمستأجر خلال خمسة عشر (15) يوماً من تاريخ تسليم الوحدة.
-        </div>
-    </div>
-
-    <div class="page-footer">( 4 )</div>
-</div>
-
-<!-- ==================== الصفحة 5 ==================== -->
-<div class="a4-page">
-    <div class="mini-header">
-        <table>
-            <tr>
-                <td style="text-align:right;">عقد إيجار موحد - التزامات الأطراف</td>
-                <td style="text-align:left; direction:ltr;">Parties Obligations</td>
-            </tr>
-        </table>
-    </div>
-
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">13</td>
-            <td class="sec-ar">التزامات الأطراف (المواد من 6 إلى 10)</td>
-            <td class="sec-en">Parties Obligations</td>
-        </tr>
-    </table>
-
-    <div class="article-box" style="margin-top:8px;">
-        <div class="article-title">المادة السادسة: التزامات المؤجر</div>
-        <div class="article-text">
-            يلتزم المؤجر بتمكين المستأجر من الانتفاع الكامل بالوحدة الإيجارية طوال مدة العقد، وعدم التعرض له أو إعاقة انتفاعه، كما يلتزم بالقيام بأعمال الصيانة الأساسية التي يتوقف عليها بقاء العين المؤجرة وسلامتها الإنشائية.
-        </div>
-    </div>
-
-    <div class="article-box">
-        <div class="article-title">المادة السابعة: التزامات المستأجر</div>
-        <div class="article-text">
-            يلتزم المستأجر بالمحافظة على الوحدة الإيجارية ومرافقها، والالتزام بالأنظمة والتعليمات العامة والآداب، وعدم إحداث أي تغيير جوهري في الوحدة دون موافقة خطية مسبقة من المؤجر، والقيام بأعمال الصيانة التشغيلية والاستهلاكية الدورية.
-        </div>
-    </div>
-
-    <div class="article-box">
-        <div class="article-title">المادة الثامنة: مقابل استهلاك الخدمات</div>
-        <div class="article-text">
-            يلتزم المستأجر بسداد فواتير استهلاك الكهرباء والمياه والغاز وأي خدمات أخرى خاصة بالوحدة الإيجارية طوال مدة سريان العقد وحتى تاريخ إخلاء الوحدة وتسليمها للمؤجر، ما لم يتم الاتفاق على شمولها ضمن قيمة العقد.
-        </div>
-    </div>
-
-    <div class="article-box">
-        <div class="article-title">المادة التاسعة: التأجير من الباطن والتنازل</div>
-        <div class="article-text">
-            لا يحق للمستأجر تأجير الوحدة الإيجارية من الباطن أو التنازل عنها للغير كلياً أو جزئياً إلا بموافقة المؤجر الصريحة وفقاً لما هو محدد في القسم (10) الخاص بصلاحيات المستأجر.
-        </div>
-    </div>
-
-    <div class="article-box">
-        <div class="article-title">المادة العاشرة: صيانة الوحدة الإيجارية</div>
-        <div class="article-text">
-            يتحمل المؤجر تكاليف الصيانة الأساسية التي تؤثر على سلامة المبنى أو تمديداته الرئيسية، بينما يتحمل المستأجر تكاليف الصيانة التشغيلية البسيطة الناتجة عن الاستخدام اليومي المعتاد للوحدة الإيجارية.
-        </div>
-    </div>
-
-    <div class="page-footer">( 5 )</div>
-</div>
-
-<!-- ==================== الصفحة 6 ==================== -->
-<div class="a4-page">
-    <div class="mini-header">
-        <table>
-            <tr>
-                <td style="text-align:right;">عقد إيجار موحد - التزامات الأطراف</td>
-                <td style="text-align:left; direction:ltr;">Parties Obligations</td>
-            </tr>
-        </table>
-    </div>
-
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">13</td>
-            <td class="sec-ar">التزامات الأطراف (المواد من 11 إلى 15)</td>
-            <td class="sec-en">Parties Obligations</td>
-        </tr>
-    </table>
-
-    <div class="article-box" style="margin-top:8px;">
-        <div class="article-title">المادة الحادية عشرة: فسخ العقد</div>
-        <div class="article-text">
-            يحق للمؤجر طلب فسخ العقد وإخلاء الوحدة الإيجارية إذا تخلف المستأجر عن سداد الأجرة المستحقة بعد إنذاره كتابياً أو إلكترونياً ومضي خمسة عشر (15) يوماً دون سداد، أو في حال استخدام الوحدة في غير الغرض المخصص لها.
-        </div>
-    </div>
-
-    <div class="article-box">
-        <div class="article-title">المادة الثانية عشرة: انقضاء العقد والإخلاء</div>
-        <div class="article-text">
-            ينقضي العقد بانتهاء مدته المحددة ما لم يُجدد، ويلتزم المستأجر بإخلاء الوحدة الإيجارية وتسليمها للمؤجر فور انتهاء المدة، وفي حال التأخر في الإخلاء يتحمل المستأجر أجر المثل عن مدة التأخير دون الإخلال بحق المؤجر في طلب التنفيذ الجبري.
-        </div>
-    </div>
-
-    <div class="article-box">
-        <div class="article-title">المادة الثالثة عشرة: تسوية المنازعات</div>
-        <div class="article-text">
-            تُحل أي خلافات تنشأ عن تفسير أو تنفيذ هذا العقد ودياً بين الطرفين، وفي حال تعذر الحل الودي يُحال النزاع إلى الجهة القضائية المختصة أو مركز التحكيم العقاري السعودي وفقاً للأنظمة المعمول بها في المملكة العربية السعودية.
-        </div>
-    </div>
-
-    <div class="article-box">
-        <div class="article-title">المادة الرابعة عشرة: المراسلات والإشعارات</div>
-        <div class="article-text">
-            تُعد العناوين الوطنية وأرقام الجوال والبريد الإلكتروني المدونة في هذا العقد هي الوسائل الرسمية المعتمدة لتبادل الإشعارات والمراسلات بين الطرفين، وتُنتج آثارها النظامية فور إرسالها عبر الشبكة الإلكترونية.
-        </div>
-    </div>
-
-    <div class="article-box">
-        <div class="article-title">المادة الخامسة عشرة: حجية السند التنفيذي</div>
-        <div class="article-text">
-            يُعد هذا العقد الموثق في شبكة (إيجار) سنداً تنفيذياً بموجب قرار مجلس الوزراء رقم (131) وتاريخ 1435/4/3هـ، ويحق للمتضرر التقدم مباشرة إلى محكمة التنفيذ للمطالبة بالحقوق المالية أو إخلاء العقار وفق نظام التنفيذ.
-        </div>
-    </div>
-
-    <div class="page-footer">( 6 )</div>
-</div>
-
-<!-- ==================== الصفحة 7 ==================== -->
-<div class="a4-page">
-    <div class="mini-header">
-        <table>
-            <tr>
-                <td style="text-align:right;">عقد إيجار موحد - الشروط الإضافية والتوثيق</td>
-                <td style="text-align:left; direction:ltr;">Additional Terms & Authentication</td>
-            </tr>
-        </table>
-    </div>
-
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">13</td>
-            <td class="sec-ar">التزامات الأطراف (المواد من 16 إلى 18)</td>
-            <td class="sec-en">Parties Obligations</td>
-        </tr>
-    </table>
-
-    <div class="article-box" style="margin-top:8px;">
-        <div class="article-title">المادة السادسة عشرة: التعديلات على العقد</div>
-        <div class="article-text">
-            لا يُعتد بأي تعديل أو إضافة تطرأ على بنود هذا العقد بعد توثيقه إلا إذا تمت بموافقة جميع الأطراف وتوثيقها إلكترونياً عبر شبكة إيجار.
-        </div>
-    </div>
-
-    <div class="article-box">
-        <div class="article-title">المادة السابعة عشرة: نسخ العقد</div>
-        <div class="article-text">
-            حُرر هذا العقد إلكترونياً من نسخ متطابقة لكل من المؤجر والمستأجر ومنشأة الوساطة العقارية، ولكل طرف حق الوصول إلى نسخته الإلكترونية وطباعتها في أي وقت.
-        </div>
-    </div>
-
-    <div class="article-box">
-        <div class="article-title">المادة الثامنة عشرة: الشروط الإضافية</div>
-        <div class="article-text">
-            {{الشروط_الإضافية}}
-        </div>
-    </div>
-
-    <!-- 14. بيانات التوثيق والتوقيع -->
-    <table class="section-bar" style="margin-top:15px;">
-        <tr>
-            <td class="sec-num">14</td>
-            <td class="sec-ar">بيانات التوثيق والإقرار الإلكتروني</td>
-            <td class="sec-en">Electronic Authentication</td>
-        </tr>
-    </table>
-    <table class="data-table grid-table">
-        <thead>
-            <tr>
-                <th style="width:34%;">الطرف<br>Party</th>
-                <th style="width:33%;">حالة الموافقة<br>Approval Status</th>
-                <th style="width:33%;">تاريخ ووقت التوثيق<br>Authentication Timestamp</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr class="row-white">
-                <td><b>المؤجّر (Lessor)</b><br>{{اسم_المؤجر}}</td>
-                <td>{{حالة_توثيق_المؤجر}}</td>
-                <td dir="ltr">{{وقت_توثيق_المؤجر}}</td>
-            </tr>
-            <tr class="row-shaded">
-                <td><b>المستأجر (Tenant)</b><br>{{اسم_المستأجر}}</td>
-                <td>{{حالة_توثيق_المستأجر}}</td>
-                <td dir="ltr">{{وقت_توثيق_المستأجر}}</td>
-            </tr>
-            <tr class="row-white">
-                <td><b>الوسيط العقاري (Broker)</b><br>{{اسم_الموظف}}</td>
-                <td>{{حالة_توثيق_الوسيط}}</td>
-                <td dir="ltr">{{وقت_توثيق_الوسيط}}</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="page-footer">( 7 )</div>
-</div>
-
-<!-- ==================== الصفحة 8 ==================== -->
-<div class="a4-page">
-    <div class="mini-header">
-        <table>
-            <tr>
-                <td style="text-align:right;">عقد إيجار موحد - الملحق التوضيحي</td>
-                <td style="text-align:left; direction:ltr;">Explanatory Appendix</td>
-            </tr>
-        </table>
-    </div>
-
-    <table class="section-bar">
-        <tr>
-            <td class="sec-num">15</td>
-            <td class="sec-ar">الملحق التوضيحي للمصطلحات الواردة في العقد</td>
-            <td class="sec-en">Appendix</td>
-        </tr>
-    </table>
-
-    <table class="data-table grid-table" style="margin-top:8px;">
-        <thead>
-            <tr>
-                <th style="width:10%;">البند<br>Item</th>
-                <th style="width:25%;">المصطلح<br>Term</th>
-                <th style="width:65%;">التوضيح<br>Clarification</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr class="row-white">
-                <td>-</td>
-                <td><b>إيجار (Ejar)</b></td>
-                <td style="text-align:right;">الشبكة الإلكترونية لخدمات الإيجار التابعة للهيئة العامة للعقار.</td>
-            </tr>
-            <tr class="row-shaded">
-                <td>-</td>
-                <td><b>الجهة القضائية المختصة</b></td>
-                <td style="text-align:right;">مركز التحكيم العقاري السعودي أو المحكمة المختصة في أنظمة العدل بالمملكة العربية السعودية.</td>
-            </tr>
-            <tr class="row-white">
-                <td>1</td>
-                <td><b>نوع العقد</b></td>
-                <td style="text-align:right;">يوضح ما إذا كان عقد الإيجار جديداً أم مجدداً لعقد سابق.</td>
-            </tr>
-            <tr class="row-shaded">
-                <td>1</td>
-                <td><b>تاريخ إبرام العقد</b></td>
-                <td style="text-align:right;">التاريخ الفعلي لتوثيق العقد واعتماده إلكترونياً من قبل أطراف العقد.</td>
-            </tr>
-            <tr class="row-white">
-                <td>2</td>
-                <td><b>المؤجّر</b></td>
-                <td style="text-align:right;">مالك العقار أو مالك منفعة التأجير بحسب مستند الملكية الرسمي.</td>
-            </tr>
-            <tr class="row-shaded">
-                <td>4</td>
-                <td><b>المستأجر</b></td>
-                <td style="text-align:right;">الشخص ذو الصفة الطبيعية أو الاعتبارية الذي يبرم عقد الإيجار للانتفاع بالوحدة الإيجارية.</td>
-            </tr>
-            <tr class="row-white">
-                <td>6</td>
-                <td><b>الوسيط العقاري</b></td>
-                <td style="text-align:right;">المنشأة العقارية المرخصة والمعتمدة في شبكة إيجار لتسجيل وتوثيق العقود.</td>
-            </tr>
-            <tr class="row-shaded">
-                <td>11</td>
-                <td><b>مبلغ الضمان</b></td>
-                <td style="text-align:right;">مبلغ مالي يُدفع لضمان سلامة الوحدة الإيجارية ولا يدخل ضمن القيمة الإجمالية لأجرة العقد.</td>
-            </tr>
-            <tr class="row-white">
-                <td>11</td>
-                <td><b>أجرة السعي</b></td>
-                <td style="text-align:right;">المقابل المالي المستحق لمنشأة الوساطة العقارية نظير أعمال الوساطة، ولا يدخل ضمن قيمة العقد.</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div style="margin-top:25px; padding:12px; border:1px solid #0b5a46; background-color:#f0fdf4; text-align:center; font-size:11.5px; color:#0b5a46;">
-        تم إصدار هذه الوثيقة إلكترونياً ولا تحتاج إلى توقيع يدوي أو ختم ورقي.<br>
-        <b>الهيئة العامة للعقار - شبكة إيجار</b>
-    </div>
-
-    <div class="page-footer">( 8 )</div>
+  <div class="footer" contenteditable="true">( 2 )</div>
 </div>
 
 </body>
