@@ -34,6 +34,19 @@
     src: url(https://fonts.gstatic.com/s/cairo/v31/SLXgc1nY6HkvangtZmpQdkhzfH5lkSs2SgRjCAGMQ1z0hGA5W1Q.ttf) format('truetype');
   }
 
+  /* خط DIN Next LT Arabic / W23 Medium الأصلي للعقود */
+  @font-face {
+    font-family: 'EjarContractFont';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/gh/nicholas-c-dev/arabic-fonts@main/DINNextLTArabic-Medium.ttf') format('truetype'),
+         url('https://db.onlinewebfonts.com/t/3e33d8b6b6476227260b34f570d752a2.ttf') format('truetype'),
+         local('DIN Next LT W23 Medium'),
+         local('DIN Next LT Arabic Medium'),
+         url('خط العقود الإلكترونية ٢_AlFont_com_din-next-lt-w23-medium-1.ttf') format('truetype');
+  }
+
   * {
     box-sizing: border-box;
     margin: 0;
@@ -48,24 +61,34 @@
     color: #1e293b;
   }
 
-  /* لوحة التحكم العائمة لتحريك الأسطر والأقسام (تختفي عند الطباعة) */
+  /* لوحة التحكم العائمة الخارجية */
   .move-panel {
     position: sticky;
     top: 0;
     z-index: 9999;
-    width: 210mm;
-    margin: 0 auto 8px auto;
+    max-width: 98%;
+    width: 215mm;
+    margin: 0 auto 10px auto;
     background: #0f172a;
     color: #ffffff;
     padding: 8px 14px;
     border-radius: 0 0 8px 8px;
     display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .panel-row {
+    display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .panel-row.divider {
+    border-top: 1px solid #334155;
+    padding-top: 6px;
   }
   .move-panel .info {
     color: #38bdf8;
@@ -81,35 +104,70 @@
     background: #0d635d;
     color: #ffffff;
     border: none;
-    padding: 5px 10px;
+    padding: 4px 9px;
     border-radius: 4px;
     cursor: pointer;
     font-weight: 700;
-    font-size: 11.5px;
+    font-size: 11px;
   }
   .move-panel button:hover {
     background: #14968c;
   }
+  .move-panel button.page-btn {
+    background: #1d4ed8;
+  }
+  .move-panel button.page-btn:hover {
+    background: #2563eb;
+  }
+  .move-panel button.font-btn {
+    background: #7c3aed;
+  }
+  .move-panel button.font-btn:hover {
+    background: #8b5cf6;
+  }
   .move-panel button.secondary {
     background: #334155;
+  }
+  .move-panel button.export-btn {
+    background: #15803d;
+  }
+  .move-panel button.export-btn:hover {
+    background: #16a34a;
   }
   .move-panel button.print-btn {
     background: #d3683b;
   }
+  .dim-badge {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid #475569;
+  }
+
+  .workspace {
+    width: 100%;
+    overflow: auto;
+    padding: 4px 0 30px 0;
+  }
 
   .page {
     width: 210mm;
-    min-height: 297mm;
+    height: 296mm;
     background: #ffffff;
     padding: 15mm 10mm 9mm 10mm;
-    margin: 0 auto 20px auto;
+    margin: 0 auto;
     position: relative;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    transform-origin: top center;
+    overflow: hidden;
   }
 
-  /* تمييز السطر أو العنصر المحدد للتحريك */
   .movable {
     position: relative;
     transition: outline 0.1s ease;
@@ -119,7 +177,6 @@
     background-color: rgba(13, 99, 93, 0.04);
   }
 
-  /* الترويسة */
   .header {
     direction: ltr;
     display: flex;
@@ -261,6 +318,7 @@
     font-size: 12.5px;
   }
 
+  /* تطبيق خط العقود الإلكترونية DIN Next LT W23 Medium على البيانات مع إزالة التسميك الزائد */
   table.data-tbl {
     width: 100%;
     border-collapse: collapse;
@@ -269,28 +327,35 @@
   table.data-tbl tr:nth-child(odd) { background-color: #f4f6f7 !important; }
   table.data-tbl tr:nth-child(even) { background-color: #eaeff1 !important; }
   table.data-tbl td {
+    font-family: 'EjarContractFont', 'Cairo', Arial, sans-serif !important;
     padding: 5.5px 8px;
-    font-size: 10px;
+    font-size: 10.5px;
     border-bottom: 1px solid #ffffff;
     vertical-align: middle;
     line-height: 1.35;
+    font-weight: 500;
   }
 
-  .lbl-ar { color: #64748b; text-align: right; width: 18%; font-weight: 600; }
-  .val { color: #0f172a; text-align: center; width: 18%; font-weight: 800; }
-  .lbl-en { color: #64748b; text-align: left; direction: ltr; width: 14%; font-weight: 600; font-size: 9px !important; }
-  .val-wide { color: #0f172a; text-align: center; width: 68%; font-weight: 800; }
+  .lbl-ar { color: #64748b; text-align: right; width: 18%; font-weight: 500 !important; }
+  .val { color: #0f172a; text-align: center; width: 18%; font-weight: 600 !important; }
+  .lbl-en { color: #64748b; text-align: left; direction: ltr; width: 14%; font-weight: 500 !important; font-size: 9.5px !important; }
+  .val-wide { color: #0f172a; text-align: center; width: 68%; font-weight: 600 !important; }
 
   .rep-bar {
+    font-family: 'EjarContractFont', 'Cairo', Arial, sans-serif !important;
     background-color: #f4f6f7 !important;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 6.5px 14px;
-    font-size: 10.5px;
+    font-size: 11px;
     color: #475569;
-    font-weight: 600;
+    font-weight: 500;
     margin-bottom: 2px;
+  }
+  .rep-bar span {
+    font-family: 'EjarContractFont', 'Cairo', Arial, sans-serif !important;
+    font-weight: 500 !important;
   }
 
   [contenteditable="true"] {
@@ -304,7 +369,6 @@
   }
 
   .footer {
-    margin-top: 14px;
     text-align: center;
     font-size: 12px;
     font-weight: 700;
@@ -312,272 +376,321 @@
     padding-top: 6px;
   }
 
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
   @media print {
-    body { background: #ffffff; }
+    html, body {
+      width: 210mm;
+      height: 296mm;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      overflow: hidden !important;
+    }
     .move-panel { display: none !important; }
-    .page { margin: 0; box-shadow: none; width: 100%; }
+    .workspace {
+      width: 210mm !important;
+      height: 296mm !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+    .page {
+      margin: 0 !important;
+      box-shadow: none !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
     .movable.active-move { outline: none !important; background-color: transparent !important; }
     [contenteditable="true"]:focus {
       background-color: transparent !important;
     }
   }
 </style>
+<style id="embeddedCustomFontStyle"></style>
 </head>
 <body>
 
-<!-- شريط التحكم لتحريك الأسطر والأقسام (يختفي تماماً عند الطباعة) -->
-<div class="move-panel">
-  <div class="info" id="targetStatus">انقر على أي سطر أو قسم لتحديده وتحريكه</div>
-  <div class="btns">
-    <button type="button" onclick="nudge(0, -2)">▲ للأعلى</button>
-    <button type="button" onclick="nudge(0, 2)">▼ للأسفل</button>
-    <button type="button" onclick="nudge(2, 0)">► يمين</button>
-    <button type="button" onclick="nudge(-2, 0)">◄ يسار</button>
-    <button type="button" class="secondary" onclick="reorderRow(-1)">ترتيب ▲</button>
-    <button type="button" class="secondary" onclick="reorderRow(1)">ترتيب ▼</button>
-    <button type="button" class="secondary" onclick="resetMove()">إعادة</button>
-    <button type="button" class="print-btn" onclick="window.print()">طباعة</button>
+<div class="move-panel" id="controlBar">
+  <div class="panel-row">
+    <div class="info" id="targetStatus">العنصر: انقر على أي سطر لتحريكه</div>
+    <div class="btns">
+      <button type="button" onclick="nudge(0, -2)">▲ أعلى</button>
+      <button type="button" onclick="nudge(0, 2)">▼ أسفل</button>
+      <button type="button" onclick="nudge(2, 0)">► يمين</button>
+      <button type="button" onclick="nudge(-2, 0)">◄ يسار</button>
+      <button type="button" class="secondary" onclick="reorderRow(-1)">ترتيب ▲</button>
+      <button type="button" class="secondary" onclick="reorderRow(1)">ترتيب ▼</button>
+      <button type="button" class="secondary" onclick="resetMove()">إعادة السطر</button>
+    </div>
+  </div>
+
+  <div class="panel-row divider">
+    <div class="btns">
+      <span class="dim-badge" id="pageDimsLabel">حجم الصفحة: 100% عرض × 100% طول</span>
+      <input type="file" id="fontFileInput" accept=".ttf,.otf,.woff,.woff2,font/ttf,application/x-font-ttf,application/octet-stream,*/*" style="display:none" onchange="loadLocalFont(event)">
+      <button type="button" class="font-btn" onclick="document.getElementById('fontFileInput').click()">تحميل ملف الخط (.ttf)</button>
+    </div>
+    <div class="btns">
+      <button type="button" class="page-btn" onclick="resizePage(0.03, 0)">توسيع العرض ↔+</button>
+      <button type="button" class="page-btn" onclick="resizePage(-0.03, 0)">تضييق العرض ↔-</button>
+      <button type="button" class="page-btn" onclick="resizePage(0, 0.03)">تطويل الصفحة ↕+</button>
+      <button type="button" class="page-btn" onclick="resizePage(0, -0.03)">تقصير الصفحة ↕-</button>
+      <button type="button" class="secondary" onclick="resetPageSize()">إعادة المقاس</button>
+      <button type="button" class="export-btn" onclick="exportEditedHTML()">تصدير التعديلات (HTML)</button>
+      <button type="button" class="print-btn" onclick="prepareAndPrint()">طباعة / تصدير PDF</button>
+    </div>
   </div>
 </div>
 
-<div class="page">
-  <div class="header movable" data-title="الترويسة والشعارات">
-    <div class="logos-block">
-      <div class="ejar-box movable" data-title="شعار إيجار">
-        <svg width="46" height="44" viewBox="0 0 44 40" fill="none">
-          <polygon points="8,3 34,9 34,15 8,9" fill="#94a3b8"/>
-          <polygon points="8,11 34,17 34,23 8,17" fill="#14b8a6"/>
-          <polygon points="8,19 34,25 34,31 8,25" fill="#062b38"/>
-          <rect x="8" y="33" width="26" height="3" fill="#14b8a6"/>
-        </svg>
-        <span class="ar" contenteditable="true">إيجار</span>
-        <span class="en" contenteditable="true">EJAR</span>
-      </div>
+<div class="workspace" id="workspaceArea">
+  <div class="page" id="contractPage">
+    <div class="header movable" data-title="الترويسة والشعارات">
+      <div class="logos-block">
+        <div class="ejar-box movable" data-title="شعار إيجار">
+          <svg width="46" height="44" viewBox="0 0 44 40" fill="none">
+            <polygon points="8,3 34,9 34,15 8,9" fill="#94a3b8"/>
+            <polygon points="8,11 34,17 34,23 8,17" fill="#14b8a6"/>
+            <polygon points="8,19 34,25 34,31 8,25" fill="#062b38"/>
+            <rect x="8" y="33" width="26" height="3" fill="#14b8a6"/>
+          </svg>
+          <span class="ar" contenteditable="true">إيجار</span>
+          <span class="en" contenteditable="true">EJAR</span>
+        </div>
 
-      <div class="rega-box movable" data-title="شعار REGA">
-        <svg width="62" height="62" viewBox="0 0 56 56" fill="none">
-          <polygon points="28,4 32,14 24,14" fill="#14b8a6"/>
-          <polygon points="15,8 25,15 21,20" fill="#14b8a6"/>
-          <polygon points="41,8 35,20 31,15" fill="#14b8a6"/>
-          <polygon points="10,18 22,19 20,24" fill="#14b8a6"/>
-          <polygon points="46,18 36,24 34,19" fill="#14b8a6"/>
-          <polygon points="22,22 34,22 32,26 24,26" fill="#0d635d"/>
-          <polygon points="23,28 33,28 31,32 25,32" fill="#0d635d"/>
-          <polygon points="24,34 32,34 30,38 26,38" fill="#0d635d"/>
-          <polygon points="12,30 18,30 28,44 28,51" fill="#062b38"/>
-          <polygon points="44,30 38,30 28,44 28,51" fill="#062b38"/>
-        </svg>
-        <div class="rega-text">
-          <span class="en-main" contenteditable="true">REGA</span>
-          <span class="ar-sub" contenteditable="true">الهيئة العامة للعقار</span>
-          <span class="en-sub" contenteditable="true">REAL ESTATE GENERAL AUTHORITY</span>
+        <div class="rega-box movable" data-title="شعار REGA">
+          <svg width="62" height="62" viewBox="0 0 56 56" fill="none">
+            <polygon points="28,4 32,14 24,14" fill="#14b8a6"/>
+            <polygon points="15,8 25,15 21,20" fill="#14b8a6"/>
+            <polygon points="41,8 35,20 31,15" fill="#14b8a6"/>
+            <polygon points="10,18 22,19 20,24" fill="#14b8a6"/>
+            <polygon points="46,18 36,24 34,19" fill="#14b8a6"/>
+            <polygon points="22,22 34,22 32,26 24,26" fill="#0d635d"/>
+            <polygon points="23,28 33,28 31,32 25,32" fill="#0d635d"/>
+            <polygon points="24,34 32,34 30,38 26,38" fill="#0d635d"/>
+            <polygon points="12,30 18,30 28,44 28,51" fill="#062b38"/>
+            <polygon points="44,30 38,30 28,44 28,51" fill="#062b38"/>
+          </svg>
+          <div class="rega-text">
+            <span class="en-main" contenteditable="true">REGA</span>
+            <span class="ar-sub" contenteditable="true">الهيئة العامة للعقار</span>
+            <span class="en-sub" contenteditable="true">REAL ESTATE GENERAL AUTHORITY</span>
+          </div>
         </div>
       </div>
+
+      <div class="title-block movable" data-title="عنوان عقد إيجار">
+        <h1 contenteditable="true">عـقـــــد إيجـــــار</h1>
+        <p contenteditable="true">TENANCY CONTRACT</p>
+      </div>
     </div>
 
-    <div class="title-block movable" data-title="عنوان عقد إيجار">
-      <h1 contenteditable="true">عـقـــــد إيجـــــار</h1>
-      <p contenteditable="true">TENANCY CONTRACT</p>
+    <div class="notice-wrap movable" data-title="النص التنفيذي">
+      <div class="notice" contenteditable="true">
+        <div>يعتبر هذا العقد عقدًا موثقًا وسندًا</div>
+        <div class="line2">تنفيذيًا بموجب قرار مجلس الوزراء رقم ( ١٣١ ) وتاريخ ١٤٣٥/٤/٣ هـ</div>
+      </div>
     </div>
-  </div>
 
-  <div class="notice-wrap movable" data-title="النص التنفيذي">
-    <div class="notice" contenteditable="true">
-      <div>يعتبر هذا العقد عقدًا موثقًا وسندًا</div>
-      <div class="line2">تنفيذيًا بموجب قرار مجلس الوزراء رقم ( ١٣١ ) وتاريخ ١٤٣٥/٤/٣ هـ</div>
+    <div class="sec-banner movable" data-title="شريط 1: بيانات العقد">
+      <div class="right">
+        <span class="num" contenteditable="true">1</span>
+        <span contenteditable="true">بيانات العقد</span>
+      </div>
+      <div class="left" contenteditable="true">Contract Data</div>
     </div>
-  </div>
+    <table class="data-tbl">
+      <tr class="movable" data-title="سطر: رقم العقد ونوعه">
+        <td class="lbl-ar" contenteditable="true">رقم سجل العقد:</td>
+        <td class="val" dir="ltr" contenteditable="true">10354477965 / 1-0</td>
+        <td class="lbl-en" contenteditable="true">Contract No.</td>
+        <td class="lbl-ar" contenteditable="true">نوع العقد:</td>
+        <td class="val" contenteditable="true">جديد</td>
+        <td class="lbl-en" contenteditable="true">Contract Type</td>
+      </tr>
+      <tr class="movable" data-title="سطر: تاريخ ومكان الإبرام">
+        <td class="lbl-ar" contenteditable="true">تاريخ إبرام العقد:</td>
+        <td class="val" dir="ltr" contenteditable="true">2026-03-03</td>
+        <td class="lbl-en" contenteditable="true">Contract Sealing Date</td>
+        <td class="lbl-ar" contenteditable="true">مكان إبرام العقد:</td>
+        <td class="val" contenteditable="true">الرياض</td>
+        <td class="lbl-en" contenteditable="true">Contract Sealing<br>Location</td>
+      </tr>
+      <tr class="movable" data-title="سطر: بداية ونهاية الإيجار">
+        <td class="lbl-ar" contenteditable="true">تاريخ بداية مدة الإيجار:</td>
+        <td class="val" dir="ltr" contenteditable="true">2025-11-01</td>
+        <td class="lbl-en" contenteditable="true">Tenancy Start Date</td>
+        <td class="lbl-ar" contenteditable="true">تاريخ نهاية مدة الإيجار:</td>
+        <td class="val" dir="ltr" contenteditable="true">2026-10-31</td>
+        <td class="lbl-en" contenteditable="true">Tenancy End Date</td>
+      </tr>
+    </table>
 
-  <div class="sec-banner movable" data-title="شريط 1: بيانات العقد">
-    <div class="right">
-      <span class="num" contenteditable="true">1</span>
-      <span contenteditable="true">بيانات العقد</span>
+    <div class="sec-banner movable" data-title="شريط 2: بيانات المؤجر">
+      <div class="right">
+        <span class="num" contenteditable="true">2</span>
+        <span contenteditable="true">بيانات المؤجّر</span>
+      </div>
+      <div class="left" contenteditable="true">Lessor Data</div>
     </div>
-    <div class="left" contenteditable="true">Contract Data</div>
-  </div>
-  <table class="data-tbl">
-    <tr class="movable" data-title="سطر: رقم العقد ونوعه">
-      <td class="lbl-ar" contenteditable="true">رقم سجل العقد:</td>
-      <td class="val" dir="ltr" contenteditable="true">10354477965 / 1-0</td>
-      <td class="lbl-en" contenteditable="true">Contract No.</td>
-      <td class="lbl-ar" contenteditable="true">نوع العقد:</td>
-      <td class="val" contenteditable="true">جديد</td>
-      <td class="lbl-en" contenteditable="true">Contract Type</td>
-    </tr>
-    <tr class="movable" data-title="سطر: تاريخ ومكان الإبرام">
-      <td class="lbl-ar" contenteditable="true">تاريخ إبرام العقد:</td>
-      <td class="val" dir="ltr" contenteditable="true">2026-03-03</td>
-      <td class="lbl-en" contenteditable="true">Contract Sealing Date</td>
-      <td class="lbl-ar" contenteditable="true">مكان إبرام العقد:</td>
-      <td class="val" contenteditable="true">الرياض</td>
-      <td class="lbl-en" contenteditable="true">Contract Sealing<br>Location</td>
-    </tr>
-    <tr class="movable" data-title="سطر: بداية ونهاية الإيجار">
-      <td class="lbl-ar" contenteditable="true">تاريخ بداية مدة الإيجار:</td>
-      <td class="val" dir="ltr" contenteditable="true">2025-11-01</td>
-      <td class="lbl-en" contenteditable="true">Tenancy Start Date</td>
-      <td class="lbl-ar" contenteditable="true">تاريخ نهاية مدة الإيجار:</td>
-      <td class="val" dir="ltr" contenteditable="true">2026-10-31</td>
-      <td class="lbl-en" contenteditable="true">Tenancy End Date</td>
-    </tr>
-  </table>
+    <table class="data-tbl">
+      <tr class="movable" data-title="سطر: اسم المؤجر">
+        <td class="lbl-ar" contenteditable="true">الاسم:</td>
+        <td class="val-wide" colspan="4" contenteditable="true">احمد موسى بن احمد الزهراني</td>
+        <td class="lbl-en" contenteditable="true">Name</td>
+      </tr>
+      <tr class="movable" data-title="سطر: جنسية المؤجر">
+        <td class="lbl-ar" contenteditable="true">الجنسية:</td>
+        <td class="val" contenteditable="true">المملكة العربية<br>السعودية</td>
+        <td class="lbl-en" contenteditable="true">Nationality</td>
+        <td class="lbl-ar" contenteditable="true"></td>
+        <td class="val" contenteditable="true"></td>
+        <td class="lbl-en" contenteditable="true"></td>
+      </tr>
+      <tr class="movable" data-title="سطر: هوية المؤجر">
+        <td class="lbl-ar" contenteditable="true">نوع الهوية:</td>
+        <td class="val" contenteditable="true">هوية وطنية</td>
+        <td class="lbl-en" contenteditable="true">ID Type</td>
+        <td class="lbl-ar" contenteditable="true">رقم الهوية:</td>
+        <td class="val" dir="ltr" contenteditable="true">1050590023</td>
+        <td class="lbl-en" contenteditable="true">ID No.</td>
+      </tr>
+      <tr class="movable" data-title="سطر: جوال وبريد المؤجر">
+        <td class="lbl-ar" contenteditable="true">رقم الجوال:</td>
+        <td class="val" dir="ltr" contenteditable="true">+966539264931</td>
+        <td class="lbl-en" contenteditable="true">Mobile No.</td>
+        <td class="lbl-ar" contenteditable="true">البريد الإلكتروني:</td>
+        <td class="val" dir="ltr" contenteditable="true">asdf512380@gmail.co<br>m</td>
+        <td class="lbl-en" contenteditable="true">Email</td>
+      </tr>
+    </table>
 
-  <div class="sec-banner movable" data-title="شريط 2: بيانات المؤجر">
-    <div class="right">
-      <span class="num" contenteditable="true">2</span>
-      <span contenteditable="true">بيانات المؤجّر</span>
+    <div class="sec-banner movable" data-title="شريط 3: ممثل المؤجر">
+      <div class="right">
+        <span class="num" contenteditable="true">3</span>
+        <span contenteditable="true">بيانات مُمثِّل المؤجّر</span>
+      </div>
+      <div class="left" contenteditable="true">Lessor Representative Data</div>
     </div>
-    <div class="left" contenteditable="true">Lessor Data</div>
-  </div>
-  <table class="data-tbl">
-    <tr class="movable" data-title="سطر: اسم المؤجر">
-      <td class="lbl-ar" contenteditable="true">الاسم:</td>
-      <td class="val-wide" colspan="4" contenteditable="true">احمد موسى بن احمد الزهراني</td>
-      <td class="lbl-en" contenteditable="true">Name</td>
-    </tr>
-    <tr class="movable" data-title="سطر: جنسية المؤجر">
-      <td class="lbl-ar" contenteditable="true">الجنسية:</td>
-      <td class="val" contenteditable="true">المملكة العربية<br>السعودية</td>
-      <td class="lbl-en" contenteditable="true">Nationality</td>
-      <td class="lbl-ar" contenteditable="true"></td>
-      <td class="val" contenteditable="true"></td>
-      <td class="lbl-en" contenteditable="true"></td>
-    </tr>
-    <tr class="movable" data-title="سطر: هوية المؤجر">
-      <td class="lbl-ar" contenteditable="true">نوع الهوية:</td>
-      <td class="val" contenteditable="true">هوية وطنية</td>
-      <td class="lbl-en" contenteditable="true">ID Type</td>
-      <td class="lbl-ar" contenteditable="true">رقم الهوية:</td>
-      <td class="val" dir="ltr" contenteditable="true">1050590023</td>
-      <td class="lbl-en" contenteditable="true">ID No.</td>
-    </tr>
-    <tr class="movable" data-title="سطر: جوال وبريد المؤجر">
-      <td class="lbl-ar" contenteditable="true">رقم الجوال:</td>
-      <td class="val" dir="ltr" contenteditable="true">+966539264931</td>
-      <td class="lbl-en" contenteditable="true">Mobile No.</td>
-      <td class="lbl-ar" contenteditable="true">البريد الإلكتروني:</td>
-      <td class="val" dir="ltr" contenteditable="true">asdf512380@gmail.co<br>m</td>
-      <td class="lbl-en" contenteditable="true">Email</td>
-    </tr>
-  </table>
-
-  <div class="sec-banner movable" data-title="شريط 3: ممثل المؤجر">
-    <div class="right">
-      <span class="num" contenteditable="true">3</span>
-      <span contenteditable="true">بيانات مُمثِّل المؤجّر</span>
+    <div class="rep-bar movable" data-title="سطر: تمثيل المؤجر">
+      <span contenteditable="true">المؤجّر ممثِّل بنفسه.</span>
+      <span dir="ltr" contenteditable="true">The lessor is represented by himself or herself.</span>
     </div>
-    <div class="left" contenteditable="true">Lessor Representative Data</div>
-  </div>
-  <div class="rep-bar movable" data-title="سطر: تمثيل المؤجر">
-    <span contenteditable="true">المؤجّر ممثِّل بنفسه.</span>
-    <span dir="ltr" contenteditable="true">The lessor is represented by himself or herself.</span>
-  </div>
 
-  <div class="sec-banner movable" data-title="شريط 4: بيانات المستأجر">
-    <div class="right">
-      <span class="num" contenteditable="true">4</span>
-      <span contenteditable="true">بيانات المستأجر</span>
+    <div class="sec-banner movable" data-title="شريط 4: بيانات المستأجر">
+      <div class="right">
+        <span class="num" contenteditable="true">4</span>
+        <span contenteditable="true">بيانات المستأجر</span>
+      </div>
+      <div class="left" contenteditable="true">Tenant Data</div>
     </div>
-    <div class="left" contenteditable="true">Tenant Data</div>
-  </div>
-  <table class="data-tbl">
-    <tr class="movable" data-title="سطر: اسم المستأجر">
-      <td class="lbl-ar" contenteditable="true">الاسم:</td>
-      <td class="val-wide" colspan="4" contenteditable="true">رامي هباش علي عطيف</td>
-      <td class="lbl-en" contenteditable="true">Name</td>
-    </tr>
-    <tr class="movable" data-title="سطر: جنسية المستأجر">
-      <td class="lbl-ar" contenteditable="true">الجنسية:</td>
-      <td class="val" contenteditable="true">المملكة العربية<br>السعودية</td>
-      <td class="lbl-en" contenteditable="true">Nationality</td>
-      <td class="lbl-ar" contenteditable="true"></td>
-      <td class="val" contenteditable="true"></td>
-      <td class="lbl-en" contenteditable="true"></td>
-    </tr>
-    <tr class="movable" data-title="سطر: هوية المستأجر">
-      <td class="lbl-ar" contenteditable="true">نوع الهوية:</td>
-      <td class="val" contenteditable="true">هوية وطنية</td>
-      <td class="lbl-en" contenteditable="true">ID Type</td>
-      <td class="lbl-ar" contenteditable="true">رقم الهوية:</td>
-      <td class="val" dir="ltr" contenteditable="true">1063544868</td>
-      <td class="lbl-en" contenteditable="true">ID No.</td>
-    </tr>
-    <tr class="movable" data-title="سطر: جوال وبريد المستأجر">
-      <td class="lbl-ar" contenteditable="true">رقم الجوال:</td>
-      <td class="val" dir="ltr" contenteditable="true">+966590689288</td>
-      <td class="lbl-en" contenteditable="true">Mobile No.</td>
-      <td class="lbl-ar" contenteditable="true">البريد الإلكتروني:</td>
-      <td class="val" dir="ltr" contenteditable="true">aaaa12345@gmail.co<br>m</td>
-      <td class="lbl-en" contenteditable="true">Email</td>
-    </tr>
-  </table>
+    <table class="data-tbl">
+      <tr class="movable" data-title="سطر: اسم المستأجر">
+        <td class="lbl-ar" contenteditable="true">الاسم:</td>
+        <td class="val-wide" colspan="4" contenteditable="true">رامي هباش علي عطيف</td>
+        <td class="lbl-en" contenteditable="true">Name</td>
+      </tr>
+      <tr class="movable" data-title="سطر: جنسية المستأجر">
+        <td class="lbl-ar" contenteditable="true">الجنسية:</td>
+        <td class="val" contenteditable="true">المملكة العربية<br>السعودية</td>
+        <td class="lbl-en" contenteditable="true">Nationality</td>
+        <td class="lbl-ar" contenteditable="true"></td>
+        <td class="val" contenteditable="true"></td>
+        <td class="lbl-en" contenteditable="true"></td>
+      </tr>
+      <tr class="movable" data-title="سطر: هوية المستأجر">
+        <td class="lbl-ar" contenteditable="true">نوع الهوية:</td>
+        <td class="val" contenteditable="true">هوية وطنية</td>
+        <td class="lbl-en" contenteditable="true">ID Type</td>
+        <td class="lbl-ar" contenteditable="true">رقم الهوية:</td>
+        <td class="val" dir="ltr" contenteditable="true">1063544868</td>
+        <td class="lbl-en" contenteditable="true">ID No.</td>
+      </tr>
+      <tr class="movable" data-title="سطر: جوال وبريد المستأجر">
+        <td class="lbl-ar" contenteditable="true">رقم الجوال:</td>
+        <td class="val" dir="ltr" contenteditable="true">+966590689288</td>
+        <td class="lbl-en" contenteditable="true">Mobile No.</td>
+        <td class="lbl-ar" contenteditable="true">البريد الإلكتروني:</td>
+        <td class="val" dir="ltr" contenteditable="true">aaaa12345@gmail.co<br>m</td>
+        <td class="lbl-en" contenteditable="true">Email</td>
+      </tr>
+    </table>
 
-  <div class="sec-banner movable" data-title="شريط 5: ممثل المستأجر">
-    <div class="right">
-      <span class="num" contenteditable="true">5</span>
-      <span contenteditable="true">بيانات مُمثِّل المستأجر</span>
+    <div class="sec-banner movable" data-title="شريط 5: ممثل المستأجر">
+      <div class="right">
+        <span class="num" contenteditable="true">5</span>
+        <span contenteditable="true">بيانات مُمثِّل المستأجر</span>
+      </div>
+      <div class="left" contenteditable="true">Tenant Representative Data</div>
     </div>
-    <div class="left" contenteditable="true">Tenant Representative Data</div>
-  </div>
-  <div class="rep-bar movable" data-title="سطر: تمثيل المستأجر">
-    <span contenteditable="true">المستأجر مُمثِّل بنفسه.</span>
-    <span dir="ltr" contenteditable="true">The tenant is represented by himself or herself.</span>
-  </div>
-
-  <div class="sec-banner movable" data-title="شريط 6: منشأة الوساطة">
-    <div class="right">
-      <span class="num" contenteditable="true">6</span>
-      <span contenteditable="true">بيانات منشأة الوساطة العقارية</span>
+    <div class="rep-bar movable" data-title="سطر: تمثيل المستأجر">
+      <span contenteditable="true">المستأجر مُمثِّل بنفسه.</span>
+      <span dir="ltr" contenteditable="true">The tenant is represented by himself or herself.</span>
     </div>
-    <div class="left" contenteditable="true">Brokerage Entity and Broker Data</div>
-  </div>
-  <table class="data-tbl">
-    <tr class="movable" data-title="سطر: اسم منشأة الوساطة">
-      <td class="lbl-ar" contenteditable="true">اسم منشأة الوساطة العقارية:</td>
-      <td class="val-wide" colspan="4" contenteditable="true">مكتب الوسم للعقارات</td>
-      <td class="lbl-en" contenteditable="true">Brokerage Entity Name</td>
-    </tr>
-    <tr class="movable" data-title="سطر: عنوان منشأة الوساطة">
-      <td class="lbl-ar" contenteditable="true">عنوان منشأة الوساطة العقارية:</td>
-      <td class="val-wide" colspan="4" contenteditable="true"></td>
-      <td class="lbl-en" contenteditable="true">Brokerage Entity Address</td>
-    </tr>
-    <tr class="movable" data-title="سطر: السجل التجاري والهاتف">
-      <td class="lbl-ar" contenteditable="true">رقم السجل التجاري:</td>
-      <td class="val" dir="ltr" contenteditable="true">4031241719</td>
-      <td class="lbl-en" contenteditable="true">CR No.</td>
-      <td class="lbl-ar" contenteditable="true">رقم الهاتف:</td>
-      <td class="val" dir="ltr" contenteditable="true"></td>
-      <td class="lbl-en" contenteditable="true">Landline No.</td>
-    </tr>
-    <tr class="movable" data-title="سطر: رقم الفاكس">
-      <td class="lbl-ar" contenteditable="true"></td>
-      <td class="val" contenteditable="true"></td>
-      <td class="lbl-en" contenteditable="true"></td>
-      <td class="lbl-ar" contenteditable="true">رقم الفاكس:</td>
-      <td class="val" dir="ltr" contenteditable="true"></td>
-      <td class="lbl-en" contenteditable="true">Fax No.</td>
-    </tr>
-    <tr class="movable" data-title="سطر: اسم الموظف">
-      <td class="lbl-ar" contenteditable="true">اسم الموظف:</td>
-      <td class="val-wide" colspan="4" contenteditable="true">احمد موسى بن احمد الزهراني</td>
-      <td class="lbl-en" contenteditable="true">Broker Name</td>
-    </tr>
-    <tr class="movable" data-title="سطر: جنسية الموظف">
-      <td class="lbl-ar" contenteditable="true">الجنسية:</td>
-      <td class="val" contenteditable="true">المملكة العربية<br>السعودية</td>
-      <td class="lbl-en" contenteditable="true">Nationality</td>
-      <td class="lbl-ar" contenteditable="true"></td>
-      <td class="val" contenteditable="true"></td>
-      <td class="lbl-en" contenteditable="true"></td>
-    </tr>
-  </table>
 
-  <div class="footer movable" data-title="رقم الصفحة" contenteditable="true">( 1 )</div>
+    <div class="sec-banner movable" data-title="شريط 6: منشأة الوساطة">
+      <div class="right">
+        <span class="num" contenteditable="true">6</span>
+        <span contenteditable="true">بيانات منشأة الوساطة العقارية</span>
+      </div>
+      <div class="left" contenteditable="true">Brokerage Entity and Broker Data</div>
+    </div>
+    <table class="data-tbl">
+      <tr class="movable" data-title="سطر: اسم منشأة الوساطة">
+        <td class="lbl-ar" contenteditable="true">اسم منشأة الوساطة العقارية:</td>
+        <td class="val-wide" colspan="4" contenteditable="true">مكتب الوسم للعقارات</td>
+        <td class="lbl-en" contenteditable="true">Brokerage Entity Name</td>
+      </tr>
+      <tr class="movable" data-title="سطر: عنوان منشأة الوساطة">
+        <td class="lbl-ar" contenteditable="true">عنوان منشأة الوساطة العقارية:</td>
+        <td class="val-wide" colspan="4" contenteditable="true"></td>
+        <td class="lbl-en" contenteditable="true">Brokerage Entity Address</td>
+      </tr>
+      <tr class="movable" data-title="سطر: السجل التجاري والهاتف">
+        <td class="lbl-ar" contenteditable="true">رقم السجل التجاري:</td>
+        <td class="val" dir="ltr" contenteditable="true">4031241719</td>
+        <td class="lbl-en" contenteditable="true">CR No.</td>
+        <td class="lbl-ar" contenteditable="true">رقم الهاتف:</td>
+        <td class="val" dir="ltr" contenteditable="true"></td>
+        <td class="lbl-en" contenteditable="true">Landline No.</td>
+      </tr>
+      <tr class="movable" data-title="سطر: رقم الفاكس">
+        <td class="lbl-ar" contenteditable="true"></td>
+        <td class="val" contenteditable="true"></td>
+        <td class="lbl-en" contenteditable="true"></td>
+        <td class="lbl-ar" contenteditable="true">رقم الفاكس:</td>
+        <td class="val" dir="ltr" contenteditable="true"></td>
+        <td class="lbl-en" contenteditable="true">Fax No.</td>
+      </tr>
+      <tr class="movable" data-title="سطر: اسم الموظف">
+        <td class="lbl-ar" contenteditable="true">اسم الموظف:</td>
+        <td class="val-wide" colspan="4" contenteditable="true">احمد موسى بن احمد الزهراني</td>
+        <td class="lbl-en" contenteditable="true">Broker Name</td>
+      </tr>
+      <tr class="movable" data-title="سطر: جنسية الموظف">
+        <td class="lbl-ar" contenteditable="true">الجنسية:</td>
+        <td class="val" contenteditable="true">المملكة العربية<br>السعودية</td>
+        <td class="lbl-en" contenteditable="true">Nationality</td>
+        <td class="lbl-ar" contenteditable="true"></td>
+        <td class="val" contenteditable="true"></td>
+        <td class="lbl-en" contenteditable="true"></td>
+      </tr>
+    </table>
+
+    <div class="footer movable" data-title="رقم الصفحة" contenteditable="true">( 1 )</div>
+  </div>
 </div>
+
+<style id="dynamicPrintStyle"></style>
 
 <script>
   let selectedEl = null;
+  let scaleX = 1.0;
+  let scaleY = 1.0;
 
   document.addEventListener('click', function(e) {
     if (e.target.closest('.move-panel')) return;
@@ -617,6 +730,119 @@
     selectedEl.setAttribute('data-x', 0);
     selectedEl.setAttribute('data-y', 0);
     selectedEl.style.transform = '';
+  }
+
+  function applyPageDimensions() {
+    const page = document.getElementById('contractPage');
+    const ws = document.getElementById('workspaceArea');
+    const newWidth = +(210 * scaleX).toFixed(2);
+    const newHeight = +(296 * scaleY).toFixed(2);
+
+    page.style.width = '210mm';
+    page.style.height = '296mm';
+    page.style.transform = `scale(${scaleX}, ${scaleY})`;
+    ws.style.minHeight = (newHeight + 10) + 'mm';
+
+    document.getElementById('pageDimsLabel').textContent =
+      `حجم الصفحة: ${Math.round(scaleX * 100)}% عرض × ${Math.round(scaleY * 100)}% طول`;
+
+    document.getElementById('dynamicPrintStyle').textContent =
+      `@media print {
+        @page { size: A4 portrait; margin: 0; }
+        html, body, .workspace {
+          width: 210mm !important;
+          height: 296mm !important;
+          overflow: hidden !important;
+        }
+        .page {
+          width: 210mm !important;
+          height: 296mm !important;
+          transform: scale(${scaleX}, ${scaleY}) !important;
+          transform-origin: top center !important;
+        }
+      }`;
+  }
+
+  function resizePage(dx, dy) {
+    scaleX = Math.max(0.5, Math.min(1.6, +(scaleX + dx).toFixed(2)));
+    scaleY = Math.max(0.5, Math.min(1.6, +(scaleY + dy).toFixed(2)));
+    applyPageDimensions();
+  }
+
+  function resetPageSize() {
+    scaleX = 1.0;
+    scaleY = 1.0;
+    applyPageDimensions();
+  }
+
+  /* تحميل ملف الخط من جهازك ودمجه كـ Base64 وتطبيقه فوراً */
+  function loadLocalFont(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      let dataUrl = e.target.result;
+      if (dataUrl.startsWith('data:application/octet-stream')) {
+        dataUrl = dataUrl.replace('data:application/octet-stream', 'data:font/ttf');
+      }
+      document.getElementById('embeddedCustomFontStyle').textContent = `
+        @font-face {
+          font-family: 'UserUploadedFont';
+          src: url('${dataUrl}');
+          font-weight: 100 900;
+          font-style: normal;
+        }
+        table.data-tbl td,
+        table.data-tbl td *,
+        .rep-bar,
+        .rep-bar span {
+          font-family: 'UserUploadedFont', 'EjarContractFont', sans-serif !important;
+          font-weight: normal !important;
+        }
+      `;
+      document.getElementById('targetStatus').textContent = '✓ تم تفعيل الخط بنجاح: ' + file.name;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function prepareAndPrint() {
+    document.querySelectorAll('.movable').forEach(el => el.classList.remove('active-move'));
+    window.print();
+  }
+
+  function exportEditedHTML() {
+    document.querySelectorAll('.movable').forEach(el => el.classList.remove('active-move'));
+    const clone = document.documentElement.cloneNode(true);
+    const bar = clone.querySelector('#controlBar');
+    if (bar) bar.remove();
+    const scripts = clone.querySelectorAll('script');
+    scripts.forEach(s => s.remove());
+    clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    const ws = clone.querySelector('#workspaceArea');
+    if (ws) {
+      ws.style.padding = '0';
+      ws.style.overflow = 'hidden';
+      ws.style.height = '296mm';
+    }
+    const pg = clone.querySelector('#contractPage');
+    if (pg) {
+      pg.style.boxShadow = 'none';
+    }
+    const bodyEl = clone.querySelector('body');
+    if (bodyEl) {
+      bodyEl.style.backgroundColor = '#ffffff';
+    }
+
+    const finalHTML = '<!DOCTYPE html>\n' + clone.outerHTML;
+    const blob = new Blob([finalHTML], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'tenancy_contract_exported.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   }
 </script>
 
