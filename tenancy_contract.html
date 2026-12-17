@@ -20,6 +20,8 @@
             color: #1a202c;
             direction: rtl;
             padding: 15px;
+            user-select: none;
+            -webkit-user-select: none;
         }
         .a4-page {
             width: 100%;
@@ -53,20 +55,6 @@
                 border: none;
                 box-shadow: none;
             }
-            .edit-bar {
-                display: none !important;
-            }
-        }
-        /* شريط أدوات التعديل السريع (يختفي عند الطباعة والـ PDF) */
-        .edit-bar {
-            max-width: 794px;
-            margin: 0 auto 15px auto;
-            background: #0b5a46;
-            color: #fff;
-            padding: 10px 15px;
-            border-radius: 6px;
-            font-size: 13px;
-            text-align: center;
         }
         /* ترويسة الصفحة الأولى */
         .header-table {
@@ -264,22 +252,12 @@
             color: #475569;
             font-weight: bold;
         }
-        /* تمييز الحقول القابلة للتعديل المباشر */
-        [contenteditable="true"]:hover {
-            background-color: #fef9c3;
-            outline: 1px dashed #ca8a04;
-            cursor: text;
-        }
     </style>
 </head>
 <body>
 
-<div class="edit-bar">
-    ملاحظة: يمكنك الضغط على أي نص أو خانة للتعديل المباشر، أو استبدال العلامات {{...}} برمجياً من التطبيق.
-</div>
-
 <!-- ==================== الصفحة 1 ==================== -->
-<div class="a4-page" contenteditable="true">
+<div class="a4-page">
     <table class="header-table">
         <tr>
             <td class="title-box">
@@ -498,7 +476,7 @@
 </div>
 
 <!-- ==================== الصفحة 2 ==================== -->
-<div class="a4-page" contenteditable="true">
+<div class="a4-page">
     <div class="mini-header">
         <table>
             <tr>
@@ -657,7 +635,7 @@
 </div>
 
 <!-- ==================== الصفحة 3 ==================== -->
-<div class="a4-page" contenteditable="true">
+<div class="a4-page">
     <div class="mini-header">
         <table>
             <tr>
@@ -769,7 +747,7 @@
 </div>
 
 <!-- ==================== الصفحة 4 ==================== -->
-<div class="a4-page" contenteditable="true">
+<div class="a4-page">
     <div class="mini-header">
         <table>
             <tr>
@@ -826,7 +804,7 @@
 </div>
 
 <!-- ==================== الصفحة 5 ==================== -->
-<div class="a4-page" contenteditable="true">
+<div class="a4-page">
     <div class="mini-header">
         <table>
             <tr>
@@ -883,7 +861,7 @@
 </div>
 
 <!-- ==================== الصفحة 6 ==================== -->
-<div class="a4-page" contenteditable="true">
+<div class="a4-page">
     <div class="mini-header">
         <table>
             <tr>
@@ -940,7 +918,7 @@
 </div>
 
 <!-- ==================== الصفحة 7 ==================== -->
-<div class="a4-page" contenteditable="true">
+<div class="a4-page">
     <div class="mini-header">
         <table>
             <tr>
@@ -1018,7 +996,7 @@
 </div>
 
 <!-- ==================== الصفحة 8 ==================== -->
-<div class="a4-page" contenteditable="true">
+<div class="a4-page">
     <div class="mini-header">
         <table>
             <tr>
