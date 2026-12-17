@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عقد إيجار - Tenancy Contract</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: Arial, Tahoma, sans-serif;
+    font-family: 'Cairo', Arial, sans-serif;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -45,40 +47,25 @@
   }
 
   .title-block { text-align: center; }
-  .title-block h1 { color: #0d635d; font-size: 24px; font-weight: 800; letter-spacing: 1px; }
-  .title-block p { color: #94a3b8; font-size: 11.5px; font-weight: 600; margin-top: 2px; }
+  .title-block h1 { color: #0d635d; font-size: 23px; font-weight: 800; letter-spacing: 1px; }
+  .title-block p { color: #94a3b8; font-size: 11.5px; font-weight: 600; }
 
   .logos-block { display: flex; align-items: center; gap: 12px; }
-  .logo-item {
-    cursor: pointer;
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-  .logo-item img {
-    max-height: 55px;
-    width: auto;
-    display: block;
-    object-fit: contain;
-  }
-  .rega-wrapper {
-    border-left: 1px solid #cbd5e1;
-    padding-left: 12px;
-  }
+  .rega-box { display: flex; align-items: center; gap: 8px; border-left: 1px solid #cbd5e1; padding-left: 12px; }
+  .rega-text .en-main { color: #0d635d; font-weight: 800; font-size: 21px; line-height: 1; }
+  .rega-text .ar-sub { color: #0d635d; font-weight: 700; font-size: 10.5px; }
+  .rega-text .en-sub { color: #64748b; font-size: 6.8px; font-weight: 700; }
+  .ejar-box { text-align: center; }
+  .ejar-box .ar { color: #1e293b; font-weight: 800; font-size: 13px; }
+  .ejar-box .en { color: #0d635d; font-weight: 700; font-size: 10px; }
 
   .notice {
     text-align: center;
     color: #d3683b;
     font-size: 11px;
     font-weight: 700;
-    line-height: 1.5;
+    line-height: 1.45;
     margin-bottom: 8px;
-  }
-
-  [contenteditable="true"]:focus {
-    outline: 1.5px dashed #0d635d;
-    background-color: #ecfdf5 !important;
-    border-radius: 3px;
   }
 
   .sec-banner {
@@ -169,6 +156,11 @@
   .c-term { width: 22%; text-align: center; font-weight: 700; color: #0f172a; background-color: #f8fafc !important; }
   .c-desc { width: 70%; text-align: right; color: #1e293b; }
 
+  [contenteditable="true"]:focus {
+    outline: 1.5px dashed #0d635d;
+    background-color: #ecfdf5 !important;
+  }
+
   .footer {
     margin-top: auto;
     text-align: center;
@@ -185,6 +177,7 @@
 </head>
 <body>
 
+<!-- ==================== PAGE 1 ==================== -->
 <div class="page">
   <div class="header">
     <div class="title-block">
@@ -194,13 +187,13 @@
 
     <div class="logos-block">
       <div class="logo-item rega-wrapper" title="اضغط لتغيير شعار الهيئة">
-        <img id="img-rega" src="rega_logo.png" alt="الهيئة العامة للعقار" onclick="document.getElementById('upload-rega').click()">
-        <input type="file" id="upload-rega" accept="image/*" style="display:none" onchange="changeLogo(this, 'img-rega')">
+        <img id="img-rega" src="rega_logo.png" alt="الهيئة العامة للعقار" onclick="document.getElementById( upload-rega ).click()">
+        <input type="file" id="upload-rega" accept="image/*" style="display:none" onchange="changeLogo(this,  img-rega )">
       </div>
 
       <div class="logo-item" title="اضغط لتغيير شعار إيجار">
-        <img id="img-ejar" src="ejar_logo.png" alt="إيجار" onclick="document.getElementById('upload-ejar').click()">
-        <input type="file" id="upload-ejar" accept="image/*" style="display:none" onchange="changeLogo(this, 'img-ejar')">
+        <img id="img-ejar" src="ejar_logo.png" alt="إيجار" onclick="document.getElementById( upload-ejar ).click()">
+        <input type="file" id="upload-ejar" accept="image/*" style="display:none" onchange="changeLogo(this,  img-ejar )">
       </div>
     </div>
   </div>
@@ -296,8 +289,6 @@
   </table>
   <div class="footer">( 1 )</div>
 </div>
-</script>
- 
 <!-- ==================== PAGE 2 ==================== -->
 <div class="page">
   <table class="data-tbl">
