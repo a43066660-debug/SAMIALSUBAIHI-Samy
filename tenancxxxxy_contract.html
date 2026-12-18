@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-<title>محرر الصور والمستندات - تفعيل فوري للخطوط</title>
+<title>محرر الصور والمستندات - متوافق مع Kodular</title>
 <style>
   * {
     box-sizing: border-box;
@@ -186,6 +186,7 @@
     background-color: #ffffff;
   }
 
+  /* مقبض التكبير والتصغير */
   .resize-handle {
     width: 22px;
     height: 22px;
@@ -344,7 +345,7 @@
     <span class="save-indicator" id="saveStatus">✓ محفوظ</span>
   </div>
 
-  <button type="button" class="green" onclick="exportFinalImage()">💾 حفظ</button>
+  <button type="button" class="green" id="exportBtn" onclick="exportFinalImage()">💾 حفظ</button>
 </div>
 
 <!-- منطقة عرض الصورة -->
@@ -354,7 +355,7 @@
       <div class="placeholder-msg" id="placeholderMsg">
         <div style="font-size:36px;">🖼️</div>
         <div style="font-size:14px; font-weight:700; color:#334155;">اضغط على "📁 صورة" بالأعلى</div>
-        <div style="font-size:11px;">يتم حفظ آخر عمل والخطوط وتطبيقها فوراً على النصوص</div>
+        <div style="font-size:11px;">متوافق مع Kodular والمتصفح مع حفظ تلقائي لآخر عمل والخطوط</div>
       </div>
       <img id="bgImage" class="bg-doc" style="display:none;">
     </div>
@@ -406,7 +407,7 @@
   </div>
 </div>
 
-<!-- نافذة الطبقات والخطوط المنبثقة -->
+<!-- نافذة الطبقات والخطوط المحفوظة -->
 <div class="drawer-modal" id="drawerModal" onclick="if(event.target===this) toggleDrawer()">
   <div class="drawer-content">
     <div class="drawer-header">
@@ -418,7 +419,7 @@
       <button type="button" class="danger" style="flex:1;" onclick="clearLastWork()">🗑️ مسح العمل الحالي والبدء من جديد</button>
     </div>
 
-    <strong style="font-size:12px; color:#cbd5e1;">الخطوط المحفوظة في المتصفح:</strong>
+    <strong style="font-size:12px; color:#cbd5e1;">الخطوط المحفوظة:</strong>
     <div class="layers-list" id="savedFontsManagerList"></div>
 
     <strong style="font-size:12px; color:#cbd5e1; margin-top:6px;">العناصر المضافة على الصورة:</strong>
@@ -446,7 +447,6 @@
   let activeFontFamily = 'inherit';
   let saveTimeout = null;
 
-  // قاعدة البيانات لحفظ الخطوط + حفظ آخر عمل تلقائياً
   const DB_NAME = 'MobileDocEditorDB_v3';
   const FONTS_STORE = 'fontsStore';
   const WORK_STORE = 'lastWorkStore';
@@ -471,7 +471,6 @@
     };
   }
 
-  // تسجيل الخط مباشرة في محرك المتصفح (FontFace API) لضمان ظهوره فوراً وفي التصدير
   async function registerFontInBrowser(familyName, dataUrl) {
     try {
       const fontFace = new FontFace(familyName, `url("${dataUrl}")`);
@@ -588,7 +587,7 @@
   }
 
   function clearLastWork() {
-    if (!confirm('هل تريد مسح العمل الحالي والبدء بصورة جديدة؟ (ستبقى خطوطك محفوظة)')) return;
+    if (!confirm('هل تريد مسح العمل الحالي والبدء بصورة جديدة؟')) return;
     document.querySelectorAll('.overlay-item').forEach(el => el.remove());
     bgImage.removeAttribute('src');
     bgImage.style.display = 'none';
@@ -603,7 +602,6 @@
     toggleDrawer();
   }
 
-  // إدارة الخطوط المحفوظة
   function saveFontToDB(fontObj) {
     if (!db) return;
     const tx = db.transaction(FONTS_STORE, 'readwrite');
@@ -692,7 +690,6 @@
       applyFontToElement(selectedItem, val);
       triggerAutoSave();
     } else {
-      // إذا لم يكن هناك عنصر محدد، طبّق الخط على آخر نص تمت إضافته لتسهيل التجربة
       const textItems = document.querySelectorAll('.overlay-item[data-type="text"]');
       if (textItems.length > 0) {
         const lastText = textItems[textItems.length - 1];
@@ -703,7 +700,6 @@
     }
   }
 
-  // قراءة ملف الخط كـ ArrayBuffer وتحويله بدقة إلى Base64 لضمان عمله مع جميع صيغ TTF/OTF
   document.getElementById('fontLoader').addEventListener('change', function(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -742,7 +738,6 @@
     updateSelectedStyle();
   }
 
-  // التقريب بالأصابع (Pinch to Zoom)
   const activePointers = new Map();
   let startPinchDist = null;
   let startPinchZoom = 1.0;
@@ -838,7 +833,6 @@
   canvasWrapper.addEventListener('pointerup', clearPointer);
   canvasWrapper.addEventListener('pointercancel', clearPointer);
 
-  // رفع صورة جديدة
   document.getElementById('imageLoader').addEventListener('change', function(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -1144,6 +1138,7 @@
     return '#' + res.slice(0, 3).map(x => parseInt(x).toString(16).padStart(2, '0')).join('');
   }
 
+  // دالة التصدير المزدوجة: تعمل داخل Kodular (WebViewString) وفي المتصفح العادي معاً
   async function exportFinalImage() {
     if (!bgImage.src) {
       alert('يرجى رفع صورة أولاً قبل الحفظ');
@@ -1190,10 +1185,26 @@
       }
     });
 
+    const dataUrl = outCanvas.toDataURL('image/png');
+    const pureBase64 = dataUrl.split(',')[1];
+
+    // 1. إذا كان يعمل داخل تطبيق Kodular أو App Inventor
+    if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+      window.AppInventor.setWebViewString('SAVE_IMAGE:' + pureBase64);
+      const btn = document.getElementById('exportBtn');
+      const origText = btn.textContent;
+      btn.textContent = '⏳ جاري الحفظ...';
+      setTimeout(() => { btn.textContent = origText; }, 1800);
+      return;
+    }
+
+    // 2. إذا كان يعمل في متصفح الهاتف أو الكمبيوتر العادي
     const link = document.createElement('a');
     link.download = 'edited_document_final.png';
-    link.href = outCanvas.toDataURL('image/png');
+    link.href = dataUrl;
+    document.body.appendChild(link);
     link.click();
+    document.body.removeChild(link);
   }
 </script>
 
