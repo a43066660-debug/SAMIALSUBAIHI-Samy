@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-<title>محرر الصور والمستندات - تناسق كامل عند التكبير والتصغير</title>
+<title>محرر الصور والمستندات - تناسق مطلق وطباعة صفحة واحدة</title>
 <style>
   * {
     box-sizing: border-box;
@@ -156,9 +156,10 @@
     position: absolute;
     border: 1.5px dashed transparent;
     padding: 2px 4px;
-    min-width: 12px;
-    min-height: 10px;
+    min-width: 8px;
+    min-height: 8px;
     touch-action: none;
+    transform-origin: top right;
   }
 
   .overlay-item.selected {
@@ -319,16 +320,17 @@
   }
   .layer-row.selected { border-color: #38bdf8; }
 
-  /* إخفاء واجهة المحرر تماماً عند الطباعة أو التحويل إلى PDF */
+  /* ضبط الطباعة في صفحة A4 واحدة بالضبط بدون صفحة ثانية فارغة */
   @media print {
     @page {
-      size: auto;
-      margin: 0mm !important;
+      size: A4 portrait;
+      margin: 0 !important;
     }
     html, body {
+      width: 210mm !important;
+      height: 296mm !important;
       background: #ffffff !important;
-      height: auto !important;
-      overflow: visible !important;
+      overflow: hidden !important;
       margin: 0 !important;
       padding: 0 !important;
     }
@@ -336,20 +338,39 @@
       display: none !important;
     }
     .canvas-wrapper {
+      width: 210mm !important;
+      height: 296mm !important;
       padding: 0 !important;
       margin: 0 !important;
       background: #ffffff !important;
       background-image: none !important;
-      overflow: visible !important;
-      display: block !important;
+      overflow: hidden !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
     }
     .zoom-container {
       width: 100% !important;
+      height: 100% !important;
       margin: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
     }
     .document-stage {
       box-shadow: none !important;
       width: 100% !important;
+      height: 100% !important;
+      max-height: 296mm !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
+    .document-stage img.bg-doc {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
     }
     .overlay-item, .overlay-item.selected {
       border: none !important;
@@ -399,7 +420,7 @@
       <div class="placeholder-msg" id="placeholderMsg">
         <div style="font-size:36px;">🖼️</div>
         <div style="font-size:14px; font-weight:700; color:#334155;">اضغط على "📁 صورة" بالأعلى</div>
-        <div style="font-size:11px;">يكبر ويصغر النص والماسح بدقة 100% مع الصورة مهما تغير مستوى التقريب</div>
+        <div style="font-size:11px;">يتقلص ويكبر النص والماسح مع الصورة بدقة متناهية ويُطبع في صفحة واحدة</div>
       </div>
       <img id="bgImage" class="bg-doc" style="display:none;">
     </div>
@@ -451,7 +472,7 @@
   </div>
 </div>
 
-<!-- نافذة الطبقات والخطوط المحفوظة -->
+<!-- نافذة الطبقات والخطوط المنبثقة -->
 <div class="drawer-modal" id="drawerModal" onclick="if(event.target===this) toggleDrawer()">
   <div class="drawer-content">
     <div class="drawer-header">
@@ -491,16 +512,11 @@
   let activeFontFamily = 'inherit';
   let saveTimeout = null;
 
-  const DB_NAME = 'MobileDocEditorDB_v4';
+  const DB_NAME = 'MobileDocEditorDB_v5';
   const FONTS_STORE = 'fontsStore';
   const WORK_STORE = 'lastWorkStore';
   let db = null;
 
-  /*
-   * نظام الإحداثيات النسبية الدقيقة (0.0 -> 1.0 من أبعاد الصورة الأصلية):
-   * كل عنصر يحتفظ بقيمه النسبية (relLeft, relTop, relWidth, relHeight, relFontSize)
-   * وعند أي تقريب أو تصغير، يُعاد حساب موقعه وحجمه بكسلياً من تلك النسب دون أي تراكم أخطاء تقريب!
-   */
   function syncElementMetricsToRelative(el) {
     const stageW = stage.offsetWidth || baseStageWidth;
     const stageH = stage.offsetHeight || 1;
@@ -531,13 +547,15 @@
         el.style.height = (rH * stageH) + 'px';
       } else if (el.dataset.type === 'text') {
         const rFs = parseFloat(el.dataset.relFontSize) || 0.04;
-        el.style.fontSize = (rFs * stageW) + 'px';
+        const computedPx = rFs * stageW;
+        el.style.fontSize = computedPx + 'px';
+        el.style.padding = (2 * currentZoom) + 'px ' + (4 * currentZoom) + 'px';
       }
     });
   }
 
   function initDB() {
-    const request = indexedDB.open(DB_NAME, 4);
+    const request = indexedDB.open(DB_NAME, 5);
     request.onupgradeneeded = function(e) {
       const database = e.target.result;
       if (!database.objectStoreNames.contains(FONTS_STORE)) {
@@ -849,7 +867,6 @@
     canvasWrapper.scrollLeft = centerX * ratio - canvasWrapper.clientWidth / 2;
     canvasWrapper.scrollTop = centerY * ratio - canvasWrapper.clientHeight / 2;
 
-    // إعادة رسم جميع العناصر من إحداثياتها النسبية المحفوظة بدقة متناهية
     renderAllElementsFromRelative();
   }
 
@@ -925,7 +942,6 @@
         helperCtx.clearRect(0, 0, helperCanvas.width, helperCanvas.height);
         helperCtx.drawImage(bgImage, 0, 0);
 
-        // إعادة حساب مواقع العناصر الموجودة لتتناسب مع أبعاد الصورة الجديدة
         renderAllElementsFromRelative();
         triggerAutoSave();
       };
@@ -964,15 +980,15 @@
     itemCounter++;
     const stageW = stage.offsetWidth || baseStageWidth;
     const stageH = stage.offsetHeight || 420;
-    const initLeft = Math.min(stageW - 60, canvasWrapper.scrollLeft + 40);
-    const initTop = Math.min(stageH - 30, canvasWrapper.scrollTop + 50);
+    const initLeft = Math.min(stageW - 40, canvasWrapper.scrollLeft + 40);
+    const initTop = Math.min(stageH - 25, canvasWrapper.scrollTop + 50);
 
     createPatchElement({
       name: 'مربع مسح #' + itemCounter,
       relLeft: Math.max(0, initLeft / stageW),
       relTop: Math.max(0, initTop / stageH),
-      relWidth: (80 * currentZoom) / stageW,
-      relHeight: (20 * currentZoom) / stageH,
+      relWidth: 70 / baseStageWidth,
+      relHeight: 18 / (stageH / currentZoom),
       color: '#f3f7f9'
     }, true);
   }
@@ -1016,8 +1032,8 @@
     itemCounter++;
     const stageW = stage.offsetWidth || baseStageWidth;
     const stageH = stage.offsetHeight || 420;
-    const initLeft = Math.min(stageW - 80, canvasWrapper.scrollLeft + 50);
-    const initTop = Math.min(stageH - 40, canvasWrapper.scrollTop + 80);
+    const initLeft = Math.min(stageW - 60, canvasWrapper.scrollLeft + 50);
+    const initTop = Math.min(stageH - 30, canvasWrapper.scrollTop + 80);
     const baseFs = parseFloat(document.getElementById('fontSizeInput').value) || 14;
     const currentFont = document.getElementById('savedFontsSelect').value || activeFontFamily;
 
@@ -1025,7 +1041,6 @@
       name: 'نص #' + itemCounter,
       relLeft: Math.max(0, initLeft / stageW),
       relTop: Math.max(0, initTop / stageH),
-      // حفظ حجم الخط نسبةً إلى العرض الأساسي للصورة حتى يتقلص ويكبر مع الصورة دائماً
       relFontSize: baseFs / baseStageWidth,
       color: document.getElementById('colorInput').value,
       fontWeight: document.getElementById('weightInput').value,
@@ -1081,14 +1096,14 @@
 
         function onResizeMove(ev) {
           if (el.dataset.type === 'patch') {
-            const newW = Math.max(10, origW - (ev.clientX - startX));
-            const newH = Math.max(8, origH + (ev.clientY - startY));
+            const newW = Math.max(8, origW - (ev.clientX - startX));
+            const newH = Math.max(6, origH + (ev.clientY - startY));
             el.style.width = newW + 'px';
             el.style.height = newH + 'px';
             syncElementMetricsToRelative(el);
           } else if (el.dataset.type === 'text') {
             const delta = (startX - ev.clientX) + (ev.clientY - startY);
-            const newFs = Math.max(5, Math.min(350, origFs + delta * 0.35));
+            const newFs = Math.max(4, Math.min(350, origFs + delta * 0.35));
             el.style.fontSize = newFs + 'px';
             syncElementMetricsToRelative(el);
             document.getElementById('fontSizeInput').value = Math.round(parseFloat(el.dataset.relFontSize) * baseStageWidth);
