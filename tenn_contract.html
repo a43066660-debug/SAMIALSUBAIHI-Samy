@@ -74,7 +74,7 @@
     font-weight: 800;
     border: 1px solid #334155;
     text-align: center;
-    cursor: pointer;
+    cursor: default;
   }
 
   .save-indicator {
@@ -382,7 +382,7 @@
   </div>
 
   <div class="top-bar-group">
-    <span class="zoom-badge" id="zoomLabel" onclick="resetZoom()">100%</span>
+    <span class="zoom-badge" id="zoomLabel">100%</span>
     <span class="save-indicator" id="saveStatus">✓</span>
   </div>
 
@@ -826,8 +826,6 @@
   }
 
   const activePointers = new Map();
-  let startPinchDist = null;
-  let startPinchZoom = 1.0;
   let panStartX = 0;
   let panStartY = 0;
   let panStartScrollLeft = 0;
@@ -841,26 +839,13 @@
   }
 
   function applyZoom(newZoom) {
-    if (!bgImage.src) return;
-    newZoom = Math.max(0.6, Math.min(4.5, +newZoom.toFixed(3)));
-    const ratio = newZoom / currentZoom;
-    if (Math.abs(ratio - 1) < 0.002) return;
-
-    const centerX = canvasWrapper.scrollLeft + canvasWrapper.clientWidth / 2;
-    const centerY = canvasWrapper.scrollTop + canvasWrapper.clientHeight / 2;
-
-    currentZoom = newZoom;
-    zoomContainer.style.width = (baseStageWidth * currentZoom) + 'px';
-    document.getElementById('zoomLabel').textContent = Math.round(currentZoom * 100) + '%';
-
-    canvasWrapper.scrollLeft = centerX * ratio - canvasWrapper.clientWidth / 2;
-    canvasWrapper.scrollTop = centerY * ratio - canvasWrapper.clientHeight / 2;
-
+    currentZoom = 1.0;
+    zoomContainer.style.width = baseStageWidth + 'px';
+    document.getElementById('zoomLabel').textContent = '100%';
     renderAllElementsFromRelative();
   }
 
   function resetZoom() {
-    if (!bgImage.src) return;
     applyZoom(1.0);
   }
 
@@ -870,12 +855,7 @@
 
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-    if (activePointers.size === 2) {
-      isPanningCanvas = false;
-      const pts = Array.from(activePointers.values());
-      startPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      startPinchZoom = currentZoom;
-    } else if (activePointers.size === 1) {
+    if (activePointers.size === 1) {
       isPanningCanvas = true;
       panStartX = e.clientX;
       panStartY = e.clientY;
@@ -888,13 +868,7 @@
     if (!activePointers.has(e.pointerId)) return;
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-    if (activePointers.size === 2 && startPinchDist && bgImage.src) {
-      e.preventDefault();
-      const pts = Array.from(activePointers.values());
-      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      const scale = dist / startPinchDist;
-      applyZoom(startPinchZoom * scale);
-    } else if (activePointers.size === 1 && isPanningCanvas) {
+    if (activePointers.size === 1 && isPanningCanvas) {
       const dx = e.clientX - panStartX;
       const dy = e.clientY - panStartY;
       canvasWrapper.scrollLeft = panStartScrollLeft - dx;
@@ -904,7 +878,6 @@
 
   function clearPointer(e) {
     activePointers.delete(e.pointerId);
-    if (activePointers.size < 2) startPinchDist = null;
     if (activePointers.size === 0) isPanningCanvas = false;
   }
   canvasWrapper.addEventListener('pointerup', clearPointer);
