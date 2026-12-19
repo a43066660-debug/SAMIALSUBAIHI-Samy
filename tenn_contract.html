@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<title>محرر الصور والمستندات - تصدير مدمج 100%</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* الشريط العلوي */
+  .top-bar {
+    background-color: #1e293b;
+    border-bottom: 1px solid #334155;
+    padding: 6px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    z-index: 100;
+    flex-shrink: 0;
+  }
+
+  .top-bar-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  button, .upload-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    white-space: nowrap;
+  }
+
+  button:active, .upload-btn:active { transform: scale(0.96); }
+  button.green { background-color: #16a34a; }
+  button.purple { background-color: #7c3aed; }
+  button.amber { background-color: #d97706; }
+  button.danger { background-color: #dc2626; }
+  button.secondary { background-color: #334155; }
+  button.active-tool { outline: 2px solid #38bdf8; background-color: #0284c7; }
+
+  .zoom-badge {
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 4px 7px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    border: 1px solid #334155;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .save-indicator {
+    font-size: 10px;
+    color: #4ade80;
+    font-weight: 700;
+    padding: 0 2px;
+  }
+
+  /* منطقة العمل */
+  .canvas-wrapper {
+    flex: 1;
+    width: 100%;
+    overflow: auto;
+    display: block;
+    padding: 16px;
+    background-color: #0b1120;
+    background-image: radial-gradient(#1e293b 1px, transparent 1px);
+    background-size: 16px 16px;
+    position: relative;
+    touch-action: none;
+  }
+
+  .zoom-container {
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .document-stage {
+    position: relative;
+    background: #ffffff;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+    width: 100%;
+    min-height: 420px;
+    user-select: none;
+    overflow: hidden;
+  }
+
+  .document-stage img.bg-doc {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .placeholder-msg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    text-align: center;
+    padding: 20px;
+    gap: 10px;
+  }
+
+  .eyedropper-banner {
+    position: fixed;
+    top: 46px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0284c7;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+    z-index: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    display: none;
+    white-space: nowrap;
+  }
+
+  /* العناصر المضافة فوق الصورة */
+  .overlay-item {
+    position: absolute;
+    border: 1.5px dashed transparent;
+    padding: 2px 4px;
+    min-width: 10px;
+    min-height: 8px;
+    touch-action: none;
+  }
+
+  .overlay-item.selected {
+    border: 1.5px dashed #0284c7;
+    background-color: rgba(2, 132, 199, 0.08);
+  }
+
+  .overlay-text {
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: pre-wrap;
+    outline: none;
+    line-height: 1.25;
+  }
+
+  .overlay-text span {
+    font-family: inherit !important;
+    font-weight: inherit !important;
+    color: inherit !important;
+    font-size: inherit !important;
+  }
+
+  .overlay-patch {
+    background-color: #ffffff;
+  }
+
+  .resize-handle {
+    width: 22px;
+    height: 22px;
+    background: #0284c7;
+    border: 2px solid #ffffff;
+    position: absolute;
+    bottom: -11px;
+    left: -11px;
+    display: none;
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+  }
+
+  .overlay-item.selected .resize-handle {
+    display: block;
+  }
+
+  /* شريط الأدوات السفلي */
+  .bottom-dock {
+    background-color: #1e293b;
+    border-top: 1px solid #334155;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 100;
+    flex-shrink: 0;
+  }
+
+  .dock-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .dock-row::-webkit-scrollbar { display: none; }
+
+  .ctrl-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #0f172a;
+    padding: 3px 6px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .font-step-btn {
+    background: #334155;
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  input[type="color"] {
+    width: 22px;
+    height: 22px;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+
+  input[type="number"], select {
+    background: #1e293b;
+    color: #fff;
+    border: 1px solid #475569;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-size: 11px;
+    width: 40px;
+    text-align: center;
+  }
+  select#weightInput { width: 65px; }
+  select#savedFontsSelect { width: 110px; }
+
+  /* نافذة الطبقات والخطوط المنبثقة */
+  .drawer-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+    display: none;
+    justify-content: center;
+    align-items: flex-end;
+  }
+  .drawer-modal.open { display: flex; }
+
+  .drawer-content {
+    background: #1e293b;
+    width: 100%;
+    max-width: 500px;
+    max-height: 80dvh;
+    border-radius: 16px 16px 0 0;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 8px;
+  }
+
+  .layers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .layer-row {
+    background: #0f172a;
+    padding: 8px 10px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    border: 1px solid transparent;
+  }
+  .layer-row.selected { border-color: #38bdf8; }
+
+  /* حاوية الطباعة المخصصة (صورة مدمجة واحدة في صفحة واحدة 1/1) */
+  #printFinalSheet {
+    display: none;
+  }
+
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 0 !important;
+    }
+    html, body {
+      width: 210mm !important;
+      height: 296mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      overflow: hidden !important;
+    }
+    .top-bar, .canvas-wrapper, .bottom-dock, .eyedropper-banner, .drawer-modal {
+      display: none !important;
+    }
+    #printFinalSheet {
+      display: flex !important;
+      align-items: flex-start;
+      justify-content: center;
+      width: 210mm !important;
+      height: 296mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
+    #printFinalSheet img {
+      max-width: 210mm !important;
+      max-height: 296mm !important;
+      width: 100% !important;
+      height: auto !important;
+      object-fit: contain !important;
+      display: block !important;
+    }
+  }
+</style>
+<style id="savedFontsStyleBlock"></style>
+</head>
+<body>
+
+<div class="eyedropper-banner" id="eyedropperBanner">💧 المس أي نقطة في الصورة لالتقاط لونها</div>
+
+<!-- الشريط العلوي -->
+<div class="top-bar">
+  <div class="top-bar-group">
+    <label class="upload-btn">
+      📁 صورة
+      <input type="file" id="imageLoader" accept="image/*" style="display:none">
+    </label>
+    <label class="upload-btn purple">
+      🔤 +خط
+      <input type="file" id="fontLoader" accept=".,.otf,.woff,.woff2,font/ff,application/x-font-ttf,*/*" style="display:none">
+    </label>
+    <button type="button" class="secondary" onclick="toggleDrawer()">☰</button>
+  </div>
+
+  <div class="top-bar-group">
+    <span class="zoom-badge" id="zoomLabel" onclick="resetZoom()">100%</span>
+    <span class="save-indicator" id="saveStatus">✓</span>
+  </div>
+
+  <div class="top-bar-group">
+    <button type="button" class="amber" id="pdfBtn" onclick="exportCleanPDF()">📄 PDF</button>
+    <button type="button" class="green" id="exportBtn" onclick="exportFinalImage()">💾 حفظ</button>
+  </div>
+</div>
+
+<!-- منطقة عرض الصورة -->
+<div class="canvas-wrapper" id="canvasWrapper">
+  <div class="zoom-container" id="zoomContainer" style="width: 100%;">
+    <div class="document-stage" id="stage">
+      <div class="placeholder-msg" id="placeholderMsg">
+        <div style="font-size:36px;">🖼️</div>
+        <div style="font-size:14px; font-weight:700; color:#334155;">اضغط على "📁 صورة" بالأعلى</div>
+        <div style="font-size:11px;">يكبر ويصغر النص والماسح بدقة 100% مع الصورة ويُصدّر مدمجاً بالكامل</div>
+      </div>
+      <img id="bgImage" class="bg-doc" style="display:none;">
+    </div>
+  </div>
+</div>
+
+<!-- ورقة الطباعة النظيفة التي تستقبل الصورة المدمجة النهائية -->
+<div id="printFinalSheet">
+  <img id="printMergedImg" alt="">
+</div>
+
+<!-- شريط الأدوات السفلي -->
+<div class="bottom-dock">
+  <div class="dock-row">
+    <button type="button" class="amber" onclick="addPatchBox()">⬜ مربع مسح</button>
+    <button type="button" onclick="addTextBox()">✏️ إضافة نص</button>
+    <button type="button" class="secondary" id="eyedropperBtn" onclick="activateEyedropper()">💧 التقاط لون</button>
+    <button type="button" class="secondary" onclick="nudgeTouch(0, -1)">▲</button>
+    <button type="button" class="secondary" onclick="nudgeTouch(0, 1)">▼</button>
+    <button type="button" class="secondary" onclick="nudgeTouch(1, 0)">►</button>
+    <button type="button" class="secondary" onclick="nudgeTouch(-1, 0)">◄</button>
+  </div>
+
+  <div class="dock-row">
+    <div class="ctrl-chip">
+      <button type="button" class="font-step-btn" onclick="stepFontSize(-1)">A-</button>
+      <input type="number" id="fontSizeInput" value="14" min="4" max="200" onchange="updateSelectedStyle()">
+      <button type="button" class="font-step-btn" onclick="stepFontSize(1)">A+</button>
+    </div>
+
+    <div class="ctrl-chip">
+      <span>لون:</span>
+      <input type="color" id="colorInput" value="#0f172a" onchange="updateSelectedStyle()">
+    </div>
+
+    <div class="ctrl-chip">
+      <span>الخط:</span>
+      <select id="savedFontsSelect" onchange="applySelectedFont()">
+        <option value="inherit">الافتراضي</option>
+      </select>
+    </div>
+
+    <div class="ctrl-chip">
+      <select id="weightInput" onchange="updateSelectedStyle()">
+        <option value="400">عادي</option>
+        <option value="600">متوسط</option>
+        <option value="700" selected>عريض</option>
+        <option value="800">سميك</option>
+      </select>
+    </div>
+
+    <button type="button" class="secondary" onclick="duplicateSelected()">نسخ</button>
+    <button type="button" class="danger" onclick="deleteSelected()">حذف</button>
+  </div>
+</div>
+
+<!-- نافذة الطبقات والخطوط المحفوظة -->
+<div class="drawer-modal" id="drawerModal" onclick="if(event.target===this) toggleDrawer()">
+  <div class="drawer-content">
+    <div class="drawer-header">
+      <strong style="color:#38bdf8; font-size:14px;">إدارة العمل والخطوط المحفوظة</strong>
+      <button type="button" class="danger" onclick="toggleDrawer()">إغلاق ✕</button>
+    </div>
+
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="danger" style="flex:1;" onclick="clearLastWork()">🗑️ مسح العمل الحالي والبدء من جديد</button>
+    </div>
+
+    <strong style="font-size:12px; color:#cbd5e1;">الخطوط المحفوظة:</strong>
+    <div class="layers-list" id="savedFontsManagerList"></div>
+
+    <strong style="font-size:12px; color:#cbd5e1; margin-top:6px;">العناصر المضافة على الصورة:</strong>
+    <div class="layers-list" id="layersList"></div>
+  </div>
+</div>
+
+<canvas id="helperCanvas" style="display:none;"></canvas>
+
+<script>
+  const canvasWrapper = document.getElementById('canvasWrapper');
+  const stage = document.getElementById('stage');
+  const zoomContainer = document.getElementById('zoomContainer');
+  const bgImage = document.getElementById('bgImage');
+  const placeholderMsg = document.getElementById('placeholderMsg');
+  const helperCanvas = document.getElementById('helperCanvas');
+  const helperCtx = helperCanvas.getContext('2d', { willReadFrequently: true });
+  const saveStatusEl = document.getElementById('saveStatus');
+
+  let selectedItem = null;
+  let itemCounter = 0;
+  let eyedropperMode = false;
+  let currentZoom = 1.0;
+  let baseStageWidth = 340;
+  let activeFontFamily = 'inherit';
+  let saveTimeout = null;
+
+  const DB_NAME = 'MobileDocEditorDB_v5';
+  const FONTS_STORE = 'fontsStore';
+  const WORK_STORE = 'lastWorkStore';
+  let db = null;
+
+  /*
+   * نظام الإحداثيات النسبية المطلقة (0.0 -> 1.0 من أبعاد الصورة):
+   * يضمن بقاء النصوص ومربعات المسح متناسقة 100% عند التكبير والتصغير وعند التصدير
+   */
+  function syncElementMetricsToRelative(el) {
+    const stageW = stage.offsetWidth || baseStageWidth;
+    const stageH = stage.offsetHeight || 1;
+    el.dataset.relLeft = (el.offsetLeft / stageW).toString();
+    el.dataset.relTop = (el.offsetTop / stageH).toString();
+    if (el.dataset.type === 'patch') {
+      el.dataset.relWidth = (el.offsetWidth / stageW).toString();
+      el.dataset.relHeight = (el.offsetHeight / stageH).toString();
+    } else if (el.dataset.type === 'text') {
+      const currentFs = parseFloat(el.style.fontSize) || parseFloat(window.getComputedStyle(el).fontSize) || 14;
+      el.dataset.relFontSize = (currentFs / stageW).toString();
+    }
+  }
+
+  function renderAllElementsFromRelative() {
+    const stageW = stage.offsetWidth || baseStageWidth;
+    const stageH = stage.offsetHeight || 1;
+    const scaleRatio = stageW / (baseStageWidth || 340);
+
+    document.querySelectorAll('.overlay-item').forEach(el => {
+      const rLeft = parseFloat(el.dataset.relLeft) || 0;
+      const rTop = parseFloat(el.dataset.relTop) || 0;
+      el.style.left = (rLeft * stageW) + 'px';
+      el.style.top = (rTop * stageH) + 'px';
+      el.style.padding = `${2 * scaleRatio}px ${4 * scaleRatio}px`;
+
+      if (el.dataset.type === 'patch') {
+        const rW = parseFloat(el.dataset.relWidth) || 0.2;
+        const rH = parseFloat(el.dataset.relHeight) || 0.04;
+        el.style.width = (rW * stageW) + 'px';
+        el.style.height = (rH * stageH) + 'px';
+      } else if (el.dataset.type === 'text') {
+        const rFs = parseFloat(el.dataset.relFontSize) || 0.04;
+        el.style.fontSize = (rFs * stageW) + 'px';
+      }
+    });
+  }
+
+  function initDB() {
+    const request = indexedDB.open(DB_NAME, 5);
+    request.onupgradeneeded = function(e) {
+      const database = e.target.result;
+      if (!database.objectStoreNames.contains(FONTS_STORE)) {
+        database.createObjectStore(FONTS_STORE, { keyPath: 'id' });
+      }
+      if (!database.objectStoreNames.contains(WORK_STORE)) {
+        database.createObjectStore(WORK_STORE, { keyPath: 'id' });
+      }
+    };
+    request.onsuccess = function(e) {
+      db = e.target.result;
+      loadAllSavedFonts(() => {
+        restoreLastWork();
+      });
+    };
+  }
+
+  async function registerFontInBrowser(familyName, dataUrl) {
+    try {
+      const fontFace = new FontFace(familyName, `url("${dataUrl}")`);
+      const loadedFace = await fontFace.load();
+      document.fonts.add(loadedFace);
+    } catch (err) {
+      console.warn('FontFace fallback to CSS:', err);
+    }
+  }
+
+  function triggerAutoSave() {
+    if (!db) return;
+    saveStatusEl.textContent = '⏳';
+    saveStatusEl.style.color = '#facc15';
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(saveCurrentWorkNow, 300);
+  }
+
+  function saveCurrentWorkNow() {
+    if (!db) return;
+    const itemsData = [];
+
+    document.querySelectorAll('.overlay-item').forEach(el => {
+      const textSpan = el.querySelector('span');
+      itemsData.push({
+        type: el.dataset.type,
+        name: el.dataset.name,
+        relLeft: parseFloat(el.dataset.relLeft) || 0,
+        relTop: parseFloat(el.dataset.relTop) || 0,
+        relWidth: parseFloat(el.dataset.relWidth) || 0.2,
+        relHeight: parseFloat(el.dataset.relHeight) || 0.04,
+        relFontSize: parseFloat(el.dataset.relFontSize) || 0.04,
+        color: el.dataset.type === 'text' ? el.style.color : el.style.backgroundColor,
+        fontWeight: el.style.fontWeight || '700',
+        fontId: el.dataset.fontId || 'inherit',
+        text: textSpan ? textSpan.innerText : ''
+      });
+    });
+
+    const workRecord = {
+      id: 'latest_project',
+      imageSrc: bgImage.src || '',
+      itemCounter: itemCounter,
+      items: itemsData,
+      updatedAt: Date.now()
+    };
+
+    const tx = db.transaction(WORK_STORE, 'readwrite');
+    tx.objectStore(WORK_STORE).put(workRecord);
+    tx.oncomplete = () => {
+      saveStatusEl.textContent = '✓';
+      saveStatusEl.style.color = '#4ade80';
+    };
+  }
+
+  function restoreLastWork() {
+    if (!db) return;
+    const tx = db.transaction(WORK_STORE, 'readonly');
+    const req = tx.objectStore(WORK_STORE).get('latest_project');
+    req.onsuccess = function() {
+      const data = req.result;
+      if (!data || !data.imageSrc) return;
+
+      itemCounter = data.itemCounter || 0;
+      bgImage.onload = function() {
+        bgImage.style.display = 'block';
+        placeholderMsg.style.display = 'none';
+        stage.style.minHeight = 'unset';
+
+        const wrapperW = canvasWrapper.clientWidth - 32;
+        baseStageWidth = Math.min(wrapperW, 750);
+        currentZoom = 1.0;
+        zoomContainer.style.width = baseStageWidth + 'px';
+        document.getElementById('zoomLabel').textContent = '100%';
+
+        helperCanvas.width = bgImage.naturalWidth;
+        helperCanvas.height = bgImage.naturalHeight;
+        helperCtx.clearRect(0, 0, helperCanvas.width, helperCanvas.height);
+        helperCtx.drawImage(bgImage, 0, 0);
+
+        document.querySelectorAll('.overlay-item').forEach(el => el.remove());
+
+        (data.items || []).forEach(item => {
+          if (item.type === 'patch') {
+            createPatchElement({
+              name: item.name,
+              relLeft: item.relLeft,
+              relTop: item.relTop,
+              relWidth: item.relWidth,
+              relHeight: item.relHeight,
+              color: item.color
+            }, false);
+          } else if (item.type === 'text') {
+            createTextElement({
+              name: item.name,
+              relLeft: item.relLeft,
+              relTop: item.relTop,
+              relFontSize: item.relFontSize,
+              color: item.color,
+              fontWeight: item.fontWeight,
+              fontId: item.fontId || 'inherit',
+              text: item.text
+            }, false);
+          }
+        });
+        renderAllElementsFromRelative();
+      };
+      bgImage.src = data.imageSrc;
+    };
+  }
+
+  function clearLastWork() {
+    if (!confirm('هل تريد مسح العمل الحالي والبدء بصورة جديدة؟')) return;
+    document.querySelectorAll('.overlay-item').forEach(el => el.remove());
+    bgImage.removeAttribute('src');
+    bgImage.style.display = 'none';
+    placeholderMsg.style.display = 'flex';
+    stage.style.minHeight = '420px';
+    selectedItem = null;
+    itemCounter = 0;
+    if (db) {
+      const tx = db.transaction(WORK_STORE, 'readwrite');
+      tx.objectStore(WORK_STORE).delete('latest_project');
+    }
+    toggleDrawer();
+  }
+
+  function saveFontToDB(fontObj) {
+    if (!db) return;
+    const tx = db.transaction(FONTS_STORE, 'readwrite');
+    tx.objectStore(FONTS_STORE).put(fontObj);
+    tx.oncomplete = async () => {
+      await registerFontInBrowser(fontObj.familyName, fontObj.dataUrl);
+      loadAllSavedFonts(() => {
+        document.getElementById('savedFontsSelect').value = fontObj.familyName;
+        applySelectedFont();
+      });
+    };
+  }
+
+  function deleteFontFromDB(id) {
+    if (!db) return;
+    const tx = db.transaction(FONTS_STORE, 'readwrite');
+    tx.objectStore(FONTS_STORE).delete(id);
+    tx.oncomplete = () => {
+      if (activeFontFamily === id) activeFontFamily = 'inherit';
+      loadAllSavedFonts();
+    };
+  }
+
+  function loadAllSavedFonts(callback = null) {
+    if (!db) return;
+    const tx = db.transaction(FONTS_STORE, 'readonly');
+    const req = tx.objectStore(FONTS_STORE).getAll();
+    req.onsuccess = async function() {
+      const fonts = req.result || [];
+      let cssRules = '';
+      const selectEl = document.getElementById('savedFontsSelect');
+      const managerList = document.getElementById('savedFontsManagerList');
+
+      selectEl.innerHTML = '<option value="inherit">الخط الافتراضي</option>';
+      managerList.innerHTML = fonts.length === 0
+        ? '<div style="color:#94a3b8; font-size:11px;">لا توجد خطوط محفوظة بعد.</div>'
+        : '';
+
+      for (const f of fonts) {
+        await registerFontInBrowser(f.familyName, f.dataUrl);
+        cssRules += `@font-face { font-family: '${f.familyName}'; src: url("${f.dataUrl}"); }
+`;
+        
+        const opt = document.createElement('option');
+        opt.value = f.familyName;
+        opt.textContent = f.displayName;
+        selectEl.appendChild(opt);
+
+        const row = document.createElement('div');
+        row.className = 'layer-row';
+        row.innerHTML = `<span style="font-family:'${f.familyName}', sans-serif;">🔤 ${f.displayName}</span>`;
+        const delBtn = document.createElement('button');
+        delBtn.className = 'danger';
+        delBtn.style.padding = '3px 7px';
+        delBtn.textContent = 'حذف';
+        delBtn.onclick = () => deleteFontFromDB(f.id);
+        row.appendChild(delBtn);
+        managerList.appendChild(row);
+      }
+
+      document.getElementById('savedFontsStyleBlock').textContent = cssRules;
+
+      if (fonts.length > 0 && activeFontFamily === 'inherit') {
+        activeFontFamily = fonts[fonts.length - 1].familyName;
+      }
+      selectEl.value = activeFontFamily;
+
+      if (callback) callback();
+    };
+  }
+
+  function applyFontToElement(el, fontId) {
+    if (!el || el.dataset.type !== 'text') return;
+    el.dataset.fontId = fontId;
+    if (!fontId || fontId === 'inherit') {
+      el.style.setProperty('font-family', "'Segoe UI', Tahoma, sans-serif", 'important');
+    } else {
+      el.style.setProperty('font-family', `'${fontId}', sans-serif`, 'important');
+    }
+  }
+
+  function applySelectedFont() {
+    const val = document.getElementById('savedFontsSelect').value;
+    activeFontFamily = val;
+    if (selectedItem && selectedItem.dataset.type === 'text') {
+      applyFontToElement(selectedItem, val);
+      triggerAutoSave();
+    } else {
+      const textItems = document.querySelectorAll('.overlay-item[data-type="text"]');
+      if (textItems.length > 0) {
+        const lastText = textItems[textItems.length - 1];
+        selectItem(lastText);
+        applyFontToElement(lastText, val);
+        triggerAutoSave();
+      }
+    }
+  }
+
+  document.getElementById('fontLoader').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      const arrayBuffer = event.target.result;
+      const bytes = new Uint8Array(arrayBuffer);
+      let binary = '';
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      const base64 = btoa(binary);
+      const ext = file.name.split('.').pop().toLowerCase();
+      let mime = 'font/ttf';
+      if (ext === 'otf') mime = 'font/otf';
+      else if (ext === 'woff') mime = 'font/woff';
+      else if (ext === 'woff2') mime = 'font/woff2';
+
+      const dataUrl = `data:${mime};base64,${base64}`;
+      const cleanName = file.name.replace(/\.[^/.]+$/, "");
+      const id = 'SavedFont_' + Date.now();
+      saveFontToDB({ id, familyName: id, displayName: cleanName, dataUrl });
+      alert('تم حفظ وتفعيل الخط "' + cleanName + '" بنجاح!');
+    };
+    reader.readAsArrayBuffer(file);
+    e.target.value = '';
+  });
+
+  initDB();
+
+  function stepFontSize(delta) {
+    const input = document.getElementById('fontSizeInput');
+    let val = parseFloat(input.value) || 14;
+    val = Math.max(4, Math.min(200, val + delta));
+    input.value = val;
+    updateSelectedStyle();
+  }
+
+  const activePointers = new Map();
+  let startPinchDist = null;
+  let startPinchZoom = 1.0;
+  let panStartX = 0;
+  let panStartY = 0;
+  let panStartScrollLeft = 0;
+  let panStartScrollTop = 0;
+  let isPanningCanvas = false;
+
+  function toggleDrawer() {
+    document.getElementById('drawerModal').classList.toggle('open');
+    refreshLayers();
+    loadAllSavedFonts();
+  }
+
+  function applyZoom(newZoom) {
+    if (!bgImage.src) return;
+    newZoom = Math.max(0.6, Math.min(4.5, +newZoom.toFixed(3)));
+    const ratio = newZoom / currentZoom;
+    if (Math.abs(ratio - 1) < 0.002) return;
+
+    const centerX = canvasWrapper.scrollLeft + canvasWrapper.clientWidth / 2;
+    const centerY = canvasWrapper.scrollTop + canvasWrapper.clientHeight / 2;
+
+    currentZoom = newZoom;
+    zoomContainer.style.width = (baseStageWidth * currentZoom) + 'px';
+    document.getElementById('zoomLabel').textContent = Math.round(currentZoom * 100) + '%';
+
+    canvasWrapper.scrollLeft = centerX * ratio - canvasWrapper.clientWidth / 2;
+    canvasWrapper.scrollTop = centerY * ratio - canvasWrapper.clientHeight / 2;
+
+    renderAllElementsFromRelative();
+  }
+
+  function resetZoom() {
+    if (!bgImage.src) return;
+    applyZoom(1.0);
+  }
+
+  canvasWrapper.addEventListener('pointerdown', function(e) {
+    if (eyedropperMode) return;
+    if (e.target.closest('.overlay-item')) return;
+
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (activePointers.size === 2) {
+      isPanningCanvas = false;
+      const pts = Array.from(activePointers.values());
+      startPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      startPinchZoom = currentZoom;
+    } else if (activePointers.size === 1) {
+      isPanningCanvas = true;
+      panStartX = e.clientX;
+      panStartY = e.clientY;
+      panStartScrollLeft = canvasWrapper.scrollLeft;
+      panStartScrollTop = canvasWrapper.scrollTop;
+    }
+  });
+
+  canvasWrapper.addEventListener('pointermove', function(e) {
+    if (!activePointers.has(e.pointerId)) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (activePointers.size === 2 && startPinchDist && bgImage.src) {
+      e.preventDefault();
+      const pts = Array.from(activePointers.values());
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      const scale = dist / startPinchDist;
+      applyZoom(startPinchZoom * scale);
+    } else if (activePointers.size === 1 && isPanningCanvas) {
+      const dx = e.clientX - panStartX;
+      const dy = e.clientY - panStartY;
+      canvasWrapper.scrollLeft = panStartScrollLeft - dx;
+      canvasWrapper.scrollTop = panStartScrollTop - dy;
+    }
+  });
+
+  function clearPointer(e) {
+    activePointers.delete(e.pointerId);
+    if (activePointers.size < 2) startPinchDist = null;
+    if (activePointers.size === 0) isPanningCanvas = false;
+  }
+  canvasWrapper.addEventListener('pointerup', clearPointer);
+  canvasWrapper.addEventListener('pointercancel', clearPointer);
+
+  document.getElementById('imageLoader').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      bgImage.onload = function() {
+        bgImage.style.display = 'block';
+        placeholderMsg.style.display = 'none';
+        stage.style.minHeight = 'unset';
+
+        const wrapperW = canvasWrapper.clientWidth - 32;
+        baseStageWidth = Math.min(wrapperW, 750);
+        currentZoom = 1.0;
+        zoomContainer.style.width = baseStageWidth + 'px';
+        document.getElementById('zoomLabel').textContent = '100%';
+
+        helperCanvas.width = bgImage.naturalWidth;
+        helperCanvas.height = bgImage.naturalHeight;
+        helperCtx.clearRect(0, 0, helperCanvas.width, helperCanvas.height);
+        helperCtx.drawImage(bgImage, 0, 0);
+
+        renderAllElementsFromRelative();
+        triggerAutoSave();
+      };
+      bgImage.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function createPatchElement(opts, shouldSave = true) {
+    const div = document.createElement('div');
+    div.className = 'overlay-item overlay-patch';
+    div.dataset.type = 'patch';
+    div.dataset.name = opts.name;
+    div.dataset.relLeft = opts.relLeft.toString();
+    div.dataset.relTop = opts.relTop.toString();
+    div.dataset.relWidth = opts.relWidth.toString();
+    div.dataset.relHeight = opts.relHeight.toString();
+    div.style.backgroundColor = opts.color || '#f3f7f9';
+
+    const handle = document.createElement('div');
+    handle.className = 'resize-handle';
+    div.appendChild(handle);
+
+    setupPointerInteractions(div, handle);
+    stage.appendChild(div);
+    renderAllElementsFromRelative();
+
+    if (shouldSave) {
+      selectItem(div);
+      triggerAutoSave();
+    }
+    return div;
+  }
+
+  function addPatchBox() {
+    itemCounter++;
+    const stageW = stage.offsetWidth || baseStageWidth;
+    const stageH = stage.offsetHeight || 420;
+    const initLeft = Math.min(stageW - 60, canvasWrapper.scrollLeft + 40);
+    const initTop = Math.min(stageH - 30, canvasWrapper.scrollTop + 50);
+
+    createPatchElement({
+      name: 'مربع مسح #' + itemCounter,
+      relLeft: Math.max(0, initLeft / stageW),
+      relTop: Math.max(0, initTop / stageH),
+      relWidth: (80 * currentZoom) / stageW,
+      relHeight: (20 * currentZoom) / stageH,
+      color: '#f3f7f9'
+    }, true);
+  }
+
+  function createTextElement(opts, shouldSave = true) {
+    const div = document.createElement('div');
+    div.className = 'overlay-item overlay-text';
+    div.dataset.type = 'text';
+    div.dataset.name = opts.name;
+    div.dataset.relLeft = opts.relLeft.toString();
+    div.dataset.relTop = opts.relTop.toString();
+    div.dataset.relFontSize = opts.relFontSize.toString();
+    div.style.color = opts.color || '#0f172a';
+    div.style.fontWeight = opts.fontWeight || '700';
+
+    applyFontToElement(div, opts.fontId || activeFontFamily);
+
+    const textSpan = document.createElement('span');
+    textSpan.contentEditable = true;
+    textSpan.textContent = opts.text || 'النص الجديد';
+    textSpan.style.outline = 'none';
+    textSpan.addEventListener('input', triggerAutoSave);
+    div.appendChild(textSpan);
+
+    const handle = document.createElement('div');
+    handle.className = 'resize-handle';
+    div.appendChild(handle);
+
+    setupPointerInteractions(div, handle);
+    stage.appendChild(div);
+    renderAllElementsFromRelative();
+
+    if (shouldSave) {
+      selectItem(div);
+      triggerAutoSave();
+    }
+    return div;
+  }
+
+  function addTextBox() {
+    itemCounter++;
+    const stageW = stage.offsetWidth || baseStageWidth;
+    const stageH = stage.offsetHeight || 420;
+    const initLeft = Math.min(stageW - 80, canvasWrapper.scrollLeft + 50);
+    const initTop = Math.min(stageH - 40, canvasWrapper.scrollTop + 80);
+    const baseFs = parseFloat(document.getElementById('fontSizeInput').value) || 14;
+    const currentFont = document.getElementById('savedFontsSelect').value || activeFontFamily;
+
+    createTextElement({
+      name: 'نص #' + itemCounter,
+      relLeft: Math.max(0, initLeft / stageW),
+      relTop: Math.max(0, initTop / stageH),
+      relFontSize: baseFs / baseStageWidth,
+      color: document.getElementById('colorInput').value,
+      fontWeight: document.getElementById('weightInput').value,
+      fontId: currentFont,
+      text: 'النص الجديد'
+    }, true);
+  }
+
+  function setupPointerInteractions(el, handle) {
+    el.addEventListener('pointerdown', function(e) {
+      if (eyedropperMode) return;
+      if (e.target === handle) return;
+      if (activePointers.size >= 1) return;
+      e.stopPropagation();
+      selectItem(el);
+
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const origLeft = el.offsetLeft;
+      const origTop = el.offsetTop;
+      let moved = false;
+
+      function onPointerMove(ev) {
+        if (activePointers.size >= 2) return;
+        moved = true;
+        el.style.left = (origLeft + ev.clientX - startX) + 'px';
+        el.style.top = (origTop + ev.clientY - startY) + 'px';
+        syncElementMetricsToRelative(el);
+      }
+
+      function onPointerUp() {
+        document.removeEventListener('pointermove', onPointerMove);
+        document.removeEventListener('pointerup', onPointerUp);
+        if (moved) {
+          syncElementMetricsToRelative(el);
+          triggerAutoSave();
+        }
+      }
+
+      document.addEventListener('pointermove', onPointerMove);
+      document.addEventListener('pointerup', onPointerUp);
+    });
+
+    if (handle) {
+      handle.addEventListener('pointerdown', function(e) {
+        e.stopPropagation();
+        e.preventDefault();
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const origW = el.offsetWidth;
+        const origH = el.offsetHeight;
+        const origFs = parseFloat(el.style.fontSize) || parseFloat(window.getComputedStyle(el).fontSize) || 14;
+
+        function onResizeMove(ev) {
+          if (el.dataset.type === 'patch') {
+            const newW = Math.max(10, origW - (ev.clientX - startX));
+            const newH = Math.max(8, origH + (ev.clientY - startY));
+            el.style.width = newW + 'px';
+            el.style.height = newH + 'px';
+            syncElementMetricsToRelative(el);
+          } else if (el.dataset.type === 'text') {
+            const delta = (startX - ev.clientX) + (ev.clientY - startY);
+            const newFs = Math.max(5, Math.min(350, origFs + delta * 0.35));
+            el.style.fontSize = newFs + 'px';
+            syncElementMetricsToRelative(el);
+            document.getElementById('fontSizeInput').value = Math.round(parseFloat(el.dataset.relFontSize) * baseStageWidth);
+          }
+        }
+
+        function onResizeUp() {
+          document.removeEventListener('pointermove', onResizeMove);
+          document.removeEventListener('pointerup', onResizeUp);
+          syncElementMetricsToRelative(el);
+          triggerAutoSave();
+        }
+
+        document.addEventListener('pointermove', onResizeMove);
+        document.addEventListener('pointerup', onResizeUp);
+      });
+    }
+  }
+
+  function nudgeTouch(dx, dy) {
+    if (!selectedItem) return;
+    selectedItem.style.left = (selectedItem.offsetLeft + dx) + 'px';
+    selectedItem.style.top = (selectedItem.offsetTop + dy) + 'px';
+    syncElementMetricsToRelative(selectedItem);
+    triggerAutoSave();
+  }
+
+  function selectItem(el) {
+    document.querySelectorAll('.overlay-item').forEach(i => i.classList.remove('selected'));
+    selectedItem = el;
+    if (el) {
+      el.classList.add('selected');
+      if (el.dataset.type === 'text') {
+        const rFs = parseFloat(el.dataset.relFontSize) || (14 / baseStageWidth);
+        document.getElementById('fontSizeInput').value = Math.round(rFs * baseStageWidth) || 14;
+        document.getElementById('colorInput').value = rgbToHex(el.style.color);
+        document.getElementById('weightInput').value = el.style.fontWeight || '700';
+        const fId = el.dataset.fontId || 'inherit';
+        const selectEl = document.getElementById('savedFontsSelect');
+        if (Array.from(selectEl.options).some(o => o.value === fId)) {
+          selectEl.value = fId;
+        }
+      } else if (el.dataset.type === 'patch') {
+        document.getElementById('colorInput').value = rgbToHex(el.style.backgroundColor);
+      }
+    }
+  }
+
+  function updateSelectedStyle() {
+    if (!selectedItem) return;
+    const baseFs = parseFloat(document.getElementById('fontSizeInput').value) || 14;
+    const color = document.getElementById('colorInput').value;
+    const weight = document.getElementById('weightInput').value;
+
+    if (selectedItem.dataset.type === 'text') {
+      selectedItem.dataset.relFontSize = (baseFs / baseStageWidth).toString();
+      selectedItem.style.color = color;
+      selectedItem.style.fontWeight = weight;
+      renderAllElementsFromRelative();
+    } else if (selectedItem.dataset.type === 'patch') {
+      selectedItem.style.backgroundColor = color;
+    }
+    triggerAutoSave();
+  }
+
+  function duplicateSelected() {
+    if (!selectedItem) return;
+    const clone = selectedItem.cloneNode(true);
+    itemCounter++;
+    clone.dataset.name = (selectedItem.dataset.type === 'text' ? 'نص #' : 'مربع مسح #') + itemCounter;
+    clone.dataset.relLeft = (parseFloat(selectedItem.dataset.relLeft) + 0.03).toString();
+    clone.dataset.relTop = (parseFloat(selectedItem.dataset.relTop) + 0.03).toString();
+
+    const textSpan = clone.querySelector('span');
+    if (textSpan) textSpan.addEventListener('input', triggerAutoSave);
+    const handle = clone.querySelector('.resize-handle');
+    setupPointerInteractions(clone, handle);
+    stage.appendChild(clone);
+    renderAllElementsFromRelative();
+    selectItem(clone);
+    triggerAutoSave();
+  }
+
+  function deleteSelected() {
+    if (!selectedItem) return;
+    selectedItem.remove();
+    selectedItem = null;
+    refreshLayers();
+    triggerAutoSave();
+  }
+
+  function activateEyedropper() {
+    if (!bgImage.src) {
+      alert('يرجى رفع صورة أولاً');
+      return;
+    }
+    eyedropperMode = !eyedropperMode;
+    document.getElementById('eyedropperBtn').classList.toggle('active-tool', eyedropperMode);
+    document.getElementById('eyedropperBanner').style.display = eyedropperMode ? 'block' : 'none';
+  }
+
+  stage.addEventListener('pointerdown', function(e) {
+    if (!eyedropperMode || !bgImage.src) return;
+    e.preventDefault();
+    e.stopPropagation();
+
+    const rect = bgImage.getBoundingClientRect();
+    const scaleX = bgImage.naturalWidth / rect.width;
+    const scaleY = bgImage.naturalHeight / rect.height;
+    const x = Math.max(0, Math.min(bgImage.naturalWidth - 1, Math.floor((e.clientX - rect.left) * scaleX)));
+    const y = Math.max(0, Math.min(bgImage.naturalHeight - 1, Math.floor((e.clientY - rect.top) * scaleY)));
+
+    const pixel = helperCtx.getImageData(x, y, 1, 1).data;
+    const hex = '#' + [pixel[0], pixel[1], pixel[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+    
+    document.getElementById('colorInput').value = hex;
+    updateSelectedStyle();
+
+    eyedropperMode = false;
+    document.getElementById('eyedropperBtn').classList.remove('active-tool');
+    document.getElementById('eyedropperBanner').style.display = 'none';
+  }, true);
+
+  function refreshLayers() {
+    const list = document.getElementById('layersList');
+    list.innerHTML = '';
+    const items = document.querySelectorAll('.overlay-item');
+    if (items.length === 0) {
+      list.innerHTML = '<div style="color:#94a3b8; font-size:11px;">لا توجد عناصر مضافة حالياً</div>';
+      return;
+    }
+    items.forEach(el => {
+      const row = document.createElement('div');
+      row.className = 'layer-row' + (el === selectedItem ? ' selected' : '');
+      const textContent = el.querySelector('span') ? el.querySelector('span').textContent : el.textContent;
+      const label = el.dataset.type === 'text' ? ('✏️ ' + textContent.slice(0, 22)) : ('⬜ ' + el.dataset.name);
+      row.textContent = label;
+      row.onclick = () => { selectItem(el); toggleDrawer(); };
+      list.appendChild(row);
+    });
+  }
+
+  function rgbToHex(rgb) {
+    if (!rgb || rgb.startsWith('#')) return rgb || '#000000';
+    const res = rgb.match(/\d+/g);
+    if (!res) return '#000000';
+    return '#' + res.slice(0, 3).map(x => parseInt(x).toString(16).padStart(2, '0')).join('');
+  }
+
+  // دالة الدمج الفعلي للصورة + مربعات المسح + النصوص بدقة بكسلية كاملة
+  async function buildMergedDataUrl() {
+    // حفظ أي نص قيد الكتابة حالياً
+    if (document.activeElement && document.activeElement.blur) {
+      document.activeElement.blur();
+    }
+    selectItem(null);
+    await document.fonts.ready;
+
+    const natW = bgImage.naturalWidth || helperCanvas.width;
+    const natH = bgImage.naturalHeight || helperCanvas.height;
+
+    const outCanvas = document.createElement('canvas');
+    outCanvas.width = natW;
+    outCanvas.height = natH;
+    const ctx = outCanvas.getContext('2d');
+
+    // رسم الصورة الأصلية من helperCanvas أو bgImage لتفادي أي قيود تحميل
+    if (helperCanvas.width > 0 && helperCanvas.height > 0) {
+      ctx.drawImage(helperCanvas, 0, 0, natW, natH);
+    } else {
+      ctx.drawImage(bgImage, 0, 0, natW, natH);
+    }
+
+    const stageW = stage.offsetWidth || baseStageWidth;
+    const stageH = stage.offsetHeight || 1;
+    const ratioX = natW / stageW;
+    const ratioY = natH / stageH;
+
+    document.querySelectorAll('.overlay-item').forEach(el => {
+      const x = (parseFloat(el.dataset.relLeft) || (el.offsetLeft / stageW)) * natW;
+      const y = (parseFloat(el.dataset.relTop) || (el.offsetTop / stageH)) * natH;
+
+      if (el.dataset.type === 'patch') {
+        const w = (parseFloat(el.dataset.relWidth) || (el.offsetWidth / stageW)) * natW;
+        const h = (parseFloat(el.dataset.relHeight) || (el.offsetHeight / stageH)) * natH;
+        ctx.fillStyle = el.style.backgroundColor || '#ffffff';
+        ctx.fillRect(x, y, w, h);
+      } else if (el.dataset.type === 'text') {
+        const computed = window.getComputedStyle(el);
+        const fontSize = (parseFloat(el.dataset.relFontSize) || (parseFloat(computed.fontSize) / stageW)) * natW;
+        const fId = el.dataset.fontId;
+        const fontFam = (fId && fId !== 'inherit') ? `"${fId}", sans-serif` : computed.fontFamily;
+        const fontWeight = el.style.fontWeight || computed.fontWeight || '700';
+
+        ctx.save();
+        ctx.font = `${fontWeight} ${fontSize}px ${fontFam}`;
+        ctx.fillStyle = el.style.color || computed.color || '#0f172a';
+        ctx.textBaseline = 'top';
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+
+        const actualW = el.offsetWidth * ratioX;
+        const padX = 4 * ratioX;
+        const padY = 2 * ratioY;
+
+        const textEl = el.querySelector('span') || el;
+        const rawText = textEl.innerText || textEl.textContent || '';
+        const lines = rawText.split(/\r?\n/);
+        lines.forEach((line, idx) => {
+          ctx.fillText(line, x + actualW - padX, y + padY + (idx * fontSize * 1.25));
+        });
+        ctx.restore();
+      }
+    });
+
+    return outCanvas.toDataURL('image/png');
+  }
+
+  async function exportFinalImage() {
+    if (!bgImage.src) {
+      alert('يرجى رفع صورة أولاً قبل الحفظ');
+      return;
+    }
+    const btn = document.getElementById('exportBtn');
+    const origText = btn.textContent;
+    btn.textContent = '⏳ يدمج...';
+
+    try {
+      const dataUrl = await buildMergedDataUrl();
+      const pureBase64 = dataUrl.split(',')[1];
+
+      if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+        window.AppInventor.setWebViewString('SAVE_IMAGE:' + pureBase64);
+        btn.textContent = '✓ تم الإرسال';
+        setTimeout(() => { btn.textContent = origText; }, 1800);
+        return;
+      }
+
+      const link = document.createElement('a');
+      link.download = 'edited_document_final.png';
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      btn.textContent = origText;
+    } catch (err) {
+      alert('حدث خطأ أثناء دمج الصورة: ' + err.message);
+      btn.textContent = origText;
+    }
+  }
+
+  // تصدير PDF نظيف: يدمج التعديلات في صورة واحدة ويضعها في ورقة الطباعة الوحيدة قبل فتح الطباعة
+  async function exportCleanPDF() {
+    if (!bgImage.src) {
+      alert('يرجى رفع صورة أولاً');
+      return;
+    }
+    const btn = document.getElementById('pdfBtn');
+    const origText = btn.textContent;
+    btn.textContent = '⏳ يجهز...';
+
+    try {
+      const mergedDataUrl = await buildMergedDataUrl();
+      const printImg = document.getElementById('printMergedImg');
+
+      await new Promise((resolve) => {
+        printImg.onload = resolve;
+        printImg.src = mergedDataUrl;
+      });
+
+      btn.textContent = origText;
+
+      if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+        window.AppInventor.setWebViewString('SAVE_PDF:' + mergedDataUrl.split(',')[1]);
+        return;
+      }
+
+      window.print();
+    } catch (err) {
+      alert('حدث خطأ أثناء تجهيز PDF: ' + err.message);
+      btn.textContent = origText;
+    }
+  }
+</script>
+
+</body>
+</html>
