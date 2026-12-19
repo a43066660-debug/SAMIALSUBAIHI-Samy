@@ -739,7 +739,7 @@
 
         const row = document.createElement('div');
         row.className = 'layer-row';
-        row.innerHTML = `<span style="font-family: '${f.familyName}', sans-serif;">🔤 ${f.displayName}</span>`;
+        row.innerHTML = `<span style="font-family:'${f.familyName}', sans-serif;">🔤 ${f.displayName}</span>`;
         const delBtn = document.createElement('button');
         delBtn.className = 'danger';
         delBtn.style.padding = '3px 7px';
@@ -1244,6 +1244,7 @@
 
   // دالة الدمج الفعلي للصورة + مربعات المسح + النصوص بدقة بكسلية كاملة
   async function buildMergedDataUrl() {
+    // حفظ أي نص قيد الكتابة حالياً
     if (document.activeElement && document.activeElement.blur) {
       document.activeElement.blur();
     }
@@ -1258,6 +1259,7 @@
     outCanvas.height = natH;
     const ctx = outCanvas.getContext('2d');
 
+    // رسم الصورة الأصلية من helperCanvas أو bgImage لتفادي أي قيود تحميل
     if (helperCanvas.width > 0 && helperCanvas.height > 0) {
       ctx.drawImage(helperCanvas, 0, 0, natW, natH);
     } else {
@@ -1298,9 +1300,7 @@
 
         const textEl = el.querySelector('span') || el;
         const rawText = textEl.innerText || textEl.textContent || '';
-        const lines = rawText.split(/
-?
-/);
+        const lines = rawText.split(/\r?\n/);
         lines.forEach((line, idx) => {
           ctx.fillText(line, x + actualW - padX, y + padY + (idx * fontSize * 1.25));
         });
