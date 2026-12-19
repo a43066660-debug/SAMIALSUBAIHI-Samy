@@ -43,29 +43,37 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 6px;
+    gap: 18px;
+    margin-bottom: 10px;
+    padding: 0 0 10px;
+    border-bottom: 2px solid #0d635d;
   }
 
-  .title-block { text-align: center; }
-  .title-block h1 { color: #0d635d; font-size: 23px; font-weight: 800; letter-spacing: 1px; }
-  .title-block p { color: #94a3b8; font-size: 11.5px; font-weight: 600; }
+  .title-block { text-align: right; }
+  .title-block h1 { color: #0d635d; font-size: 23px; font-weight: 800; }
+  .title-block p { color: #64748b; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; direction: ltr; text-align: right; }
 
-  .logos-block { display: flex; align-items: center; gap: 12px; }
-  .rega-box { display: flex; align-items: center; gap: 8px; border-left: 1px solid #cbd5e1; padding-left: 12px; }
-  .rega-text .en-main { color: #0d635d; font-weight: 800; font-size: 21px; line-height: 1; }
-  .rega-text .ar-sub { color: #0d635d; font-weight: 700; font-size: 10.5px; }
-  .rega-text .en-sub { color: #64748b; font-size: 6.8px; font-weight: 700; }
+  .logos-block { display: flex; align-items: center; gap: 14px; }
+  .rega-box { display: flex; align-items: center; gap: 8px; border-left: 1px solid #cbd5e1; padding-left: 14px; }
+  .rega-mark { color: #0d635d; font-size: 20px; font-weight: 800; letter-spacing: 1px; line-height: 1; }
+  .rega-text { display: flex; flex-direction: column; }
+  .rega-text .ar-sub { color: #0d635d; font-weight: 800; font-size: 10px; white-space: nowrap; }
+  .rega-text .en-sub { color: #64748b; font-size: 6.5px; font-weight: 700; letter-spacing: .3px; direction: ltr; }
   .ejar-box { text-align: center; }
   .ejar-box .ar { color: #1e293b; font-weight: 800; font-size: 13px; }
-  .ejar-box .en { color: #0d635d; font-weight: 700; font-size: 10px; }
+  .ejar-box .en { color: #0d635d; font-weight: 700; font-size: 9px; letter-spacing: .5px; }
 
   .notice {
     text-align: center;
-    color: #d3683b;
-    font-size: 11px;
+    color: #0d635d;
+    background: #f0f6f4;
+    border: 1px solid #d5e5e0;
+    border-radius: 2px;
+    font-size: 10px;
     font-weight: 700;
-    line-height: 1.45;
-    margin-bottom: 8px;
+    line-height: 1.5;
+    margin-bottom: 9px;
+    padding: 4px 8px;
   }
 
   .sec-banner {
@@ -173,6 +181,17 @@
   @media print {
     .page { margin: 0; border: none; width: 100%; }
   }
+  @media screen and (max-width: 700px) {
+    .page { width: 100%; min-height: 100vh; padding: 18px 14px; }
+    .header { align-items: flex-start; }
+    .logos-block { gap: 8px; }
+    .rega-box { gap: 5px; padding-left: 8px; }
+    .rega-mark { font-size: 16px; }
+    .rega-text .ar-sub { font-size: 8px; }
+    .rega-text .en-sub { font-size: 5px; }
+    .title-block h1 { font-size: 18px; }
+    .title-block p { font-size: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -185,22 +204,23 @@
       <p contenteditable="true">TENANCY CONTRACT</p>
     </div>
 
-    <div class="logos-block">
-      <div class="logo-item rega-wrapper" title="اضغط لتغيير شعار الهيئة">
-        <img id="img-rega" src="rega_logo.png" alt="الهيئة العامة للعقار" onclick="document.getElementById( upload-rega ).click()">
-        <input type="file" id="upload-rega" accept="image/*" style="display:none" onchange="changeLogo(this,  img-rega )">
+    <div class="logos-block" aria-label="الهيئة العامة للعقار وإيجار">
+      <div class="rega-box" aria-label="الهيئة العامة للعقار">
+        <span class="rega-mark" aria-hidden="true">REGA</span>
+        <span class="rega-text">
+          <span class="ar-sub">الهيئة العامة للعقار</span>
+          <span class="en-sub">GENERAL AUTHORITY FOR REAL ESTATE</span>
+        </span>
       </div>
-
-      <div class="logo-item" title="اضغط لتغيير شعار إيجار">
-        <img id="img-ejar" src="ejar_logo.png" alt="إيجار" onclick="document.getElementById( upload-ejar ).click()">
-        <input type="file" id="upload-ejar" accept="image/*" style="display:none" onchange="changeLogo(this,  img-ejar )">
+      <div class="ejar-box" aria-label="إيجار">
+        <div class="ar">إيجار</div>
+        <div class="en">EJAR</div>
       </div>
     </div>
   </div>
 
-  <div class="notice" contenteditable="true">
-    يعتبر هذا العقد عقدًا موثقًا وسندًا<br>
-    تنفيذيًا بموجب قرار مجلس الوزراء رقم ( ١٣١ ) وتاريخ ١٤٣٥/٤/٣ هـ
+  <div class="notice">
+    قالب استرشادي غير رسمي، ولا يُعد عقدًا موثقًا من الهيئة العامة للعقار أو منصة إيجار
   </div>
 
   <div class="sec-banner"><div class="right"><span>1</span><span>بيانات العقد</span></div><span class="left">Contract Data</span></div>
@@ -805,10 +825,10 @@
 </div>
 
 <script>
-  const STORAGE_KEY =  ejar_full_contract_8_pages ;
-  const editables = document.querySelectorAll( [contenteditable="true"] );
+  const STORAGE_KEY = 'ejar_full_contract_8_pages';
+  const editables = document.querySelectorAll('[contenteditable="true"]');
 
-  window.addEventListener( DOMContentLoaded , () => {
+  window.addEventListener('DOMContentLoaded', () => {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const data = JSON.parse(saved);
@@ -819,7 +839,7 @@
   });
 
   editables.forEach((el) => {
-    el.addEventListener( input , () => {
+    el.addEventListener('input', () => {
       const data = {};
       editables.forEach((item, idx) => { data[idx] = item.innerText; });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
