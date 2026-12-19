@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-<title>محرر المستندات - وضع Kodular</title>
+<title>محرر المستندات - وضع Kodular المباشر</title>
 <style>
   * {
     box-sizing: border-box;
@@ -69,6 +69,7 @@
     text-align: center;
     padding: 20px;
     gap: 10px;
+    cursor: pointer;
   }
 
   .eyedropper-banner {
@@ -146,12 +147,15 @@
 
 <div class="eyedropper-banner" id="eyedropperBanner">💧 المس أي نقطة في الصورة لالتقاط لونها</div>
 
+<input type="file" id="hiddenImageInput" accept="image/*" style="display:none">
+<input type="file" id="hiddenFontInput" accept=".ttf,.otf,.woff,.woff2,font/ttf,application/x-font-ttf,*/*" style="display:none">
+
 <div class="canvas-wrapper" id="canvasWrapper">
   <div class="zoom-container" id="zoomContainer" style="width: 100%;">
     <div class="document-stage" id="stage">
-      <div class="placeholder-msg" id="placeholderMsg">
-        <div style="font-size:36px;">🖼️</div>
-        <div style="font-size:14px; font-weight:700; color:#334155;">اختر صورة من أزرار التطبيق للبدء</div>
+      <div class="placeholder-msg" id="placeholderMsg" onclick="kodularPickImage()">
+        <div style="font-size:40px;">🖼️</div>
+        <div style="font-size:14px; font-weight:700; color:#334155;">اضغط هنا أو على زر الصورة بالأعلى لاختيار مستند</div>
       </div>
       <img id="bgImage" class="bg-doc" style="display:none;">
     </div>
@@ -168,6 +172,8 @@
   const placeholderMsg = document.getElementById('placeholderMsg');
   const helperCanvas = document.getElementById('helperCanvas');
   const helperCtx = helperCanvas.getContext('2d', { willReadFrequently: true });
+  const hiddenImageInput = document.getElementById('hiddenImageInput');
+  const hiddenFontInput = document.getElementById('hiddenFontInput');
 
   let selectedItem = null;
   let itemCounter = 0;
@@ -223,46 +229,80 @@
     });
   }
 
-  function kodularLoadImageBase64(base64Str) {
-    const src = base64Str.startsWith('data:') ? base64Str : 'data:image/png;base64,' + base64Str;
-    bgImage.onload = function() {
-      bgImage.style.display = 'block';
-      placeholderMsg.style.display = 'none';
-      stage.style.minHeight = 'unset';
+  function kodularPickImage() {
+    hiddenImageInput.click();
+  }
 
-      const wrapperW = canvasWrapper.clientWidth - 24;
-      baseStageWidth = Math.min(wrapperW, 750);
-      currentZoom = 1.0;
-      zoomContainer.style.width = baseStageWidth + 'px';
+  hiddenImageInput.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      bgImage.onload = function() {
+        bgImage.style.display = 'block';
+        placeholderMsg.style.display = 'none';
+        stage.style.minHeight = 'unset';
 
-      helperCanvas.width = bgImage.naturalWidth;
-      helperCanvas.height = bgImage.naturalHeight;
-      helperCtx.clearRect(0, 0, helperCanvas.width, helperCanvas.height);
-      helperCtx.drawImage(bgImage, 0, 0);
+        const wrapperW = canvasWrapper.clientWidth - 24;
+        baseStageWidth = Math.min(wrapperW, 750);
+        currentZoom = 1.0;
+        zoomContainer.style.width = baseStageWidth + 'px';
 
-      renderAllElementsFromRelative();
-      sendToKodular('IMAGE_LOADED');
+        helperCanvas.width = bgImage.naturalWidth;
+        helperCanvas.height = bgImage.naturalHeight;
+        helperCtx.clearRect(0, 0, helperCanvas.width, helperCanvas.height);
+        helperCtx.drawImage(bgImage, 0, 0);
+
+        renderAllElementsFromRelative();
+        sendToKodular('IMAGE_LOADED');
+      };
+      bgImage.src = event.target.result;
     };
-    bgImage.src = src;
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  });
+
+  function kodularPickFont() {
+    hiddenFontInput.click();
   }
 
-  async function kodularLoadFontBase64(fontName, base64Str) {
-    const dataUrl = base64Str.startsWith('data:') ? base64Str : 'data:font/ttf;base64,' + base64Str;
-    const familyId = 'CustomFont_' + Date.now();
-    try {
-      const fontFace = new FontFace(familyId, `url("${dataUrl}")`);
-      const loadedFace = await fontFace.load();
-      document.fonts.add(loadedFace);
-      activeFontFamily = familyId;
-      if (selectedItem && selectedItem.dataset.type === 'text') {
-        selectedItem.dataset.fontId = familyId;
-        selectedItem.style.setProperty('font-family', `"${familyId}", sans-serif`, 'important');
+  hiddenFontInput.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async function(event) {
+      const arrayBuffer = event.target.result;
+      const bytes = new Uint8Array(arrayBuffer);
+      let binary = '';
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binary += String.fromCharCode(bytes[i]);
       }
-      sendToKodular('FONT_LOADED:' + fontName);
-    } catch (e) {
-      sendToKodular('ERROR:FONT_FAILED');
-    }
-  }
+      const base64 = btoa(binary);
+      const ext = file.name.split('.').pop().toLowerCase();
+      let mime = 'font/ttf';
+      if (ext === 'otf') mime = 'font/otf';
+      else if (ext === 'woff') mime = 'font/woff';
+      else if (ext === 'woff2') mime = 'font/woff2';
+
+      const dataUrl = `data:${mime};base64,${base64}`;
+      const familyId = 'CustomFont_' + Date.now();
+      try {
+        const fontFace = new FontFace(familyId, `url("${dataUrl}")`);
+        const loadedFace = await fontFace.load();
+        document.fonts.add(loadedFace);
+        activeFontFamily = familyId;
+        if (selectedItem && selectedItem.dataset.type === 'text') {
+          selectedItem.dataset.fontId = familyId;
+          selectedItem.style.setProperty('font-family', `"${familyId}", sans-serif`, 'important');
+        }
+        sendToKodular('FONT_LOADED:' + file.name);
+      } catch (err) {
+        sendToKodular('ERROR:FONT_FAILED');
+      }
+    };
+    reader.readAsArrayBuffer(file);
+    e.target.value = '';
+  });
 
   function addPatchBox(colorHex = '#ffffff') {
     itemCounter++;
@@ -646,8 +686,13 @@
       return;
     }
     const dataUrl = await buildMergedDataUrl();
-    const pureBase64 = dataUrl.split(',')[1];
-    sendToKodular('SAVE_IMAGE:' + pureBase64);
+    const link = document.createElement('a');
+    link.download = 'contract_' + Date.now() + '.png';
+    link.href = dataUrl;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    sendToKodular('IMAGE_SAVED');
   }
 
   async function exportCleanPDF() {
