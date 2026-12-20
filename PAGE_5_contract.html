@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عقد إيجار - Tenancy Contract</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #1e293b;
+  }
+
+  /* Align Vertical: Center (2) & Align Horizontal: Center */
+  .center-container {
+    display: table;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+  }
+
+  .center-cell {
+    display: table-cell;
+    vertical-align: middle; /* Align Vertical: Center */
+    text-align: center;
+  }
+
+  .page {
+    width: 200mm;
+    background: #ffffff;
+    padding: 10mm 9mm;
+    margin: 0 auto;
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    text-align: right;
+  }
+
+  .sec-banner {
+    background-color: #0d635d !important;
+    color: #ffffff !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4.5px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+
+  .sec-banner .right { display: flex; align-items: center; gap: 16px; }
+  .sec-banner .left { direction: ltr; }
+
+  table.data-tbl { width: 100%; border-collapse: collapse; margin-bottom: 2px; }
+  table.data-tbl tr:nth-child(odd) { background-color: #f4f6f7 !important; }
+  table.data-tbl tr:nth-child(even) { background-color: #eaeff1 !important; }
+  table.data-tbl td { padding: 5px 7px; font-size: 10px; border-bottom: 1px solid #ffffff; vertical-align: middle; }
+
+  .lbl-ar { color: #64748b; text-align: right; width: 18%; font-weight: 600; }
+  .val { color: #0f172a; text-align: center; width: 20%; font-weight: 700; }
+  .lbl-en { color: #64748b; text-align: left; direction: ltr; width: 12%; font-weight: 600; font-size: 9px !important; }
+
+  .rep-bar {
+    background-color: #f4f6f7 !important;
+    display: flex;
+    justify-content: space-between;
+    padding: 5.5px 12px;
+    font-size: 10px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  [contenteditable="true"]:focus {
+    outline: 1.5px dashed #0d635d;
+    background-color: #ecfdf5 !important;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+    padding-top: 10px;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  @media print {
+    html, body, .center-container {
+      width: 210mm;
+      height: 297mm;
+      min-height: 297mm;
+    }
+    .center-cell {
+      vertical-align: middle;
+    }
+    .page {
+      margin: 0 auto;
+      width: 210mm;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="center-container">
+    <div class="center-cell">
+      <!-- ==================== PAGE 2 ==================== -->
+      <div class="page">
+        <table class="data-tbl">
+          <tr>
+            <td class="lbl-ar">نوع الهوية:</td><td class="val" contenteditable="true">الهوية الوطنية</td><td class="lbl-en">ID Type</td>
+            <td class="lbl-ar">رقم الهوية:</td><td class="val" contenteditable="true"></td><td class="lbl-en">ID No.</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">رقم الجوال:</td><td class="val" dir="ltr" contenteditable="true">+966</td><td class="lbl-en">Mobile No.</td>
+            <td class="lbl-ar">البريد الإلكتروني:</td><td class="val" contenteditable="true"></td><td class="lbl-en">Email</td>
+          </tr>
+        </table>
+
+        <div class="sec-banner"><div class="right"><span>7</span><span>بيانات مستندات الملكية</span></div><span class="left">Ownership document Data</span></div>
+        <table class="data-tbl">
+          <tr>
+            <td class="lbl-ar">رقم المستند:</td><td class="val" dir="ltr" contenteditable="true">520207021665-</td><td class="lbl-en">Title Deed No:</td>
+            <td class="lbl-ar">جهة الإصدار:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Issuer:</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">تاريخ الإصدار:</td><td class="val" dir="ltr" contenteditable="true">2020-10-14</td><td class="lbl-en">Issue Date:</td>
+            <td class="lbl-ar">مكان الإصدار:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Place of Issue:</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">نوع الصك:</td><td class="val" contenteditable="true">أخرى</td><td class="lbl-en">Title deed type:</td>
+            <td class="lbl-ar"></td><td class="val"></td><td class="lbl-en"></td>
+          </tr>
+        </table>
+
+        <div class="sec-banner"><div class="right"><span>8</span><span>بيانات العقار</span></div><span class="left">Property Data</span></div>
+        <table class="data-tbl">
+          <tr>
+            <td class="lbl-ar">العنوان الوطني:</td><td class="val" colspan="4" contenteditable="true"></td><td class="lbl-en">National Address</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">وصف موقع العقار حسب الصك:</td><td class="val" colspan="4" contenteditable="true"></td><td class="lbl-en">Location description of property based on deed</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">نوع بناء العقار:</td><td class="val" contenteditable="true">عمارة</td><td class="lbl-en">Property Type</td>
+            <td class="lbl-ar">الغرض من استخدام العقار:</td><td class="val" contenteditable="true">سكن عائلات</td><td class="lbl-en">Property Usage</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">عدد الطوابق:</td><td class="val" contenteditable="true">4</td><td class="lbl-en">Number of Floors</td>
+            <td class="lbl-ar">عدد الوحدات:</td><td class="val" contenteditable="true">20</td><td class="lbl-en">Number of Units</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">عدد المصاعد:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Number of Elevators</td>
+            <td class="lbl-ar">عدد المواقف:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Number of Parking Lots</td>
+          </tr>
+        </table>
+
+        <div class="sec-banner"><div class="right"><span>9</span><span>بيانات الوحدات الإيجاريّة</span></div><span class="left">Rental Units Data</span></div>
+        <table class="data-tbl">
+          <tr>
+            <td class="lbl-ar">نوع الوحدة:</td><td class="val" contenteditable="true">شقّة</td><td class="lbl-en">Unit Type</td>
+            <td class="lbl-ar">رقم الوحدة:</td><td class="val" dir="ltr" contenteditable="true">6-</td><td class="lbl-en">Unit No.</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">رقم الطابق:</td><td class="val" contenteditable="true">2</td><td class="lbl-en">Floor No.</td>
+            <td class="lbl-ar">مساحة الوحدة:</td><td class="val" contenteditable="true">100.0</td><td class="lbl-en">Unit Area</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">مؤثّثة:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Furnished</td>
+            <td class="lbl-ar">خزائن مطبخ مركّبة:</td><td class="val" contenteditable="true">لا</td><td class="lbl-en">Kitchen Cabinets Installed</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">عدد وحدات التكييف:</td><td class="val" contenteditable="true">0</td><td class="lbl-en">Number of AC units</td>
+            <td class="lbl-ar">حالة التأثيث:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Furnishing Status</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">نوع الغرفة:</td><td class="val" contenteditable="true">صالات</td><td class="lbl-en">Room Type</td>
+            <td class="lbl-ar">العدد:</td><td class="val" contenteditable="true">1</td><td class="lbl-en">Number</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">نوع الغرفة:</td><td class="val" contenteditable="true">مطبخ</td><td class="lbl-en">Room Type</td>
+            <td class="lbl-ar">العدد:</td><td class="val" contenteditable="true">1</td><td class="lbl-en">Number</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">نوع الغرفة:</td><td class="val" contenteditable="true">غرف نوم</td><td class="lbl-en">Room Type</td>
+            <td class="lbl-ar">العدد:</td><td class="val" contenteditable="true">3</td><td class="lbl-en">Number</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">رقم عدّاد الكهرباء:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Electricity meter number</td>
+            <td class="lbl-ar">القراءة الحاليّة:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Current meter reading</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">رقم عدّاد الغاز:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Gas meter number</td>
+            <td class="lbl-ar">القراءة الحاليّة:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Current meter reading</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">رقم عدّاد المياه:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Water meter number</td>
+            <td class="lbl-ar">القراءة الحاليّة:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Current meter reading</td>
+          </tr>
+        </table>
+
+        <div class="sec-banner"><div class="right"><span>10</span><span>صلاحيات المستأجر</span></div><span class="left">Tenant Authority</span></div>
+        <div class="rep-bar"><span contenteditable="true">-</span><span></span></div>
+
+        <div class="sec-banner"><div class="right"><span>11</span><span>البيانات الماليّة</span></div><span class="left">Financial Data</span></div>
+        <table class="data-tbl">
+          <tr>
+            <td class="lbl-ar">مبلغ الضمان (لا يدخل ضمن القيمة الإجمالية لعقد الإيجار):</td><td class="val" colspan="4" contenteditable="true">-</td><td class="lbl-en">Security Deposit (Not included in total contract amount):</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">أجرة الكهرباء:</td><td class="val" contenteditable="true">0</td><td class="lbl-en">Electricity Annual Amount</td>
+            <td class="lbl-ar">أجرة الغاز:</td><td class="val" contenteditable="true">0</td><td class="lbl-en">Gas Annual Amount</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">أجرة المياه:</td><td class="val" contenteditable="true">0</td><td class="lbl-en">Water Annual Amount</td>
+            <td class="lbl-ar">أجرة المواقف:</td><td class="val" contenteditable="true">0</td><td class="lbl-en">Parking Annual Amount</td>
+          </tr>
+          <tr>
+            <td class="lbl-ar">قيمة الإيجار:</td><td class="val" contenteditable="true">40000.00 ﷼</td><td class="lbl-en">Annual Rent</td>
+            <td class="lbl-ar">عدد المواقف المستأجرة:</td><td class="val" contenteditable="true">0</td><td class="lbl-en">Parking Lots Rented:</td>
+          </tr>
+        </table>
+        <div class="footer">( 2 )</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
