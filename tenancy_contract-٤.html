@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عقد إيجار - Tenancy Contract</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', Arial, sans-serif;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #1e293b;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 280mm;
+    background: #ffffff;
+    padding: 10mm 9mm;
+    margin: 0 auto 10px auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+    border-bottom: 1px dashed #cbd5e1;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+    border-bottom: none;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .title-block { text-align: center; }
+  .title-block h1 { color: #0d635d; font-size: 23px; font-weight: 800; letter-spacing: 1px; }
+  .title-block p { color: #94a3b8; font-size: 11.5px; font-weight: 600; }
+
+  .logos-block { display: flex; align-items: center; gap: 12px; }
+  .rega-box { display: flex; align-items: center; gap: 8px; border-left: 1px solid #cbd5e1; padding-left: 12px; }
+  .rega-text .en-main { color: #0d635d; font-weight: 800; font-size: 21px; line-height: 1; }
+  .rega-text .ar-sub { color: #0d635d; font-weight: 700; font-size: 10.5px; }
+  .rega-text .en-sub { color: #64748b; font-size: 6.8px; font-weight: 700; }
+  .ejar-box { text-align: center; }
+  .ejar-box .ar { color: #1e293b; font-weight: 800; font-size: 13px; }
+  .ejar-box .en { color: #0d635d; font-weight: 700; font-size: 10px; }
+
+  .notice {
+    text-align: center;
+    color: #d3683b;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+
+  .sec-banner {
+    background-color: #0d635d !important;
+    color: #ffffff !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 5px;
+  }
+
+  .sec-banner .right { display: flex; align-items: center; gap: 16px; }
+  .sec-banner .left { direction: ltr; }
+
+  table.data-tbl { width: 100%; border-collapse: collapse; margin-bottom: 2px; }
+  table.data-tbl tr:nth-child(odd) { background-color: #f4f6f7 !important; }
+  table.data-tbl tr:nth-child(even) { background-color: #eaeff1 !important; }
+  table.data-tbl td { padding: 4.5px 7px; font-size: 10px; border-bottom: 1px solid #ffffff; vertical-align: middle; }
+
+  .lbl-ar { color: #64748b; text-align: right; width: 18%; font-weight: 600; }
+  .val { color: #0f172a; text-align: center; width: 20%; font-weight: 700; }
+  .lbl-en { color: #64748b; text-align: left; direction: ltr; width: 12%; font-weight: 600; font-size: 9px !important; }
+
+  .rep-bar {
+    background-color: #f4f6f7 !important;
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 12px;
+    font-size: 10px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  table.pay-tbl { width: 100%; border-collapse: collapse; margin-top: 4px; text-align: center; font-size: 9.5px; }
+  table.pay-tbl th { background-color: #6c7a82 !important; color: #ffffff !important; padding: 5px 4px; border: 1px solid #ffffff; font-weight: 700; }
+  table.pay-tbl td { background-color: #f4f6f7 !important; padding: 5px 4px; border: 1px solid #e2e8f0; font-weight: 700; }
+
+  .clause-header {
+    background-color: #e2e8f0 !important;
+    color: #0d635d !important;
+    font-weight: 700;
+    font-size: 10.5px;
+    padding: 3.5px 10px;
+    margin-top: 5px;
+    margin-bottom: 3px;
+  }
+
+  .clause-item {
+    display: flex;
+    gap: 8px;
+    font-size: 9.3px;
+    line-height: 1.5;
+    margin-bottom: 3.5px;
+    text-align: justify;
+  }
+
+  .clause-num { color: #64748b; font-weight: 700; min-width: 26px; }
+  .sub-clause { padding-right: 22px; }
+
+  table.app-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5px;
+    margin-top: 4px;
+  }
+
+  table.app-tbl th {
+    background-color: #cbd5e1 !important;
+    color: #1e293b !important;
+    padding: 5px 6px;
+    border: 1px solid #94a3b8;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  table.app-tbl td {
+    padding: 4.5px 7px;
+    border: 1px solid #94a3b8;
+    vertical-align: middle;
+    line-height: 1.45;
+  }
+
+  .c-num { width: 8%; text-align: center; font-weight: 700; color: #334155; }
+  .c-term { width: 22%; text-align: center; font-weight: 700; color: #0f172a; background-color: #f8fafc !important; }
+  .c-desc { width: 70%; text-align: right; color: #1e293b; }
+
+  [contenteditable="true"]:focus {
+    outline: 1.5px dashed #0d635d;
+    background-color: #ecfdf5 !important;
+  }
+
+  .footer {
+    margin-top: auto;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+    padding-top: 6px;
+  }
+
+  @media print {
+    .page { margin: 0; border: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page">
+  <div class="header">
+    <div class="title-block">
+      <h1>عــقــــد إيــجــــار</h1>
+      <p>TENANCY CONTRACT</p>
+    </div>
+    <div class="logos-block">
+      <div class="rega-box">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+          <path d="M5 10L18 20L5 30V10Z" fill="#17a589"/>
+          <path d="M22 5L35 15H22V5Z" fill="#0d635d"/>
+          <path d="M22 35L35 25H22V35Z" fill="#17a589"/>
+          <path d="M12 5L20 15L28 5H12Z" fill="#48c9b0"/>
+          <path d="M12 35L20 25L28 35H12Z" fill="#0d635d"/>
+        </svg>
+        <div class="rega-text">
+          <div class="en-main">REGA</div>
+          <div class="ar-sub">الهيئة العامة للعقار</div>
+          <div class="en-sub">REAL ESTATE GENERAL AUTHORITY</div>
+        </div>
+      </div>
+      <div class="ejar-box">
+        <svg width="30" height="24" viewBox="0 0 40 32" fill="none">
+          <path d="M4 12L20 4L36 12V16L20 8L4 16V12Z" fill="#0d635d"/>
+          <path d="M8 18L20 12L32 18V22L20 16L8 22V18Z" fill="#17a589"/>
+          <path d="M12 24L20 20L28 24V28L20 24L12 28V24Z" fill="#d4ac0d"/>
+        </svg>
+        <div class="ar">إيجار</div>
+        <div class="en">EJAR</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice">
+    يعتبر هذا العقد عقدًا موثقًا وسندًا<br>
+    تنفيذيًا بموجب قرار مجلس الوزراء رقم ( ١٣١ ) وتاريخ ١٤٣٥/٤/٣ هـ
+  </div>
+
+  <div class="sec-banner"><div class="right"><span>1</span><span>بيانات العقد</span></div><span class="left">Contract Data</span></div>
+  <table class="data-tbl">
+    <tr>
+      <td class="lbl-ar">رقم سجل العقد:</td><td class="val" dir="ltr" contenteditable="true"> / 1-0</td><td class="lbl-en">Contract No.</td>
+      <td class="lbl-ar">نوع العقد:</td><td class="val" contenteditable="true">جديد</td><td class="lbl-en">Contract Type</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">تاريخ إبرام العقد:</td><td class="val" dir="ltr" contenteditable="true">2025-06-01</td><td class="lbl-en">Contract Sealing Date</td>
+      <td class="lbl-ar">مكان إبرام العقد:</td><td class="val" contenteditable="true"></td><td class="lbl-en">Contract Sealing Location</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">تاريخ بداية مدة الإيجار:</td><td class="val" dir="ltr" contenteditable="true">2025-06-01</td><td class="lbl-en">Tenancy Start Date</td>
+      <td class="lbl-ar">تاريخ نهاية مدة الإيجار:</td><td class="val" dir="ltr" contenteditable="true">2026-06-01</td><td class="lbl-en">Tenancy End Date</td>
+    </tr>
+  </table>
+
+  <div class="sec-banner"><div class="right"><span>2</span><span>بيانات المؤجّر</span></div><span class="left">Lessor Data</span></div>
+  <table class="data-tbl">
+    <tr>
+      <td class="lbl-ar">الاسم:</td><td class="val" colspan="4" contenteditable="true"></td><td class="lbl-en">Name</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">الجنسية:</td><td class="val" contenteditable="true">المملكة العربية السعودية</td><td class="lbl-en">Nationality</td>
+      <td class="lbl-ar"></td><td class="val"></td><td class="lbl-en"></td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">نوع الهوية:</td><td class="val" contenteditable="true">هوية وطنية</td><td class="lbl-en">ID Type</td>
+      <td class="lbl-ar">رقم الهوية:</td><td class="val" contenteditable="true"></td><td class="lbl-en">ID No.</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">رقم الجوال:</td><td class="val" dir="ltr" contenteditable="true">+966</td><td class="lbl-en">Mobile No.</td>
+      <td class="lbl-ar">البريد الإلكتروني:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Email</td>
+    </tr>
+  </table>
+
+  <div class="sec-banner"><div class="right"><span>3</span><span>بيانات مُمثّل المؤجّر</span></div><span class="left">Lessor Representative Data</span></div>
+  <div class="rep-bar"><span contenteditable="true">المؤجر ممثل بنفسه.</span><span dir="ltr">The lessor is represented by himself or herself.</span></div>
+
+  <div class="sec-banner"><div class="right"><span>4</span><span>بيانات المستأجر</span></div><span class="left">Tenant Data</span></div>
+  <table class="data-tbl">
+    <tr>
+      <td class="lbl-ar">الاسم:</td><td class="val" colspan="4" contenteditable="true"></td><td class="lbl-en">Name</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">الجنسية:</td><td class="val" contenteditable="true">المملكة العربية السعودية</td><td class="lbl-en">Nationality</td>
+      <td class="lbl-ar"></td><td class="val"></td><td class="lbl-en"></td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">نوع الهوية:</td><td class="val" contenteditable="true">هوية وطنية</td><td class="lbl-en">ID Type</td>
+      <td class="lbl-ar">رقم الهوية:</td><td class="val" contenteditable="true"></td><td class="lbl-en">ID No.</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">رقم الجوال:</td><td class="val" dir="ltr" contenteditable="true">+966</td><td class="lbl-en">Mobile No.</td>
+      <td class="lbl-ar">البريد الإلكتروني:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Email</td>
+    </tr>
+  </table>
+
+  <div class="sec-banner"><div class="right"><span>5</span><span>بيانات مُمثّل المستأجر</span></div><span class="left">Tenant Representative Data</span></div>
+  <div class="rep-bar"><span contenteditable="true">المستأجر مُمثل بنفسه.</span><span dir="ltr">The tenant is represented by himself or herself.</span></div>
+
+  <div class="sec-banner"><div class="right"><span>6</span><span>بيانات منشأة الوساطة العقارية</span></div><span class="left">Brokerage Entity and Broker Data</span></div>
+  <table class="data-tbl">
+    <tr>
+      <td class="lbl-ar">اسم منشأة الوساطة العقارية:</td><td class="val" colspan="4" contenteditable="true"></td><td class="lbl-en">Brokerage Entity Name</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">عنوان منشأة الوساطة العقارية:</td><td class="val" colspan="4" contenteditable="true"></td><td class="lbl-en">Brokerage Entity Address</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">رقم السجل التجاري:</td><td class="val" contenteditable="true"></td><td class="lbl-en">CR No.</td>
+      <td class="lbl-ar">رقم الهاتف:</td><td class="val" contenteditable="true"></td><td class="lbl-en">Landline No.</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar"></td><td class="val"></td><td class="lbl-en"></td>
+      <td class="lbl-ar">رقم الفاكس:</td><td class="val" contenteditable="true"></td><td class="lbl-en">Fax No.</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">اسم الموظف:</td><td class="val" colspan="4" contenteditable="true"></td><td class="lbl-en">Broker Name</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">الجنسية:</td><td class="val" contenteditable="true">المملكة العربية السعودية</td><td class="lbl-en">Nationality</td>
+      <td class="lbl-ar"></td><td class="val"></td><td class="lbl-en"></td>
+    </tr>
+  </table>
+  <div class="footer">( 1 )</div>
+</div>
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page">
+  <table class="data-tbl">
+    <tr>
+      <td class="lbl-ar">نوع الهوية:</td><td class="val" contenteditable="true">الهوية الوطنية</td><td class="lbl-en">ID Type</td>
+      <td class="lbl-ar">رقم الهوية:</td><td class="val" contenteditable="true"></td><td class="lbl-en">ID No.</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">رقم الجوال:</td><td class="val" dir="ltr" contenteditable="true">+966</td><td class="lbl-en">Mobile No.</td>
+      <td class="lbl-ar">البريد الإلكتروني:</td><td class="val" contenteditable="true"></td><td class="lbl-en">Email</td>
+    </tr>
+  </table>
+
+  <div class="sec-banner"><div class="right"><span>7</span><span>بيانات مستندات الملكية</span></div><span class="left">Ownership document Data</span></div>
+  <table class="data-tbl">
+    <tr>
+      <td class="lbl-ar">رقم المستند:</td><td class="val" dir="ltr" contenteditable="true">520207021665-</td><td class="lbl-en">Title Deed No:</td>
+      <td class="lbl-ar">جهة الإصدار:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Issuer:</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">تاريخ الإصدار:</td><td class="val" dir="ltr" contenteditable="true">2020-10-14</td><td class="lbl-en">Issue Date:</td>
+      <td class="lbl-ar">مكان الإصدار:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Place of Issue:</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">نوع الصك:</td><td class="val" contenteditable="true">أخرى</td><td class="lbl-en">Title deed type:</td>
+      <td class="lbl-ar"></td><td class="val"></td><td class="lbl-en"></td>
+    </tr>
+  </table>
+
+  <div class="sec-banner"><div class="right"><span>8</span><span>بيانات العقار</span></div><span class="left">Property Data</span></div>
+  <table class="data-tbl">
+    <tr>
+      <td class="lbl-ar">العنوان الوطني:</td><td class="val" colspan="4" contenteditable="true"></td><td class="lbl-en">National Address</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">وصف موقع العقار حسب الصك:</td><td class="val" colspan="4" contenteditable="true"></td><td class="lbl-en">Location description of property based on deed</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">نوع بناء العقار:</td><td class="val" contenteditable="true">عمارة</td><td class="lbl-en">Property Type</td>
+      <td class="lbl-ar">الغرض من استخدام العقار:</td><td class="val" contenteditable="true">سكن عائلات</td><td class="lbl-en">Property Usage</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">عدد الطوابق:</td><td class="val" contenteditable="true">4</td><td class="lbl-en">Number of Floors</td>
+      <td class="lbl-ar">عدد الوحدات:</td><td class="val" contenteditable="true">20</td><td class="lbl-en">Number of Units</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">عدد المصاعد:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Number of Elevators</td>
+      <td class="lbl-ar">عدد المواقف:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Number of Parking Lots</td>
+    </tr>
+  </table>
+
+  <div class="sec-banner"><div class="right"><span>9</span><span>بيانات الوحدات الإيجاريّة</span></div><span class="left">Rental Units Data</span></div>
+  <table class="data-tbl">
+    <tr>
+      <td class="lbl-ar">نوع الوحدة:</td><td class="val" contenteditable="true">شقّة</td><td class="lbl-en">Unit Type</td>
+      <td class="lbl-ar">رقم الوحدة:</td><td class="val" dir="ltr" contenteditable="true">6-</td><td class="lbl-en">Unit No.</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">رقم الطابق:</td><td class="val" contenteditable="true">2</td><td class="lbl-en">Floor No.</td>
+      <td class="lbl-ar">مساحة الوحدة:</td><td class="val" contenteditable="true">100.0</td><td class="lbl-en">Unit Area</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">مؤثّثة:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Furnished</td>
+      <td class="lbl-ar">خزائن مطبخ مركّبة:</td><td class="val" contenteditable="true">لا</td><td class="lbl-en">Kitchen Cabinets Installed</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">عدد وحدات التكييف:</td><td class="val" contenteditable="true">0</td><td class="lbl-en">Number of AC units</td>
+      <td class="lbl-ar">حالة التأثيث:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Furnishing Status</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">نوع الغرفة:</td><td class="val" contenteditable="true">صالات</td><td class="lbl-en">Room Type</td>
+      <td class="lbl-ar">العدد:</td><td class="val" contenteditable="true">1</td><td class="lbl-en">Number</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">نوع الغرفة:</td><td class="val" contenteditable="true">مطبخ</td><td class="lbl-en">Room Type</td>
+      <td class="lbl-ar">العدد:</td><td class="val" contenteditable="true">1</td><td class="lbl-en">Number</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">نوع الغرفة:</td><td class="val" contenteditable="true">غرف نوم</td><td class="lbl-en">Room Type</td>
+      <td class="lbl-ar">العدد:</td><td class="val" contenteditable="true">3</td><td class="lbl-en">Number</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">رقم عدّاد الكهرباء:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Electricity meter number</td>
+      <td class="lbl-ar">القراءة الحاليّة:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Current meter reading</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">رقم عدّاد الغاز:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Gas meter number</td>
+      <td class="lbl-ar">القراءة الحاليّة:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Current meter reading</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">رقم عدّاد المياه:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Water meter number</td>
+      <td class="lbl-ar">القراءة الحاليّة:</td><td class="val" contenteditable="true">-</td><td class="lbl-en">Current meter reading</td>
+    </tr>
+  </table>
+
+  <div class="sec-banner"><div class="right"><span>10</span><span>صلاحيات المستأجر</span></div><span class="left">Tenant Authority</span></div>
+  <div class="rep-bar"><span contenteditable="true">-</span><span></span></div>
+
+  <div class="sec-banner"><div class="right"><span>11</span><span>البيانات الماليّة</span></div><span class="left">Financial Data</span></div>
+  <table class="data-tbl">
+    <tr>
+      <td class="lbl-ar">مبلغ الضمان (لا يدخل ضمن القيمة الإجمالية لعقد الإيجار):</td><td class="val" colspan="4" contenteditable="true">-</td><td class="lbl-en">Security Deposit (Not included in total contract amount):</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">أجرة الكهرباء:</td><td class="val" contenteditable="true">0</td><td class="lbl-en">Electricity Annual Amount</td>
+      <td class="lbl-ar">أجرة الغاز:</td><td class="val" contenteditable="true">0</td><td class="lbl-en">Gas Annual Amount</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">أجرة المياه:</td><td class="val" contenteditable="true">0</td><td class="lbl-en">Water Annual Amount</td>
+      <td class="lbl-ar">أجرة المواقف:</td><td class="val" contenteditable="true">0</td><td class="lbl-en">Parking Annual Amount</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">قيمة الإيجار:</td><td class="val" contenteditable="true">40000.00 ﷼</td><td class="lbl-en">Annual Rent</td>
+      <td class="lbl-ar">عدد المواقف المستأجرة:</td><td class="val" contenteditable="true">0</td><td class="lbl-en">Parking Lots Rented:</td>
+    </tr>
+  </table>
+  <div class="footer">( 2 )</div>
+</div>
+
+<!-- ==================== PAGE 3 ==================== -->
+<div class="page">
+  <table class="data-tbl">
+    <tr>
+      <td class="lbl-ar">دفعة الإيجار الدورية:</td><td class="val" contenteditable="true">40000.00 ﷼</td><td class="lbl-en">Regular Rent Payment:</td>
+      <td class="lbl-ar">دورة سداد الإيجار:</td><td class="val" contenteditable="true">دفعة لمرة واحدة</td><td class="lbl-en">Rent payment cycle</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">دفعة الإيجار الأخيرة:</td><td class="val" contenteditable="true">40000.00 ﷼</td><td class="lbl-en">Last Rent Payment:</td>
+      <td class="lbl-ar">عدد دفعات الإيجار:</td><td class="val" contenteditable="true">1</td><td class="lbl-en">Number of Rent Payments:</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">إجمالي قيمة العقد:</td><td class="val" colspan="4" contenteditable="true">40000.00 ﷼</td><td class="lbl-en">Total Contract value</td>
+    </tr>
+    <tr>
+      <td class="lbl-ar">قنوات الدفع المتاحة:</td><td class="val" colspan="4" contenteditable="true">مدى سداد</td><td class="lbl-en">Available payment methods</td>
+    </tr>
+  </table>
+
+  <div class="sec-banner"><div class="right"><span>12</span><span>جدول سداد الدّفعات</span></div><span class="left">Rent Payments Schedule</span></div>
+  <table class="pay-tbl">
+    <thead>
+      <tr>
+        <th>الرقم المسلسل<br>No</th>
+        <th>تاريخ الاستحقاق (م)<br>Due Date(AD)</th>
+        <th>نهاية مهلة السداد (م)<br>End of payment deadline(AD)</th>
+        <th>الفترة الإيجارية<br>Rental Period</th>
+        <th>تاريخ الاستحقاق (هـ)<br>Due Date(AH)</th>
+        <th>نهاية مهلة السداد (هـ)<br>End of payment deadline(AH)</th>
+        <th>القيمة<br>Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td contenteditable="true">1</td>
+        <td contenteditable="true">2025-06-01</td>
+        <td contenteditable="true">2025-06-28</td>
+        <td contenteditable="true">364 يوم</td>
+        <td contenteditable="true">1446-12-04</td>
+        <td contenteditable="true">1447-01-02</td>
+        <td contenteditable="true">40000.00 ﷼</td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="font-size: 9.5px; color: #64748b; font-weight: 700; margin: 4px 0;">قيمة إيجارية متغيرة سنوياً: <span contenteditable="true" style="color:#0f172a;">لا</span></div>
+
+  <div class="sec-banner"><div class="right"><span>13</span><span>التزامات الأطراف</span></div><span class="left">Obligations by Parties</span></div>
+  
+  <div class="clause-header">المادة الأولى:</div>
+  <div class="clause-item"><div class="clause-num"></div><div contenteditable="true">تُعدّ البيانات المحدّدة في البنود من (1 - 12) أعلاه جزءًا لا يتجزأ من هذا العقد ومفسّرة ومكمّلة له.</div></div>
+
+  <div class="clause-header">المادة الثانية: محل العقد</div>
+  <div class="clause-item"><div class="clause-num"></div><div contenteditable="true">اتّفق المؤجّر والمستأجر بموجب هذا العقد على تأجير الوحدات الإيجاريّة المحدّدة بالبند رقم (9) وفقًا للشروط والأحكام والالتزامات المنصوص عليها في هذا العقد. ويقرّ المستأجر بمعاينته للوحدة/للوحدات الإيجاريّة، وقبوله للتعاقد حسب الأوصاف المذكورة، وأنّها صالحة للسّكن.</div></div>
+
+  <div class="clause-header">المادة الثالثة: مدّة الإيجار</div>
+  <div class="clause-item"><div class="clause-num">1/3</div><div contenteditable="true">مدّة هذا العقد (364) يومًا تبدأ من تاريخ 04-12-1446 هـ الموافق 01-06-2025 م، وتنتهي بتاريخ 15-12-1447 هـ الموافق 01-06-2026 م. وفي حال وجود اختلاف بين التاريخين الهجري والميلادي، يُعمل بالتاريخ الميلادي في جميع بنود العقد.</div></div>
+  <div class="clause-item"><div class="clause-num">2/3</div><div contenteditable="true">تتجدّد مدّة عقد الإيجار تلقائيًا لمدة مماثلة، ما لم يشعر أحد الطرفين الطرف الآخر بعدم الرغبة في التجديد قبل (60) يومًا على الأقل من تاريخ انتهاء مدة العقد.</div></div>
+  <div class="clause-item"><div class="clause-num">3/3</div><div contenteditable="true">يستثنى من الفقرة (2/3) العقارات في مدينة الرياض وفق قرار أمر... رقم... وتاريخ... وأي مدن أخرى تحدد بقرار يصدر من مجلس إدارة الهيئة العامة للعقار، بحيث تتجدد مدة عقد الإيجار تلقائياً لمدة مماثلة ما لم تتحقق إحدى الحالات التالية: أ. إخطار المستأجر للمؤجر من خلال إيجار بعدم رغبته بتجديد العقد قبل (60) يوماً من تاريخ انتهاء مدة عقد الإيجار. ب. إخطار المؤجر للمستأجر بعدم رغبته بتجديد العقد قبل (60) يوماً من تاريخ انتهاء مدة عقد الإيجار، ويشترط أن يكون سبب عدم الرغبة في التجديد تخلف المستأجر عن السداد، أو وجود عيوب هيكلية في الوحدة الإيجارية تؤثر على سلامتها وسلامة الساكنين وفق تقرير فني من الجهة الحكومية المختصة نظاماً، أو الاستخدام الشخصي للعقار من قبل المؤجر أو أحد أقاربه من الدرجة الأولى بشرط إخطار المؤجر للمستأجر بمدة لا تقل عن (365) يوماً من تاريخ عدم التجديد للعقود التي تزيد مدتها عن سنة، أو أي حالات أخرى يقررها مجلس إدارة الهيئة العامة للعقار، وفق الضوابط والمعايير التي يضعها، على أن ينتهي العمل بهذا الاستثناء بعد مضي خمس سنوات من تاريخ نفاذ القرار/الأمر.</div></div>
+
+  <div class="clause-header">المادة الرابعة: الأجرة</div>
+  <div class="clause-item"><div class="clause-num">1/4</div><div contenteditable="true">إجمالي قيمة العقد (40000.00 ﷼) ، يلتزم المستأجر بدفعها للمؤجّر بحسب ما هو مذكور في البند رقم (12) من هذا العقد.</div></div>
+  <div class="clause-item"><div class="clause-num">2/4</div><div contenteditable="true">اتفق الطرفان على منح المستأجر مهلة لسداد الدفعة المستحقة حسب جدول سداد الدفعات الموضّح في البند رقم (12) من هذا العقد، قبل اتخاذ أي إجراءات بموجب المادة الخامسة عشر من هذا العقد، وفقًا للأحكام التالية:</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">1/2/4</div><div contenteditable="true">إذا كانت دورة سداد الأجرة كل (180) مئة وثمانون يومًا أو تزيد عنها فتكون مهلة السداد مدة (30) ثلاثين يومًا من تاريخ استحقاق الدفعة.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">2/2/4</div><div contenteditable="true">إذا كانت دورة سداد الأجرة أقل من (180) مئة وثمانون يومًا فتكون مهلة السداد (15) خمسة عشر يومًا من تاريخ استحقاق الدفعة.</div></div>
+  <div class="clause-item"><div class="clause-num">3/4</div><div contenteditable="true">يلتزم المستأجر بالسداد حسب وسيلة الدفع المحددة في البند رقم (11) من هذا العقد، ويلتزم بإثبات ذلك من خلال الشبكة، ولا يعتد بأي إثبات خلاف ذلك.</div></div>
+  <div class="clause-item"><div class="clause-num">4/4</div><div contenteditable="true">يحق للمؤجر تعديل قيمة الإيجار الإجمالية عند تجديد العقد بشرط إخطار المستأجر بقيمة الإيجار الجديدة قبل مدة لا تقل عن (90) يوماً من تاريخ انتهاء مدة العقد. وفي حال عدم الإخطار تبقى قيمة الإيجار كما هي دون تغيير. ويستثنى من ذلك العقارات في مدينة الرياض وفق قرار أمر ... رقم... وتاريخ... وأي مدن أخرى تحدد بقرار يصدر من مجلس إدارة الهيئة العامة للعقار، فلا يحق للمؤجر زيادة قيمة الإيجار الإجمالية، على أن ينتهي العمل بهذا الاستثناء بعد مضي خمس سنوات من تاريخ نفاذ القرار/الأمر.</div></div>
+
+  <div class="clause-header">المادة الخامسة: التزامات المستأجر</div>
+  <div class="clause-item"><div class="clause-num">1/5</div><div contenteditable="true">يلتزم المستأجر بدفع قيمة الأجرة في المواعيد المتفق عليها من خلال إحدى وسائل الدفع الإلكترونية المعتمدة في إيجار المنصوص عليها في البند رقم (11).</div></div>
+  <div class="clause-item"><div class="clause-num">2/5</div><div contenteditable="true">يلتزم المستأجر باستخدام الوحدات الإيجاريّة للغرض المخصّص لها وهو السّكني، وفق الاستعمال المعتاد لها وطبقًا للأنظمة والأعراف والتقاليد المراعاة في المملكة العربية السعودية.</div></div>
+  <div class="clause-item"><div class="clause-num">3/5</div><div contenteditable="true">يلتزم المستأجر بعدم تأجير الوحدات الإيجاريّة أو جزء منها من الباطن إذا كان لا يحقّ له ذلك، بحسب ما ورد في البند رقم (10) من هذا العقد.</div></div>
+  <div class="footer">( 3 )</div>
+</div>
+
+<!-- ==================== PAGE 4 ==================== -->
+<div class="page">
+  <div class="clause-item"><div class="clause-num">4/5</div><div contenteditable="true">لا يجوز للمستأجر أن يمنع المؤجّر من إجراء الترميمات المستعجلة التي تكون ضروريّة لحفظ الوحدات الإيجاريّة، على أن يقدّم المؤجّر ما يثبت الحاجة لهذا الإجراء بتقرير من مقيم معتمد.</div></div>
+  <div class="clause-item"><div class="clause-num">5/5</div><div contenteditable="true">يلتزم المستأجر بتسليم الوحدات الإيجاريّة للمؤجّر عند انتهاء هذا العقد، وفقًا للمادة السابعة، بالحالة التي تسلّمها المستأجر، ما لم يكن هناك تعديلات تمت بموافقة المؤجّر.</div></div>
+  <div class="clause-item"><div class="clause-num">6/5</div><div contenteditable="true">يلتزم المستأجر بعدم إزالة التحسينات، أو أعمال الديكور الثابتة والتي لا يمكن نقلها، أو أي إضافات مقامة على الوحدات الإيجارية، أو القيام بأي إجراء يترتب عليه تعديل على الوحدات الإيجارية، قبل الحصول على موافقة المؤجّر أو وكيله من خلال الشبكة، ما لم يكن له الصلاحية في ذلك حسب الصلاحيات الممنوحة له بموجب هذا العقد وفقًا للبند العاشر "صلاحية المستأجر".</div></div>
+  <div class="clause-item"><div class="clause-num">7/5</div><div contenteditable="true">يلتزم المستأجر بدفع فواتير الكهرباء والمياه والغاز المتعلّقة بالوحدات الإيجاريّة ويوافق على نقلها باسمه طوال فترة سريان هذا العقد أو بدفع مبلغ ثابت بشكل دوري للمؤجّر مقابل هذه الخدمات، وفقًا لما يتفق عليه الطرفان في البند رقم (11) .</div></div>
+  <div class="clause-item"><div class="clause-num">8/5</div><div contenteditable="true">يلتزم المستأجر بالمحافظة على الأجزاء المشتركة التابعة للعقار المشتمل على الوحدات الإيجاريّة المؤجّرة، وبأن يستعملها استعمالًا صالحًا.</div></div>
+  <div class="clause-item"><div class="clause-num">9/5</div><div contenteditable="true">عدا ما ذكر في البند رقم (9) من العقد يلتزم المستأجر بالقيام بجميع تكاليف الصيانة الاستهلاكية المعتادة المترتبة على الانتفاع بالوحدات الإيجاريّة .</div></div>
+
+  <div class="clause-header">المادة السادسة: التزامات المؤجّر</div>
+  <div class="clause-item"><div class="clause-num">1/6</div><div contenteditable="true">يلتزم المؤجّر بمسؤوليّته أثناء مدّة الإيجار عن أعمال صيانة الأجزاء والخدمات المشتركة التابعة للعقار المشتمل على الوحدات الإيجاريّة المؤجّرة وإصلاح أيّ عطل أو خلل يؤثّر على استعمالها أو الحصول على المنفعة منها، إضافة إلى مسؤوليّته عن إصلاح ما يؤثّر على سلامة المبنى، أو ما كان سببه غير ظاهر للمستأجر حال الاستئجار، وهي على سبيل المثال لا الحصر:</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">1/1/6</div><div contenteditable="true">تهريب الماء داخل الجدران أو الأسقف، ما لم يكن السّبب في ذلك خللًا في أنابيب الماء الخارجيّة، أو سوء الاستعمال من المستأجر.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">2/1/6</div><div contenteditable="true">هبوط في الأسقف أو الأرضيات أو التّصدّعات الجوهريّة في البناء، والتي تؤثّر على سلامة المبنى ما لم يكن المستأجر سببًا في ذلك.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">3/1/6</div><div contenteditable="true">خدمات الكهرباء والمياه، والمصاعد إن وجدت، وتقديم خدمات النّظافة، وغير ذلك من الخدمات المشتركة بين الوحدات العقارية .</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">4/1/6</div><div contenteditable="true">صيانة الأجهزة والأدوات الواردة في البند رقم 9 من العقد.</div></div>
+  <div class="clause-item"><div class="clause-num">2/6</div><div contenteditable="true">في حال عدم التزام المؤجّر بالقيام بالصيانة اللازمة الواردة في الفقرة (1/1/6) من هذه المادة، خلال خمسة أيام عمل، فيجوز للمستأجر التقدّم لإيجار بتقرير فني من مقيم معتمد يثبت الحاجة لذلك، ويحق له القيام بالإصلاحات اللازمة على حساب المؤجّر والرجوع عليه وفق التقرير الفني.</div></div>
+  <div class="clause-item"><div class="clause-num">3/6</div><div contenteditable="true">يلتزم المؤجّر بمسؤوليّته عن صحّة بيانات قراءة عداد الخدمات العامة كالمياه، والكهرباء، وأي بيانات مرتبطة بها، سواء وردت في العقد أو في طلب نقل عداد الخدمة من المؤجّر للمستأجر، كما يتحمّل أي تكاليف أو أضرار نتيجة الإدخال الخاطئ لأي من هذه البيانات .</div></div>
+  <div class="clause-item"><div class="clause-num">4/6</div><div contenteditable="true">يلتزم المؤجّر بما قد يُفرض من رسوم خدمات على الوحدات الإيجاريّة من قبل الجهات المختصّة، باستثناء ماورد في البند رقم (11).</div></div>
+
+  <div class="clause-header">المادة السابعة: الاستلام والتسليم</div>
+  <div class="clause-item"><div class="clause-num">1/7</div><div contenteditable="true">يلتزم الطرفان بإتمام إجراءات استلام وتسليم الوحدة الإيجارية، حسب النماذج المعتمدة من إيجار ووفقًا لإجراءاتها واشتراطاتها، كما يجوز لهما تحديد طرف ثالث من خلال إيجار يشرف على هذه العملية، كما يحق لأي من طرفي العقد التقدم لإيجار بطلب مقيّم معتمد لإتمام إجراءات الاستلام والتسليم، كما يقر الطرفان بأنه لا يعتد بأي إجراء للاستلام والتسليم يتم بخلاف ذلك.</div></div>
+  <div class="clause-item"><div class="clause-num">2/7</div><div contenteditable="true">اتفق الطرفان على أن أي تقارير أو بيانات يُعدّها الطرف الثالث المشار إليه في الفقرة السابقة من هذه المادة، فيما يخص تنظيم عملية الاستلام والتسليم وإثباتها، منتجة لآثارها القانونية وملزمة للطرفين، ولايجوز الاعتراض عليها إلا أمام الجهات المختصة لتسوية هذه النزاعات.</div></div>
+  <div class="clause-item"><div class="clause-num">3/7</div><div contenteditable="true">يلتزم الطرفان بالموافقة على إجراءات الاستلام والتسليم ومايرتبط بها من نماذج خلال المدة المحددة في طلب الموافقة على استكمال هذه الإجراءات، ويُقر الطرفان بأن مضي هذه المدة دون موافقة أي منهما يُعد إقرارًا بإتمام هذه الإجراءات وبالوثائق المرتبطة بها.</div></div>
+
+  <div class="clause-header">المادة الثامنة: مبلغ الضمان</div>
+  <div class="clause-item"><div class="clause-num">1/8</div><div contenteditable="true">اتفق الطرفان على الالتزام بنسبة أو مبلغ الضمان المتفق عليه، كما يوافق الطرفان على تفويض إيجار، أو أي جهة أخرى تخولها، باستلام مبلغ الضمان وحفظه لديها.</div></div>
+  <div class="clause-item"><div class="clause-num">2/8</div><div contenteditable="true">يجب إعادة مبلغ الضمان -إن وجد- للمستأجر خلال (30) يومًا من إخلاء الوحدة الإيجارية، وإتمام إجراءات الاستلام والتسليم المشار إليها في المادة السابعة من هذا العقد، وذلك بعد خصم أي مستحقات ترتبت عليه نتيجة وجود أي أضرار أو تلفيات أحدثها المستأجر بالوحدة الإيجارية، وفي هذه الحالة يتم خصم قيمة هذه المبالغ أو تكاليف إصلاح التلفيات من مبلغ الضمان المدفوع ويُرد الباقي -إن وجد- للمستأجر.</div></div>
+
+  <div class="clause-header">المادة التاسعة : أحكام عامة</div>
+  <div class="clause-item"><div class="clause-num">1/9</div><div contenteditable="true">يلتزم المؤجر أمام إيجار بسداد المقابل المالي لتوثيق العقد، ولايعفيه من ذلك وجود اتفاق مع المستأجر على تحميل المستأجر قيمة المقابل المالي.</div></div>
+  <div class="clause-item"><div class="clause-num">2/9</div><div contenteditable="true">في حال انتقال ملكيّة العقار، أو الوحدات الإيجاريّة لمالك آخر، أو تغير مالك منفعة التأجير لأي سبب، فإن هذا العقد ينتقل بكامل حقوقه والتزاماته إلى المالك الجديد، ولاينقضي أو يُفسخ إلا بموجب أحكام هذا العقد .</div></div>
+  <div class="clause-item"><div class="clause-num">3/9</div><div contenteditable="true">أي تصرفات تصدر لأي غرض بناءً على إرادة الطرفين أو أحدهما وذات علاقة بهذا العقد لن تكون منتجة لآثارها القانونية والشرعية إلا إذا تمّت بواسطة الخدمات أو الوسائل أو النماذج التي يعتمدها إيجار لهذا الغرض ووفقًا لاشتراطاتها ومتطلباتها وباللغة العربية، ويسري ذلك على جميع الإشعارات والإخطارات والمراسلات والمكاتبات والتبليغات التي يوجّهها أحد الطرفين للآخر أو للجهات الحكومية أو القضائية، حيث لن تكون منتجة لآثارها إلا إذا تمّت وفقًا لذلك.</div></div>
+  <div class="clause-item"><div class="clause-num">4/9</div><div contenteditable="true">مفوّض الطرفان إيجار بتعديل بيانات العقد في حال انتقال ملكيّة العقار أو الوحدات الإيجاريّة لمالك آخر، أو تغير مالك منفعة التأجير لأي سبب، أو في حال طرأ أي تغييرات أو تحديثات على بيانات طرفي العقد أو ممثليهما المسجلة بالجهات الرسمية ذات العلاقة.</div></div>
+  <div class="clause-item"><div class="clause-num">5/9</div><div contenteditable="true">توثق تقارير المقيم المعتمد في الشبكة</div></div>
+  <div class="footer">( 4 )</div>
+</div>
+<!-- ==================== PAGE 5 ==================== -->
+<div class="page">
+  <div class="clause-item"><div class="clause-num">6/9</div><div contenteditable="true">يحق للطرفان إضافة أحكام وشروط إضافية في المادة الثامنة عشرة من هذا العقد بشرط عدم تعارضها مع الشروط والأحكام الواردة في نموذج العقد الموحد والأنظمة واللوائح ذات العلاقة، وفي حال تعارضها، تعد الشروط الإضافية ملغية.</div></div>
+  <div class="clause-item"><div class="clause-num">7/9</div><div contenteditable="true">يلتزم الطرفان بعدم تجزئة الوحدة الإيجارية أو تقسيمها أو استخدامها كوحدات مستقلة متعددة، وعدم السماح للغير بذلك، إلا بعد توفر الاشتراطات النظامية اللازمة لذلك والحصول على الموافقات النظامية من الجهات المختصة.</div></div>
+
+  <div class="clause-header">المادة العاشرة : فسخ العقد</div>
+  <div class="clause-item"><div class="clause-num">1/10</div><div contenteditable="true">إذا تأخر المستأجر في سداد الدفعة الإيجارية المستحقة (15) أو (30) يوماً بعد انتهاء مهلة السداد الممنوحة له وفق المادة الرابعة في هذا العقد، فيحقّ للمؤجر فسخ هذا العقد من خلال إيجار، ما لم يتّفق الطرفان على تحديد مهلة أخرى للسداد من خلال إيجار.</div></div>
+  <div class="clause-item"><div class="clause-num">2/10</div><div contenteditable="true">يحق للطرف المتضرر فسخ العقد بناءً على حكم يصدر من الجهة القضائية المختصة، إذا أخلّ المؤجّر أو المستأجر بأيّ من التزاماتهما الناشئة عن هذا العقد ، ولم يلتزم الطرف المخل بأداء التزاماته، أو إزالة الضّرر الناشئ بسببه، خلال (30) ثلاثين يومًا من تاريخ إخطاره بالالتزام، بموجب إشعار يوجهه من خلال إيجار، وتعد الحالات التالية الواردة على سبيل المثال، لا الحصر:</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">1/2/10</div><div contenteditable="true">إذا قام المستأجر بتأجير الوحدات الإيجاريّة أو جزء منها من الباطن إن كان لا يحقّ له ذلك، بحسب ما ورد في البند رقم (10) من هذا العقد.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">2/2/10</div><div contenteditable="true">إذا استخدم المستأجر أو سمح للآخرين باستخدام الوحدات الإيجاريّة في أنشطة غير مشروعة أو لا أخلاقية.</div></div>
+  <div class="clause-item"><div class="clause-num">3/10</div><div contenteditable="true">ينفسخ العقد تلقائيًا بتحقق حالة أو أكثر من الحالات التالية:</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">1/3/10</div><div contenteditable="true">ثبوت أن العقار آيل للسقوط بموجب تقرير معتمد من الدفاع المدني أو الجهات الحكومية المختصة.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">2/3/10</div><div contenteditable="true">إذا اقتضت قرارات حكومية تعديل أنظمة البناء، مما ينتج عنه تعذّر استخدام الوحدات الإيجاريّة.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">3/3/10</div><div contenteditable="true">قيام الدولة بتملّك العقار أو جزء منه، بحيث يتعذّر استخدام الوحدات الإيجاريّة.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">4/3/10</div><div contenteditable="true">ثبوت حالة القوة القاهرة أمام المحكمة المختصة.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">5/3/10</div><div contenteditable="true">إذا قام المستأجر بإجراء تغييرات تعرّض سلامة العقار للخطر على نحو لا يمكن معه إعادته إلى حالته الأصليّة، أو إذا تسبّب في حدوث ضرر بالعقار عمدًا، أو بسبب إهماله الجسيم في اتخاذ التدابير الاحتياطيّة الصحيحة، أو إذا سمح للآخرين بالتّسبّب في هذا الضّرر، وذلك وفق تقرير فني من الخبير.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">6/3/10</div><div contenteditable="true">إذا استخدم المستأجر العقار في أغراض تخالف الغرض الذي تم تأجير العقار من أجله، أو إذا استخدم العقار على نحو يخالف اللّوائح التّنظيميّة المتعلّقة بتخطيط وبناء واستخدام الأراضي، وذلك بناءً على تقرير أو نموذج إثبات حالة يقدم من الوسيط العقاري محرر العقد/ المقيم المعتمد، ويتم توثيقه من خلال إيجار.</div></div>
+
+  <div class="clause-header">المادة الحادية عشرة: انتهاء العقد</div>
+  <div class="clause-item"><div class="clause-num"></div><div contenteditable="true">ينتهي هذا العقد في الأحوال الآتية:</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">1/11</div><div contenteditable="true">انتهاء مدة العقد الواردة في المادة الثالثة من هذا العقد.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">2/11</div><div contenteditable="true">في حال اتفاق الطرفين على إنهاء العقد من خلال الشبكة.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">3/11</div><div contenteditable="true">في حال فسخ العقد وفق أحكام المادة العاشرة من هذا العقد</div></div>
+
+  <div class="clause-header">المادة الثانية عشرة: آثار إنهاء العقد</div>
+  <div class="clause-item"><div class="clause-num">1/12</div><div contenteditable="true">للمؤجّر مطالبة المستأجر بإخلاء وتسليم الوحدات الإيجاريّة ومطالبته بسداد قيمة المبالغ المستحقة من تاريخ انتهاء العقد.</div></div>
+  <div class="clause-item"><div class="clause-num">2/12</div><div contenteditable="true">مع مراعاة أحكام المادة الثامنة من هذا العقد، للمستأجر الحق في المطالبة بإعادة مبلغ الضمان.</div></div>
+  <div class="clause-item"><div class="clause-num">3/12</div><div contenteditable="true">يلتزم المؤجّر بإعادة ما تبقى من قيمة الإيجار المدفوعة للمدة المتبقية، في حال إنهاء العقد باتفاق الطرفين، أو فسخه.</div></div>
+  <div class="clause-item"><div class="clause-num">4/12</div><div contenteditable="true">تقوم إيجار بإشعار المستأجر بإخلاء العقار قبل انتهاء العقد بـ ( 60 ) يوم، وإذا تخلّف المستأجر عن تسليم الوحدة الإيجارية دون وجه حق؛ كان مُلزمًا أن يدفع للمؤجر مبلغًا وقدره ( 0.00 ﷼ ) كأجرة يومية، على أن تتم إجراءات الاستلام والتسليم وفق ما أشارت له المادة السابعة من العقد.</div></div>
+  <div class="clause-item"><div class="clause-num">5/12</div><div contenteditable="true">مع مراعاة الفقرة (2) من المادة التاسعة، يحل المؤجر محل المستأجر في جميع العقود المبرمة بالباطن عند فسخ العقد.</div></div>
+
+  <div class="clause-header">المادة الثالثة عشرة: تكاليف تسوية الخلافات</div>
+  <div class="clause-item"><div class="clause-num"></div><div contenteditable="true">يلتزم الطرف المماطل بدفع جميع المصروفات والأتعاب النّاشئة عن مماطلته في سداد أي مصروفات تتعلق بالوحدة الإيجارية، أو بإزالة الضّرر النّاشئ بسببه.</div></div>
+
+  <div class="clause-header">المادة الرابعة عشرة: سريان العقد</div>
+  <div class="clause-item"><div class="clause-num">1/14</div><div contenteditable="true">يسري هذا العقد من تاريخ توقيعه، ويكون ملزمًا للطّرفين، ويتمّ تجديده وفق ما نصّت عليه المادّة الثّالثة من هذا العقد.</div></div>
+  <div class="clause-item"><div class="clause-num">2/14</div><div contenteditable="true">لا يؤثّر سقوط أيّ حكم أو نصّ في هذا العقد على سريان باقي الأحكام والشّروط المنصوص عليها، إلّا إذا كان الحكم أو الشّرط السّاقط مرتبطًا ارتباطًا مباشرًا لا يقبل التّجزئة بالأحكام أو الشّروط النّافذة في هذا العقد.</div></div>
+
+  <div class="clause-header">المادة الخامسة عشرة: القانون الحاكم وتسوية المنازعات</div>
+  <div class="clause-item"><div class="clause-num">1/15</div><div contenteditable="true">يخضع العقد ويُفسّر وفقًا للأنظمة واللّوائح المعمول بها في المملكة العربية السعودية.</div></div>
+  <div class="footer">( 5 )</div>
+</div>
+
+<!-- ==================== PAGE 6 ==================== -->
+<div class="page">
+  <div class="clause-item"><div class="clause-num">2/15</div><div contenteditable="true">يعد هذا العقد سندًا تنفيذيًا، ويلتزم الطرفان بأن الحقوق والالتزامات التي ينعقد الاختصاص فيها لمحكمة التنفيذ هي ما يلي :</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">1/2/15</div><div contenteditable="true">سداد الدفعات الايجارية المستحقة متضمنة أجرة الكهرباء والمياه الدورية المتفق عليها في البند رقم (11) من هذا العقد.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">2/2/15</div><div contenteditable="true">إخلاء العقار بعد انتهاء المدة الايجارية وفق المادة الثالثة من هذا العقد.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">3/2/15</div><div contenteditable="true">مبلغ الأجرة اليومية الواردة في الفقرة (4) من المادة رقم (12) من هذا العقد.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">4/2/15</div><div contenteditable="true">إخلاء العقار عند فسخ العقد أو انتهائه.</div></div>
+  <div class="clause-item"><div class="clause-num">3/15</div><div contenteditable="true">فيما عدا الحقوق والالتزامات القابلة للتنفيذ الواردة في الفقرة (2) من هذه المادة، والتي ينعقد الاختصاص فيها لمحكمة التنفيذ وفقًا لنظام التنفيذ، فإن كل نزاع أو خلاف ينشأ عن هذا العقد أو يتعلق به بأي صورة من الصور، يتم الفصل فيه عن طريق الجهة القضائية المختصة في المملكة العربية السعودية.</div></div>
+
+  <div class="clause-header">المادة السادسة عشرة: الإشعارات والمراسلات</div>
+  <div class="clause-item"><div class="clause-num">1/16</div><div contenteditable="true">بما لا يتعارض مع الأحكام الواردة في المادة التاسعة، يحق للطرفين -في حال عدم توفّر الخدمات اللازمة لتوثيق تصرفاتهم عبر إيجار- استخدام أي وسيلة أخرى، كما لهما وفقًا لذلك توجيه الإشعارات والإخطارات وغيرها مما هو مذكور في المادة التاسعة، بواسطة العنوان الوطني أو البريد المسجّل أو الممتاز أو الفاكس أو عبر الهاتف أو البريد الإلكتروني، أو عن طريق التسليم باليد مقابل إيصال استلام على العنوان الموضّح قرين اسمه في ديباجة العقد، أو بأي وسيلة نظامية معتبرة.</div></div>
+  <div class="clause-item"><div class="clause-num">2/16</div><div contenteditable="true">اتفق الطرفان على أن الإشعارات والإنذارات التي تصدر عن إيجار وتكون موجهة لأي منهما، أو ما تصدره إيجار تلقائيًا ويكون معبرًا عن إرادة أي منهما كإشعارات الفواتير وإجازات السداد ونحو ذلك من الإشعارات، ستكون منتجة لآثارها القانونية والقضائية.</div></div>
+
+  <div class="clause-header">المادة السابعة عشرة: نسخ العقد</div>
+  <div class="clause-item"><div class="clause-num"></div><div contenteditable="true">حُرّر هذا العقد كنسخة إلكترونيّة مُطابقة لكلّ من الوسيط العقاري والمؤجّر والمستأجر، وموقّعة إلكترونيًّا من طرفي العقد، وقد تسلّم كل طرف نسخته إلكترونيًّا للعمل بموجبها، كما اتفق الطرفان على أن لإيجار تبادل بيانات هذا العقد وسجل المعاملات المالية وغيرها الناتجة عن تنفيذه، وذلك مع الجهات ذات العلاقة، ووكالات التصنيف، والجهات المختصة بالمعلومات الائتمانية، كما لها وفقًا لذلك نشر وعرض البيانات التي تقيّم السلوك الإيجاري للطرفين في تنفيذ التزامات هذا العقد.</div></div>
+
+  <div class="clause-header">المادة الثامنة عشرة: شروط إضافية</div>
+  <div class="clause-item"><div class="clause-num"></div><div contenteditable="true">لا توجد.</div></div>
+
+  <div class="sec-banner"><div class="right"><span>14</span><span>الملحق</span></div><span class="left">Appendix</span></div>
+  <div style="font-size: 10px; font-weight: 700; color: #0f172a; margin: 4px 0;">يوضح الجدول التّالي المقصود من بعض المصطلحات الواردة في هذا العقد:</div>
+
+  <table class="app-tbl">
+    <thead>
+      <tr>
+        <th class="c-num">رقم البند</th>
+        <th class="c-term">المصطلح</th>
+        <th class="c-desc" style="text-align:center;">التّوضيح</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="c-num" contenteditable="true">-</td>
+        <td class="c-term" contenteditable="true">إيجار</td>
+        <td class="c-desc" contenteditable="true">الشبكة الإلكترونية لخدمات الإيجار.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">-</td>
+        <td class="c-term" contenteditable="true">المقيّم المعتمد</td>
+        <td class="c-desc" contenteditable="true">شخص ذو خبرة فنية يقوم بتقديم الرأي الفني للوحدة العقارية، ويكون معتمد من إيجار.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">-</td>
+        <td class="c-term" contenteditable="true">الجهة القضائية المختصة</td>
+        <td class="c-desc" contenteditable="true">التحكيم العقاري السعودي أو المحكمة المختصة في أنظمة العدل بالمملكة العربية السعودية.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">1</td>
+        <td class="c-term" contenteditable="true">نوع العقد</td>
+        <td class="c-desc" contenteditable="true">يكون نوع عقد الإيجار أحد ما يلي:<br>1. جديد.<br>2. مُجدّد.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">1</td>
+        <td class="c-term" contenteditable="true">تاريخ إبرام العقد</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل تاريخ توثيق عقد الإيجار من كلا الطرفين.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">1</td>
+        <td class="c-term" contenteditable="true">مكان إبرام العقد</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل اسم المدينة المتواجد فيها العقار.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">2</td>
+        <td class="c-term" contenteditable="true">المؤجّر</td>
+        <td class="c-desc" contenteditable="true">مالك العقار أو مالك منفعة التأجير بحسب مستند الملكية، وقد يكون المؤجّر فردًا، أو مؤسسة، أو شركة.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">3</td>
+        <td class="c-term" contenteditable="true">مُمثّل المؤجّر</td>
+        <td class="c-desc" contenteditable="true">مُمثّل المؤجّر هو فرد له إحدى الحالتين التاليتين:<br>1. أن يكون وكيلاً، أو ناظرًا، أو وليًّا...الخ.<br>2. أن يكون الممثل النظامي عن كيان اعتباري.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">4</td>
+        <td class="c-term" contenteditable="true">المستأجر</td>
+        <td class="c-desc" contenteditable="true">قد يكون المستأجر فردًا، أو مؤسسة، أو شركة.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">5</td>
+        <td class="c-term" contenteditable="true">مُمثّل المستأجر</td>
+        <td class="c-desc" contenteditable="true">مُمثّل المستأجر هو فرد له إحدى الحالتين التاليتين:<br>1. أن يكون وكيلاً، أو ناظرًا، أو وليًّا...الخ.<br>2. أن يكون الممثل النظامي عن كيان اعتباري.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">8</td>
+        <td class="c-term" contenteditable="true">نوع بناء العقار</td>
+        <td class="c-desc" contenteditable="true">يكون نوع بناء العقار أحد ما يلي:<br>1. سكني - عائلي.<br>2. فيلا.<br>3. برج.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="footer">( 6 )</div>
+</div>
+
+<!-- ==================== PAGE 7 ==================== -->
+<div class="page">
+  <table class="app-tbl">
+    <thead>
+      <tr>
+        <th class="c-num">رقم البند</th>
+        <th class="c-term">المصطلح</th>
+        <th class="c-desc" style="text-align:center;">التّوضيح</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="c-num" contenteditable="true"></td>
+        <td class="c-term" contenteditable="true"></td>
+        <td class="c-desc" contenteditable="true">4. استراحة.<br>5. مزرعة.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">8</td>
+        <td class="c-term" contenteditable="true">الغرض من استخدام العقار</td>
+        <td class="c-desc" contenteditable="true">يكون نوع الغرض من استخدام العقار أحد ما يلي:<br>1. سكني - عائلي.<br>2. سكني - أفراد.<br>3. سكني - تجاري.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">9</td>
+        <td class="c-term" contenteditable="true">نوع الوحدة</td>
+        <td class="c-desc" contenteditable="true">يكون نوع الوحدة الإيجارية أحد ما يلي:<br>1. فيلا.<br>2. دور.<br>3. شقّة.<br>4. شقة ثنائية الدّور (دوبلكس).<br>5. شقة صغيرة (استوديو).<br>6. شقة ملحق.<br>7. عمارة.<br>8. برج.<br>9. شقة وملحق علوي.<br>10. دور وملحق علوي.<br>11. فيلا سطح.<br>12. غرفة سائق.<br>13. استراحة.<br>14. مزرعة.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">9</td>
+        <td class="c-term" contenteditable="true">رقم الوحدة</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل رقم الوحدة الإيجارية المسجّل لدى شبكة إيجار.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">9</td>
+        <td class="c-term" contenteditable="true">عمر الوحدة</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل العمر التّقديري للوحدة الإيجارية بالسنوات.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">9</td>
+        <td class="c-term" contenteditable="true">مؤثّثة</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل ما إذا كانت الوحدة الإيجاريّة مؤثّثة أم لا.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">9</td>
+        <td class="c-term" contenteditable="true">حالة التأثيث</td>
+        <td class="c-desc" contenteditable="true">تكون حالة تأثيث الوحدة الإيجاريّة (إن كانت مؤثّثة) إحدى ما يلي:<br>1. جديد.<br>2. مستعمل.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">9</td>
+        <td class="c-term" contenteditable="true">خزائن مطبخ مركّبة</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل ما إذا كانت خزائن المطبخ مركّبة أم لا.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">11</td>
+        <td class="c-term" contenteditable="true">أجرة السّعي</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل مقدار أجرة السّعي إن وجدت، ولا تدخل هذه الأجرة ضمن القيمة الإجمالية لعقد الإيجار، والتي يتم تحديد الطرف الذي يتحملها بالاتفاق بين الطرفين.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">11</td>
+        <td class="c-term" contenteditable="true">مبلغ الضمان</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل مقدار مبلغ الضّمان المترتّب على المستأجر، إن وجد، لا يدخل هذا المبلغ ضمن القيمة الإجمالية لعقد الإيجار.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">11</td>
+        <td class="c-term" contenteditable="true">أجرة الكهرباء</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل مقدار أجرة الكهرباء (السّنوية/أو الاجمالية للفترات الأقل من سنة) المترتّبة على المستأجر، إن وجدت، ويتمّ سداد هذه الأجرة ضمنيًّا مع دفعات الإيجار.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">11</td>
+        <td class="c-term" contenteditable="true">أجرة المياه</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل مقدار أجرة المياه (السّنوية/أو الاجمالية للفترات الأقل من سنة) المترتّبة على المستأجر، إن وجدت، ويتمّ سداد هذه الأجرة ضمنيًّا مع دفعات الإيجار.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">11</td>
+        <td class="c-term" contenteditable="true">أجرة الغاز</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل مقدار أجرة الغاز (السّنوية/أو الاجمالية للفترات الأقل من سنة) المترتّبة على المستأجر، إن وجدت، ويتمّ سداد هذه الأجرة ضمنيًّا مع دفعات الإيجار.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">11</td>
+        <td class="c-term" contenteditable="true">أجرة المواقف</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل مقدار أجرة المواقف (السّنوية/أو الاجمالية للفترات الأقل من سنة) المترتّبة على المستأجر، إن وجدت، ويتمّ سداد هذه الأجرة ضمنيًّا مع دفعات الإيجار.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">11</td>
+        <td class="c-term" contenteditable="true">قيمة الإيجار</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل قيمة الإيجار (السّنوية/أو الاجمالية للفترات الأقل من سنة) المتفق عليها بين المؤجّر والمستأجر.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">11</td>
+        <td class="c-term" contenteditable="true">دورة سداد الإيجار</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل الفترة الدّورية لسداد الدّفعات، وتكون إحدى ما يلي:<br>1. شهري.<br>2. ربع سنوي.<br>3. نصف سنوي.<br>4. سنوي.<br>5. مرن.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">11</td>
+        <td class="c-term" contenteditable="true">عدد دفعات الإيجار</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل عدد الدّفعات الواجب سدادها خلال فترة سريان عقد الإيجار بحسب دورة سداد الإيجار المختارة.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">11</td>
+        <td class="c-term" contenteditable="true">دفعة الإيجار الدّورية</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل مقدار الدّفعة الدّورية الواجب سدادها باستثناء الدّفعة الأخيرة.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="footer">( 7 )</div>
+</div>
+
+<!-- ==================== PAGE 8 ==================== -->
+<div class="page">
+  <table class="app-tbl">
+    <thead>
+      <tr>
+        <th class="c-num">رقم البند</th>
+        <th class="c-term">المصطلح</th>
+        <th class="c-desc" style="text-align:center;">التّوضيح</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="c-num" contenteditable="true">11</td>
+        <td class="c-term" contenteditable="true">دفعة الإيجار الأخيرة</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل مقدار دفعة الإيجار الأخيرة الواجب سدادها.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">11</td>
+        <td class="c-term" contenteditable="true">إجمالي قيمة العقد</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل إجمالي القيمة المالية الواجب سدادها خلال فترة سريان عقد الإيجار، وتتضمّن ما يلي:<br>1. القيمة الإيجار.<br>2. أجرة الكهرباء.<br>3. أجرة المياه.<br>4. أجرة الغاز.<br>5. أجرة المواقف.<br>6. أجر الخدمات الأخرى التي تحدد بين الطرفين.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">-</td>
+        <td class="c-term" contenteditable="true">الوحدة/الوحدات الإيجارية</td>
+        <td class="c-desc" contenteditable="true">يقصد بالمصطلحين أينما وردا في هذا العقد، سواء بصيغة المفرد أو الجمع أي وحدة معينة في البند رقم (9)، وما يلحق بها من مواقف وغرف سائقين تابعة للوحدة -إن وجدت-.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">-</td>
+        <td class="c-term" contenteditable="true">الطّرفين/الطّرفان</td>
+        <td class="c-desc" contenteditable="true">يقصد بهما المؤجر والمستأجر.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">-</td>
+        <td class="c-term" contenteditable="true">المقابل المالي</td>
+        <td class="c-desc" contenteditable="true">هو ما تقره الشبكة الإلكترونية لخدمات الإيجار من مبالغ مالية على المؤجر، مقابل تسجيل وتوثيق عقد الإيجار في الشبكة.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">13</td>
+        <td class="c-term" contenteditable="true">أقارب الدرجة الأولى</td>
+        <td class="c-desc" contenteditable="true">يقصد بهم: الأب، والأم، والابن، والبنت.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="footer">( 8 )</div>
+</div>
+
+<script>
+  const STORAGE_KEY =  ejar_full_contract_8_pages ;
+  const editables = document.querySelectorAll( [contenteditable="true"] );
+
+  window.addEventListener( DOMContentLoaded , () => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const data = JSON.parse(saved);
+      editables.forEach((el, idx) => {
+        if (data[idx] !== undefined) el.innerText = data[idx];
+      });
+    }
+  });
+
+  editables.forEach((el) => {
+    el.addEventListener( input , () => {
+      const data = {};
+      editables.forEach((item, idx) => { data[idx] = item.innerText; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    });
+  });
+
+  function resetContractData() {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+</script>
+</body>
+</html>
