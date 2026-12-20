@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عقد إيجار - Tenancy Contract</title>
+<style>
+  @import url( https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap );
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family:  Cairo , Arial, sans-serif;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #1e293b;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #ffffff;
+    padding: 10mm 10mm;
+    margin: 5px auto 5px auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+    border-bottom: 1px dashed #cbd5e1;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+    border-bottom: none;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .title-block { text-align: center; }
+  .title-block h1 { color: #0d635d; font-size: 23px; font-weight: 800; letter-spacing: 1px; }
+  .title-block p { color: #94a3b8; font-size: 11.5px; font-weight: 600; }
+
+  .logos-block { display: flex; align-items: center; gap: 12px; }
+  .rega-box { display: flex; align-items: center; gap: 8px; border-left: 1px solid #cbd5e1; padding-left: 12px; }
+  .rega-text .en-main { color: #0d635d; font-weight: 800; font-size: 21px; line-height: 1; }
+  .rega-text .ar-sub { color: #0d635d; font-weight: 700; font-size: 10.5px; }
+  .rega-text .en-sub { color: #64748b; font-size: 6.8px; font-weight: 700; }
+  .ejar-box { text-align: center; }
+  .ejar-box .ar { color: #1e293b; font-weight: 800; font-size: 13px; }
+  .ejar-box .en { color: #0d635d; font-weight: 700; font-size: 10px; }
+
+  .notice {
+    text-align: center;
+    color: #d3683b;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+
+  .sec-banner {
+    background-color: #0d635d !important;
+    color: #ffffff !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 5px;
+  }
+
+  .sec-banner .right { display: flex; align-items: center; gap: 16px; }
+  .sec-banner .left { direction: ltr; }
+
+  table.data-tbl { width: 100%; border-collapse: collapse; margin-bottom: 2px; }
+  table.data-tbl tr:nth-child(odd) { background-color: #f4f6f7 !important; }
+  table.data-tbl tr:nth-child(even) { background-color: #eaeff1 !important; }
+  table.data-tbl td { padding: 4.5px 7px; font-size: 10px; border-bottom: 1px solid #ffffff; vertical-align: middle; }
+
+  .lbl-ar { color: #64748b; text-align: right; width: 18%; font-weight: 600; }
+  .val { color: #0f172a; text-align: center; width: 20%; font-weight: 700; }
+  .lbl-en { color: #64748b; text-align: left; direction: ltr; width: 12%; font-weight: 600; font-size: 9px !important; }
+
+  .rep-bar {
+    background-color: #f4f6f7 !important;
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 12px;
+    font-size: 10px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  table.pay-tbl { width: 100%; border-collapse: collapse; margin-top: 4px; text-align: center; font-size: 9.5px; }
+  table.pay-tbl th { background-color: #6c7a82 !important; color: #ffffff !important; padding: 5px 4px; border: 1px solid #ffffff; font-weight: 700; }
+  table.pay-tbl td { background-color: #f4f6f7 !important; padding: 5px 4px; border: 1px solid #e2e8f0; font-weight: 700; }
+
+  .clause-header {
+    background-color: #e2e8f0 !important;
+    color: #0d635d !important;
+    font-weight: 700;
+    font-size: 10.5px;
+    padding: 3.5px 10px;
+    margin-top: 5px;
+    margin-bottom: 3px;
+  }
+
+  .clause-item {
+    display: flex;
+    gap: 8px;
+    font-size: 9.3px;
+    line-height: 1.5;
+    margin-bottom: 3.5px;
+    text-align: justify;
+  }
+
+  .clause-num { color: #64748b; font-weight: 700; min-width: 26px; }
+  .sub-clause { padding-right: 22px; }
+
+  table.app-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5px;
+    margin-top: 4px;
+  }
+
+  table.app-tbl th {
+    background-color: #cbd5e1 !important;
+    color: #1e293b !important;
+    padding: 5px 6px;
+    border: 1px solid #94a3b8;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  table.app-tbl td {
+    padding: 4.5px 7px;
+    border: 1px solid #94a3b8;
+    vertical-align: middle;
+    line-height: 1.45;
+  }
+
+  .c-num { width: 8%; text-align: center; font-weight: 700; color: #334155; }
+  .c-term { width: 22%; text-align: center; font-weight: 700; color: #0f172a; background-color: #f8fafc !important; }
+  .c-desc { width: 70%; text-align: right; color: #1e293b; }
+
+  [contenteditable="true"]:focus {
+    outline: 1.5px dashed #0d635d;
+    background-color: #ecfdf5 !important;
+  }
+
+  .footer {
+    margin-top: auto;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+    padding-top: 6px;
+  }
+
+  @media print {
+    .page { margin: 0; border: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  
+<!-- ==================== PAGE 6 ==================== -->
+<div class="page">
+  <div class="clause-item"><div class="clause-num">2/15</div><div contenteditable="true">يعد هذا العقد سندًا تنفيذيًا، ويلتزم الطرفان بأن الحقوق والالتزامات التي ينعقد الاختصاص فيها لمحكمة التنفيذ هي ما يلي :</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">1/2/15</div><div contenteditable="true">سداد الدفعات الايجارية المستحقة متضمنة أجرة الكهرباء والمياه الدورية المتفق عليها في البند رقم (11) من هذا العقد.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">2/2/15</div><div contenteditable="true">إخلاء العقار بعد انتهاء المدة الايجارية وفق المادة الثالثة من هذا العقد.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">3/2/15</div><div contenteditable="true">مبلغ الأجرة اليومية الواردة في الفقرة (4) من المادة رقم (12) من هذا العقد.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">4/2/15</div><div contenteditable="true">إخلاء العقار عند فسخ العقد أو انتهائه.</div></div>
+  <div class="clause-item"><div class="clause-num">3/15</div><div contenteditable="true">فيما عدا الحقوق والالتزامات القابلة للتنفيذ الواردة في الفقرة (2) من هذه المادة، والتي ينعقد الاختصاص فيها لمحكمة التنفيذ وفقًا لنظام التنفيذ، فإن كل نزاع أو خلاف ينشأ عن هذا العقد أو يتعلق به بأي صورة من الصور، يتم الفصل فيه عن طريق الجهة القضائية المختصة في المملكة العربية السعودية.</div></div>
+
+  <div class="clause-header">المادة السادسة عشرة: الإشعارات والمراسلات</div>
+  <div class="clause-item"><div class="clause-num">1/16</div><div contenteditable="true">بما لا يتعارض مع الأحكام الواردة في المادة التاسعة، يحق للطرفين -في حال عدم توفّر الخدمات اللازمة لتوثيق تصرفاتهم عبر إيجار- استخدام أي وسيلة أخرى، كما لهما وفقًا لذلك توجيه الإشعارات والإخطارات وغيرها مما هو مذكور في المادة التاسعة، بواسطة العنوان الوطني أو البريد المسجّل أو الممتاز أو الفاكس أو عبر الهاتف أو البريد الإلكتروني، أو عن طريق التسليم باليد مقابل إيصال استلام على العنوان الموضّح قرين اسمه في ديباجة العقد، أو بأي وسيلة نظامية معتبرة.</div></div>
+  <div class="clause-item"><div class="clause-num">2/16</div><div contenteditable="true">اتفق الطرفان على أن الإشعارات والإنذارات التي تصدر عن إيجار وتكون موجهة لأي منهما، أو ما تصدره إيجار تلقائيًا ويكون معبرًا عن إرادة أي منهما كإشعارات الفواتير وإجازات السداد ونحو ذلك من الإشعارات، ستكون منتجة لآثارها القانونية والقضائية.</div></div>
+
+  <div class="clause-header">المادة السابعة عشرة: نسخ العقد</div>
+  <div class="clause-item"><div class="clause-num"></div><div contenteditable="true">حُرّر هذا العقد كنسخة إلكترونيّة مُطابقة لكلّ من الوسيط العقاري والمؤجّر والمستأجر، وموقّعة إلكترونيًّا من طرفي العقد، وقد تسلّم كل طرف نسخته إلكترونيًّا للعمل بموجبها، كما اتفق الطرفان على أن لإيجار تبادل بيانات هذا العقد وسجل المعاملات المالية وغيرها الناتجة عن تنفيذه، وذلك مع الجهات ذات العلاقة، ووكالات التصنيف، والجهات المختصة بالمعلومات الائتمانية، كما لها وفقًا لذلك نشر وعرض البيانات التي تقيّم السلوك الإيجاري للطرفين في تنفيذ التزامات هذا العقد.</div></div>
+
+  <div class="clause-header">المادة الثامنة عشرة: شروط إضافية</div>
+  <div class="clause-item"><div class="clause-num"></div><div contenteditable="true">لا توجد.</div></div>
+
+  <div class="sec-banner"><div class="right"><span>14</span><span>الملحق</span></div><span class="left">Appendix</span></div>
+  <div style="font-size: 10px; font-weight: 700; color: #0f172a; margin: 4px 0;">يوضح الجدول التّالي المقصود من بعض المصطلحات الواردة في هذا العقد:</div>
+
+  <table class="app-tbl">
+    <thead>
+      <tr>
+        <th class="c-num">رقم البند</th>
+        <th class="c-term">المصطلح</th>
+        <th class="c-desc" style="text-align:center;">التّوضيح</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="c-num" contenteditable="true">-</td>
+        <td class="c-term" contenteditable="true">إيجار</td>
+        <td class="c-desc" contenteditable="true">الشبكة الإلكترونية لخدمات الإيجار.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">-</td>
+        <td class="c-term" contenteditable="true">المقيّم المعتمد</td>
+        <td class="c-desc" contenteditable="true">شخص ذو خبرة فنية يقوم بتقديم الرأي الفني للوحدة العقارية، ويكون معتمد من إيجار.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">-</td>
+        <td class="c-term" contenteditable="true">الجهة القضائية المختصة</td>
+        <td class="c-desc" contenteditable="true">التحكيم العقاري السعودي أو المحكمة المختصة في أنظمة العدل بالمملكة العربية السعودية.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">1</td>
+        <td class="c-term" contenteditable="true">نوع العقد</td>
+        <td class="c-desc" contenteditable="true">يكون نوع عقد الإيجار أحد ما يلي:<br>1. جديد.<br>2. مُجدّد.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">1</td>
+        <td class="c-term" contenteditable="true">تاريخ إبرام العقد</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل تاريخ توثيق عقد الإيجار من كلا الطرفين.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">1</td>
+        <td class="c-term" contenteditable="true">مكان إبرام العقد</td>
+        <td class="c-desc" contenteditable="true">يوضح هذا الحقل اسم المدينة المتواجد فيها العقار.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">2</td>
+        <td class="c-term" contenteditable="true">المؤجّر</td>
+        <td class="c-desc" contenteditable="true">مالك العقار أو مالك منفعة التأجير بحسب مستند الملكية، وقد يكون المؤجّر فردًا، أو مؤسسة، أو شركة.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">3</td>
+        <td class="c-term" contenteditable="true">مُمثّل المؤجّر</td>
+        <td class="c-desc" contenteditable="true">مُمثّل المؤجّر هو فرد له إحدى الحالتين التاليتين:<br>1. أن يكون وكيلاً، أو ناظرًا، أو وليًّا...الخ.<br>2. أن يكون الممثل النظامي عن كيان اعتباري.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">4</td>
+        <td class="c-term" contenteditable="true">المستأجر</td>
+        <td class="c-desc" contenteditable="true">قد يكون المستأجر فردًا، أو مؤسسة، أو شركة.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">5</td>
+        <td class="c-term" contenteditable="true">مُمثّل المستأجر</td>
+        <td class="c-desc" contenteditable="true">مُمثّل المستأجر هو فرد له إحدى الحالتين التاليتين:<br>1. أن يكون وكيلاً، أو ناظرًا، أو وليًّا...الخ.<br>2. أن يكون الممثل النظامي عن كيان اعتباري.</td>
+      </tr>
+      <tr>
+        <td class="c-num" contenteditable="true">8</td>
+        <td class="c-term" contenteditable="true">نوع بناء العقار</td>
+        <td class="c-desc" contenteditable="true">يكون نوع بناء العقار أحد ما يلي:<br>1. سكني - عائلي.<br>2. فيلا.<br>3. برج.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="footer">( 6 )</div>
+</div>
