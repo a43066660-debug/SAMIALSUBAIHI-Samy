@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عقد إيجار - Tenancy Contract</title>
+<style>
+  @import url( https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap );
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family:  Cairo , Arial, sans-serif;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #1e293b;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #ffffff;
+    padding: 10mm 9mm;
+    margin: 0 auto 10px auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+    border-bottom: 1px dashed #cbd5e1;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+    border-bottom: none;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .title-block { text-align: center; }
+  .title-block h1 { color: #0d635d; font-size: 23px; font-weight: 800; letter-spacing: 1px; }
+  .title-block p { color: #94a3b8; font-size: 11.5px; font-weight: 600; }
+
+  .logos-block { display: flex; align-items: center; gap: 12px; }
+  .rega-box { display: flex; align-items: center; gap: 8px; border-left: 1px solid #cbd5e1; padding-left: 12px; }
+  .rega-text .en-main { color: #0d635d; font-weight: 800; font-size: 21px; line-height: 1; }
+  .rega-text .ar-sub { color: #0d635d; font-weight: 700; font-size: 10.5px; }
+  .rega-text .en-sub { color: #64748b; font-size: 6.8px; font-weight: 700; }
+  .ejar-box { text-align: center; }
+  .ejar-box .ar { color: #1e293b; font-weight: 800; font-size: 13px; }
+  .ejar-box .en { color: #0d635d; font-weight: 700; font-size: 10px; }
+
+  .notice {
+    text-align: center;
+    color: #d3683b;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+
+  .sec-banner {
+    background-color: #0d635d !important;
+    color: #ffffff !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 5px;
+  }
+
+  .sec-banner .right { display: flex; align-items: center; gap: 16px; }
+  .sec-banner .left { direction: ltr; }
+
+  table.data-tbl { width: 100%; border-collapse: collapse; margin-bottom: 2px; }
+  table.data-tbl tr:nth-child(odd) { background-color: #f4f6f7 !important; }
+  table.data-tbl tr:nth-child(even) { background-color: #eaeff1 !important; }
+  table.data-tbl td { padding: 4.5px 7px; font-size: 10px; border-bottom: 1px solid #ffffff; vertical-align: middle; }
+
+  .lbl-ar { color: #64748b; text-align: right; width: 18%; font-weight: 600; }
+  .val { color: #0f172a; text-align: center; width: 20%; font-weight: 700; }
+  .lbl-en { color: #64748b; text-align: left; direction: ltr; width: 12%; font-weight: 600; font-size: 9px !important; }
+
+  .rep-bar {
+    background-color: #f4f6f7 !important;
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 12px;
+    font-size: 10px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  table.pay-tbl { width: 100%; border-collapse: collapse; margin-top: 4px; text-align: center; font-size: 9.5px; }
+  table.pay-tbl th { background-color: #6c7a82 !important; color: #ffffff !important; padding: 5px 4px; border: 1px solid #ffffff; font-weight: 700; }
+  table.pay-tbl td { background-color: #f4f6f7 !important; padding: 5px 4px; border: 1px solid #e2e8f0; font-weight: 700; }
+
+  .clause-header {
+    background-color: #e2e8f0 !important;
+    color: #0d635d !important;
+    font-weight: 700;
+    font-size: 10.5px;
+    padding: 3.5px 10px;
+    margin-top: 5px;
+    margin-bottom: 3px;
+  }
+
+  .clause-item {
+    display: flex;
+    gap: 8px;
+    font-size: 9.3px;
+    line-height: 1.5;
+    margin-bottom: 3.5px;
+    text-align: justify;
+  }
+
+  .clause-num { color: #64748b; font-weight: 700; min-width: 26px; }
+  .sub-clause { padding-right: 22px; }
+
+  table.app-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5px;
+    margin-top: 4px;
+  }
+
+  table.app-tbl th {
+    background-color: #cbd5e1 !important;
+    color: #1e293b !important;
+    padding: 5px 6px;
+    border: 1px solid #94a3b8;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  table.app-tbl td {
+    padding: 4.5px 7px;
+    border: 1px solid #94a3b8;
+    vertical-align: middle;
+    line-height: 1.45;
+  }
+
+  .c-num { width: 8%; text-align: center; font-weight: 700; color: #334155; }
+  .c-term { width: 22%; text-align: center; font-weight: 700; color: #0f172a; background-color: #f8fafc !important; }
+  .c-desc { width: 70%; text-align: right; color: #1e293b; }
+
+  [contenteditable="true"]:focus {
+    outline: 1.5px dashed #0d635d;
+    background-color: #ecfdf5 !important;
+  }
+
+  .footer {
+    margin-top: auto;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+    padding-top: 6px;
+  }
+
+  @media print {
+    .page { margin: 0; border: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 4 ==================== -->
+<div class="page">
+  <div class="clause-item"><div class="clause-num">4/5</div><div contenteditable="true">لا يجوز للمستأجر أن يمنع المؤجّر من إجراء الترميمات المستعجلة التي تكون ضروريّة لحفظ الوحدات الإيجاريّة، على أن يقدّم المؤجّر ما يثبت الحاجة لهذا الإجراء بتقرير من مقيم معتمد.</div></div>
+  <div class="clause-item"><div class="clause-num">5/5</div><div contenteditable="true">يلتزم المستأجر بتسليم الوحدات الإيجاريّة للمؤجّر عند انتهاء هذا العقد، وفقًا للمادة السابعة، بالحالة التي تسلّمها المستأجر، ما لم يكن هناك تعديلات تمت بموافقة المؤجّر.</div></div>
+  <div class="clause-item"><div class="clause-num">6/5</div><div contenteditable="true">يلتزم المستأجر بعدم إزالة التحسينات، أو أعمال الديكور الثابتة والتي لا يمكن نقلها، أو أي إضافات مقامة على الوحدات الإيجارية، أو القيام بأي إجراء يترتب عليه تعديل على الوحدات الإيجارية، قبل الحصول على موافقة المؤجّر أو وكيله من خلال الشبكة، ما لم يكن له الصلاحية في ذلك حسب الصلاحيات الممنوحة له بموجب هذا العقد وفقًا للبند العاشر "صلاحية المستأجر".</div></div>
+  <div class="clause-item"><div class="clause-num">7/5</div><div contenteditable="true">يلتزم المستأجر بدفع فواتير الكهرباء والمياه والغاز المتعلّقة بالوحدات الإيجاريّة ويوافق على نقلها باسمه طوال فترة سريان هذا العقد أو بدفع مبلغ ثابت بشكل دوري للمؤجّر مقابل هذه الخدمات، وفقًا لما يتفق عليه الطرفان في البند رقم (11) .</div></div>
+  <div class="clause-item"><div class="clause-num">8/5</div><div contenteditable="true">يلتزم المستأجر بالمحافظة على الأجزاء المشتركة التابعة للعقار المشتمل على الوحدات الإيجاريّة المؤجّرة، وبأن يستعملها استعمالًا صالحًا.</div></div>
+  <div class="clause-item"><div class="clause-num">9/5</div><div contenteditable="true">عدا ما ذكر في البند رقم (9) من العقد يلتزم المستأجر بالقيام بجميع تكاليف الصيانة الاستهلاكية المعتادة المترتبة على الانتفاع بالوحدات الإيجاريّة .</div></div>
+
+  <div class="clause-header">المادة السادسة: التزامات المؤجّر</div>
+  <div class="clause-item"><div class="clause-num">1/6</div><div contenteditable="true">يلتزم المؤجّر بمسؤوليّته أثناء مدّة الإيجار عن أعمال صيانة الأجزاء والخدمات المشتركة التابعة للعقار المشتمل على الوحدات الإيجاريّة المؤجّرة وإصلاح أيّ عطل أو خلل يؤثّر على استعمالها أو الحصول على المنفعة منها، إضافة إلى مسؤوليّته عن إصلاح ما يؤثّر على سلامة المبنى، أو ما كان سببه غير ظاهر للمستأجر حال الاستئجار، وهي على سبيل المثال لا الحصر:</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">1/1/6</div><div contenteditable="true">تهريب الماء داخل الجدران أو الأسقف، ما لم يكن السّبب في ذلك خللًا في أنابيب الماء الخارجيّة، أو سوء الاستعمال من المستأجر.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">2/1/6</div><div contenteditable="true">هبوط في الأسقف أو الأرضيات أو التّصدّعات الجوهريّة في البناء، والتي تؤثّر على سلامة المبنى ما لم يكن المستأجر سببًا في ذلك.</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">3/1/6</div><div contenteditable="true">خدمات الكهرباء والمياه، والمصاعد إن وجدت، وتقديم خدمات النّظافة، وغير ذلك من الخدمات المشتركة بين الوحدات العقارية .</div></div>
+  <div class="clause-item sub-clause"><div class="clause-num">4/1/6</div><div contenteditable="true">صيانة الأجهزة والأدوات الواردة في البند رقم 9 من العقد.</div></div>
+  <div class="clause-item"><div class="clause-num">2/6</div><div contenteditable="true">في حال عدم التزام المؤجّر بالقيام بالصيانة اللازمة الواردة في الفقرة (1/1/6) من هذه المادة، خلال خمسة أيام عمل، فيجوز للمستأجر التقدّم لإيجار بتقرير فني من مقيم معتمد يثبت الحاجة لذلك، ويحق له القيام بالإصلاحات اللازمة على حساب المؤجّر والرجوع عليه وفق التقرير الفني.</div></div>
+  <div class="clause-item"><div class="clause-num">3/6</div><div contenteditable="true">يلتزم المؤجّر بمسؤوليّته عن صحّة بيانات قراءة عداد الخدمات العامة كالمياه، والكهرباء، وأي بيانات مرتبطة بها، سواء وردت في العقد أو في طلب نقل عداد الخدمة من المؤجّر للمستأجر، كما يتحمّل أي تكاليف أو أضرار نتيجة الإدخال الخاطئ لأي من هذه البيانات .</div></div>
+  <div class="clause-item"><div class="clause-num">4/6</div><div contenteditable="true">يلتزم المؤجّر بما قد يُفرض من رسوم خدمات على الوحدات الإيجاريّة من قبل الجهات المختصّة، باستثناء ماورد في البند رقم (11).</div></div>
+
+  <div class="clause-header">المادة السابعة: الاستلام والتسليم</div>
+  <div class="clause-item"><div class="clause-num">1/7</div><div contenteditable="true">يلتزم الطرفان بإتمام إجراءات استلام وتسليم الوحدة الإيجارية، حسب النماذج المعتمدة من إيجار ووفقًا لإجراءاتها واشتراطاتها، كما يجوز لهما تحديد طرف ثالث من خلال إيجار يشرف على هذه العملية، كما يحق لأي من طرفي العقد التقدم لإيجار بطلب مقيّم معتمد لإتمام إجراءات الاستلام والتسليم، كما يقر الطرفان بأنه لا يعتد بأي إجراء للاستلام والتسليم يتم بخلاف ذلك.</div></div>
+  <div class="clause-item"><div class="clause-num">2/7</div><div contenteditable="true">اتفق الطرفان على أن أي تقارير أو بيانات يُعدّها الطرف الثالث المشار إليه في الفقرة السابقة من هذه المادة، فيما يخص تنظيم عملية الاستلام والتسليم وإثباتها، منتجة لآثارها القانونية وملزمة للطرفين، ولايجوز الاعتراض عليها إلا أمام الجهات المختصة لتسوية هذه النزاعات.</div></div>
+  <div class="clause-item"><div class="clause-num">3/7</div><div contenteditable="true">يلتزم الطرفان بالموافقة على إجراءات الاستلام والتسليم ومايرتبط بها من نماذج خلال المدة المحددة في طلب الموافقة على استكمال هذه الإجراءات، ويُقر الطرفان بأن مضي هذه المدة دون موافقة أي منهما يُعد إقرارًا بإتمام هذه الإجراءات وبالوثائق المرتبطة بها.</div></div>
+
+  <div class="clause-header">المادة الثامنة: مبلغ الضمان</div>
+  <div class="clause-item"><div class="clause-num">1/8</div><div contenteditable="true">اتفق الطرفان على الالتزام بنسبة أو مبلغ الضمان المتفق عليه، كما يوافق الطرفان على تفويض إيجار، أو أي جهة أخرى تخولها، باستلام مبلغ الضمان وحفظه لديها.</div></div>
+  <div class="clause-item"><div class="clause-num">2/8</div><div contenteditable="true">يجب إعادة مبلغ الضمان -إن وجد- للمستأجر خلال (30) يومًا من إخلاء الوحدة الإيجارية، وإتمام إجراءات الاستلام والتسليم المشار إليها في المادة السابعة من هذا العقد، وذلك بعد خصم أي مستحقات ترتبت عليه نتيجة وجود أي أضرار أو تلفيات أحدثها المستأجر بالوحدة الإيجارية، وفي هذه الحالة يتم خصم قيمة هذه المبالغ أو تكاليف إصلاح التلفيات من مبلغ الضمان المدفوع ويُرد الباقي -إن وجد- للمستأجر.</div></div>
+
+  <div class="clause-header">المادة التاسعة : أحكام عامة</div>
+  <div class="clause-item"><div class="clause-num">1/9</div><div contenteditable="true">يلتزم المؤجر أمام إيجار بسداد المقابل المالي لتوثيق العقد، ولايعفيه من ذلك وجود اتفاق مع المستأجر على تحميل المستأجر قيمة المقابل المالي.</div></div>
+  <div class="clause-item"><div class="clause-num">2/9</div><div contenteditable="true">في حال انتقال ملكيّة العقار، أو الوحدات الإيجاريّة لمالك آخر، أو تغير مالك منفعة التأجير لأي سبب، فإن هذا العقد ينتقل بكامل حقوقه والتزاماته إلى المالك الجديد، ولاينقضي أو يُفسخ إلا بموجب أحكام هذا العقد .</div></div>
+  <div class="clause-item"><div class="clause-num">3/9</div><div contenteditable="true">أي تصرفات تصدر لأي غرض بناءً على إرادة الطرفين أو أحدهما وذات علاقة بهذا العقد لن تكون منتجة لآثارها القانونية والشرعية إلا إذا تمّت بواسطة الخدمات أو الوسائل أو النماذج التي يعتمدها إيجار لهذا الغرض ووفقًا لاشتراطاتها ومتطلباتها وباللغة العربية، ويسري ذلك على جميع الإشعارات والإخطارات والمراسلات والمكاتبات والتبليغات التي يوجّهها أحد الطرفين للآخر أو للجهات الحكومية أو القضائية، حيث لن تكون منتجة لآثارها إلا إذا تمّت وفقًا لذلك.</div></div>
+  <div class="clause-item"><div class="clause-num">4/9</div><div contenteditable="true">مفوّض الطرفان إيجار بتعديل بيانات العقد في حال انتقال ملكيّة العقار أو الوحدات الإيجاريّة لمالك آخر، أو تغير مالك منفعة التأجير لأي سبب، أو في حال طرأ أي تغييرات أو تحديثات على بيانات طرفي العقد أو ممثليهما المسجلة بالجهات الرسمية ذات العلاقة.</div></div>
+  <div class="clause-item"><div class="clause-num">5/9</div><div contenteditable="true">توثق تقارير المقيم المعتمد في الشبكة</div></div>
+  <div class="footer">( 4 )</div>
+</div>
