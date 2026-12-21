@@ -184,40 +184,55 @@
       <p>TENANCY CONTRACT</p>
     </div>
     <div class="logos-block">
-      <div class="rega-box">
-        <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
-          <path d="M5 10L18 20L5 30V10Z" fill="#17a589"/>
-          <path d="M22 5L35 15H22V5Z" fill="#0d635d"/>
-          <path d="M22 35L35 25H22V35Z" fill="#17a589"/>
-          <path d="M12 5L20 15L28 5H12Z" fill="#48c9b0"/>
-          <path d="M12 35L20 25L28 35H12Z" fill="#0d635d"/>
-        </svg>
-        <div class="rega-text">
-          <div class="en-main">REGA</div>
-          <div class="ar-sub">الهيئة العامة للعقار</div>
-          <div class="en-sub">REAL ESTATE GENERAL AUTHORITY</div>
-        </div>
-      </div>
-      <div class="ejar-box">
-  <svg width="42" height="52" viewBox="0 0 120 150" fill="none" xmlns="http://w3.org">
-    <!-- الأشرطة الرمادية العلوية -->
-    <path d="M32 14L95 28V36L32 22V14Z" fill="#C2C0BF"/>
-    <path d="M32 28L75 37.5V45.5L32 36V28Z" fill="#C2C0BF"/>
-    
-    <!-- الشريط السماوي (الفيروزي الفاتح) -->
-    <path d="M22 52L95 36C98 35.3 100 33.5 100 31V42C100 44.5 98 46.3 95 47L16 64L22 52Z" fill="#3DB8C2"/>
-    
-    <!-- الشريط الأخضر المتوسط -->
-    <path d="M32 68L95 54C98 53.3 100 51.5 100 49V60C100 62.5 98 64.3 95 65L32 79V68Z" fill="#009B77"/>
-    
-    <!-- الشريط الأخضر الداكن -->
-    <path d="M32 85L95 71C98 70.3 100 68.5 100 66V77C100 79.5 98 81.3 95 82L32 96V85Z" fill="#004D40"/>
-  </svg>
-  <div class="ar" style="font-weight: 800; color: #666666; font-size: 13px; margin-top: 2px;">إيجار</div>
-  <div class="en" style="font-weight: 700; color: #666666; font-size: 11px; letter-spacing: 1px;">EJAR</div>
-</div>
+  <div class="rega-box" style="display: flex; align-items: center; gap: 10px;">
+    <!-- رمز الشعار الهندسي -->
+    <svg width="46" height="46" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- السعفتان العلويتان باللون الفيروزي الفاتح -->
+      <path d="M46 28V16L32 4H18L36 20H12L4 28H46Z" fill="#76D7C4"/>
+      <path d="M54 28V16L68 4H82L64 20H88L96 28H54Z" fill="#76D7C4"/>
+      
+      <!-- السعفتان الوسطيتان باللون الأخضر الزمردي -->
+      <path d="M46 34H26L14 46V60L32 42L46 34Z" fill="#00A88F"/>
+      <path d="M54 34H74L86 46V60L68 42L54 34Z" fill="#00A88F"/>
+      
+      <!-- الجذع الأوسط (4 قطع) باللون الأخضر الزمردي -->
+      <path d="M45 40H55L57 46H43L45 40Z" fill="#00A88F"/>
+      <path d="M42 50H58L60 56H40L42 50Z" fill="#00A88F"/>
+      <path d="M40 60H60L62 66H38L40 60Z" fill="#00A88F"/>
+      <path d="M38 70H62L64 76H36L38 70Z" fill="#00A88F"/>
+      
+      <!-- القاعدة السفلية باللون الأخضر المزرق الداكن -->
+      <path d="M6 68H24L47 91V98L6 68Z" fill="#005B66"/>
+      <path d="M94 68H76L53 91V98L94 68Z" fill="#005B66"/>
+    </svg>
+
+    <!-- النصوص باللون الكحلي الداكن -->
+    <div class="rega-text" style="text-align: right; line-height: 1.15;">
+      <div class="en-main" style="font-size: 22px; font-weight: 800; color: #003366; letter-spacing: 1px;">REGA</div>
+      <div class="ar-sub" style="font-size: 13px; font-weight: 700; color: #003366;">الهيئة العامة للعقار</div>
+      <div class="en-sub" style="font-size: 6.5px; font-weight: 700; color: #003366; letter-spacing: 0.4px;">REAL ESTATE GENERAL AUTHORITY</div>
+    </div>
   </div>
 
+  <div class="ejar-box">
+    <svg width="42" height="52" viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- الأشرطة الرمادية العلوية -->
+      <path d="M32 14L95 28V36L32 22V14Z" fill="#C2C0BF"/>
+      <path d="M32 28L75 37.5V45.5L32 36V28Z" fill="#C2C0BF"/>
+      
+      <!-- الشريط السماوي (الفيروزي الفاتح) -->
+      <path d="M22 52L95 36C98 35.3 100 33.5 100 31V42C100 44.5 98 46.3 95 47L16 64L22 52Z" fill="#3DB8C2"/>
+      
+      <!-- الشريط الأخضر المتوسط -->
+      <path d="M32 68L95 54C98 53.3 100 51.5 100 49V60C100 62.5 98 64.3 95 65L32 79V68Z" fill="#009B77"/>
+      
+      <!-- الشريط الأخضر الداكن -->
+      <path d="M32 85L95 71C98 70.3 100 68.5 100 66V77C100 79.5 98 81.3 95 82L32 96V85Z" fill="#004D40"/>
+    </svg>
+    <div class="ar" style="font-weight: 800; color: #666666; font-size: 13px; margin-top: 2px;">إيجار</div>
+    <div class="en" style="font-weight: 700; color: #666666; font-size: 11px; letter-spacing: 1px;">EJAR</div>
+  </div>
+</div>
   <div class="notice">
     يعتبر هذا العقد عقدًا موثقًا وسندًا<br>
     تنفيذيًا بموجب قرار مجلس الوزراء رقم ( ١٣١ ) وتاريخ ١٤٣٥/٤/٣ هـ
