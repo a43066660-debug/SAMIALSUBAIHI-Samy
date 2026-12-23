@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>إثبات عنوان - Address Proof (متجاوب مع الهاتف)</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #222222;
+    padding: 14px 10px 40px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 14px;
+    background-color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 8px;
+    z-index: 100;
+    width: 100%;
+    max-width: 780px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-print {
+    background-color: #0b2545;
+    color: #ffffff;
+  }
+  .btn-print:hover {
+    background-color: #163b69;
+  }
+  .btn-save-html {
+    background-color: #00857c;
+    color: #ffffff;
+  }
+  .btn-save-html:hover {
+    background-color: #006b64;
+  }
+  .btn-reset {
+    background-color: #e9ecef;
+    color: #333333;
+  }
+  .btn-reset:hover {
+    background-color: #dde1e5;
+  }
+  .edit-hint {
+    font-size: 12px;
+    color: #00857c;
+    background-color: #eef7f6;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: 500;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Editable styling */
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 3px;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    cursor: text;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  [contenteditable="true"]:hover {
+    background-color: rgba(0, 133, 124, 0.08);
+  }
+  [contenteditable="true"]:focus {
+    background-color: #fffde7;
+    box-shadow: 0 0 0 1.5px #00857c;
+  }
+
+  .document-wrapper {
+    width: 100%;
+    max-width: 780px;
+    background-color: #ffffff;
+    padding: 24px 28px 20px 28px;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  }
+  .document-card {
+    border: 1px solid #d5d9dc;
+    border-radius: 6px;
+    padding: 24px 28px 20px 28px;
+    background-color: #ffffff;
+  }
+  /* Header Section */
+  .doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: ltr;
+    margin-bottom: 20px;
+    gap: 14px;
+  }
+  .proof-meta-box {
+    border: 1px solid #c5cbd0;
+    border-radius: 4px;
+    padding: 10px 14px;
+    min-width: 285px;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    line-height: 1.9;
+  }
+  .meta-en {
+    color: #333333;
+    font-weight: 600;
+    width: 92px;
+    text-align: left;
+  }
+  .meta-val {
+    color: #222222;
+    font-weight: 600;
+    text-align: center;
+    flex: 1;
+    padding: 2px 4px;
+  }
+  .meta-ar {
+    color: #333333;
+    font-weight: 600;
+    width: 82px;
+    text-align: right;
+  }
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-text {
+    text-align: right;
+  }
+  .logo-text-ar {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0b2545;
+    line-height: 1.2;
+  }
+  .logo-text-en {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0b2545;
+    letter-spacing: 0.5px;
+  }
+  /* Title */
+  .main-title {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .main-title h1 {
+    font-size: 22px;
+    color: #00857c;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .main-title h2 {
+    font-size: 18px;
+    color: #00857c;
+    font-weight: 600;
+  }
+  /* Section Headings */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: ltr;
+    border-bottom: 1px solid #d5d9dc;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    margin-top: 8px;
+  }
+  .section-header span {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #111111;
+  }
+  /* Holder Details Rows */
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: ltr;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+    gap: 8px;
+  }
+  .label-en {
+    color: #5b7c7a;
+    width: 105px;
+    text-align: left;
+    flex-shrink: 0;
+  }
+  .label-ar {
+    color: #5b7c7a;
+    width: 105px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .name-values {
+    display: flex;
+    justify-content: space-between;
+    flex: 1;
+    padding: 0 12px;
+    font-weight: 700;
+    color: #222222;
+    font-size: 12.5px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .name-values span {
+    padding: 3px 6px;
+  }
+  .digit-boxes {
+    display: flex;
+    gap: 0;
+    direction: ltr;
+    flex-wrap: nowrap;
+  }
+  .digit-box {
+    width: 28px;
+    height: 30px;
+    border: 1px solid #b8bec4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #222222;
+    margin-left: -1px;
+    border-radius: 0 !important;
+  }
+  .digit-box:first-child {
+    margin-left: 0;
+  }
+  .reg-date-val {
+    font-weight: 700;
+    color: #222222;
+    font-size: 13px;
+    padding: 3px 8px;
+  }
+  /* Address Details */
+  .address-grid-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    direction: ltr;
+    margin-bottom: 14px;
+    gap: 12px;
+  }
+  .addr-side-left {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .addr-side-right {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    direction: rtl;
+  }
+  .field-group {
+    display: flex;
+    flex-direction: column;
+  }
+  .sub-label {
+    font-size: 11px;
+    color: #5b7c7a;
+    margin-bottom: 4px;
+  }
+  .field-text-val {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #222222;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    padding: 2px 6px;
+    min-width: 70px;
+  }
+  .city-country-row {
+    display: flex;
+    justify-content: space-between;
+    direction: ltr;
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+  .city-val-en {
+    font-size: 12.5px;
+    color: #5b7c7a;
+    margin-top: 4px;
+    padding: 2px 4px;
+  }
+  .city-val-ar {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #222222;
+    margin-top: 4px;
+    text-align: right;
+    padding: 2px 4px;
+  }
+  .country-en {
+    font-size: 12px;
+    color: #5b7c7a;
+    padding: 2px 4px;
+  }
+  .country-ar {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #222222;
+    padding: 2px 4px;
+  }
+  /* Verify Banner */
+  .verify-banner {
+    background-color: #f3f7f7;
+    border-radius: 4px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    direction: ltr;
+    margin: 18px 0 16px 0;
+  }
+  .verify-text {
+    text-align: left;
+    word-break: break-all;
+  }
+  .verify-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #5b7c7a;
+    margin-bottom: 3px;
+  }
+  .verify-url {
+    font-size: 13px;
+    color: #00857c;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 2px 4px;
+  }
+  /* Legal Notes */
+  .legal-ar {
+    direction: rtl;
+    text-align: right;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #333333;
+    margin-bottom: 12px;
+  }
+  .legal-ar strong {
+    display: block;
+    font-size: 11.5px;
+    color: #111111;
+    margin-bottom: 2px;
+  }
+  .legal-en {
+    direction: ltr;
+    text-align: left;
+    font-size: 10.5px;
+    line-height: 1.55;
+    color: #333333;
+  }
+  .legal-en strong {
+    display: block;
+    font-size: 11px;
+    color: #111111;
+    margin-bottom: 2px;
+  }
+  /* Footer */
+  .doc-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    direction: ltr;
+    margin-top: 12px;
+    padding: 0 4px;
+    font-size: 12px;
+    color: #0b2545;
+    font-weight: 600;
+  }
+  .footer-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    word-break: break-all;
+  }
+  .footer-link {
+    color: #2b4c7e;
+    text-decoration: underline;
+    font-weight: 500;
+  }
+
+  /* =========================================
+     MOBILE RESPONSIVE STYLES (Screen < 680px)
+     ========================================= */
+  @media screen and (max-width: 680px) {
+    body {
+      padding: 8px 6px 32px 6px;
+    }
+    .toolbar {
+      padding: 8px 10px;
+      gap: 6px;
+      top: 4px;
+    }
+    .btn {
+      flex: 1;
+      padding: 9px 10px;
+      font-size: 12.5px;
+    }
+    .document-wrapper {
+      padding: 10px 8px 14px 8px;
+    }
+    .document-card {
+      padding: 14px 12px 14px 12px;
+    }
+    .doc-header {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 12px;
+    }
+    .logo-area {
+      justify-content: center;
+    }
+    .proof-meta-box {
+      min-width: 100%;
+      width: 100%;
+      padding: 8px 10px;
+    }
+    .meta-row {
+      font-size: 11.5px;
+    }
+    .main-title h1 {
+      font-size: 20px;
+    }
+    .main-title h2 {
+      font-size: 16px;
+    }
+    .section-header span {
+      font-size: 13.5px;
+    }
+    .detail-row {
+      flex-wrap: wrap;
+      background-color: #fafcfc;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #eef1f3;
+      margin-bottom: 10px;
+    }
+    .label-en {
+      width: auto;
+      font-size: 11.5px;
+      order: 1;
+    }
+    .label-ar {
+      width: auto;
+      font-size: 11.5px;
+      order: 2;
+    }
+    .name-values {
+      order: 3;
+      width: 100%;
+      flex-basis: 100%;
+      padding: 6px 0 0 0;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .name-values span {
+      background-color: #ffffff;
+      border: 1px dashed #cbd3d8;
+      padding: 6px 8px;
+      width: 100%;
+    }
+    .detail-row .digit-boxes,
+    .detail-row .reg-date-val {
+      order: 3;
+      width: 100%;
+      flex-basis: 100%;
+      justify-content: center;
+      margin-top: 6px;
+    }
+    .reg-date-val {
+      text-align: center;
+      background-color: #ffffff;
+      border: 1px dashed #cbd3d8;
+      padding: 6px;
+    }
+    .digit-box {
+      width: 27px;
+      height: 32px;
+      font-size: 13.5px;
+      background-color: #ffffff;
+    }
+    .address-grid-row {
+      flex-direction: column;
+      align-items: stretch;
+      background-color: #fafcfc;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #eef1f3;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+    .addr-side-left,
+    .addr-side-right {
+      width: 100%;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .field-text-val {
+      background-color: #ffffff;
+      border: 1px dashed #cbd3d8;
+      padding: 4px 8px;
+      min-width: 110px;
+    }
+    .city-country-row {
+      background-color: #fafcfc;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #eef1f3;
+      margin-bottom: 10px;
+    }
+    .verify-banner {
+      flex-direction: column;
+      text-align: center;
+      padding: 12px 10px;
+    }
+    .verify-text {
+      text-align: center;
+    }
+    .verify-url {
+      font-size: 11.5px;
+    }
+  }
+
+  /* =========================================
+     PRINT STYLES (Restores Official A4 Layout)
+     ========================================= */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+    body {
+      background-color: #ffffff;
+      padding: 0;
+    }
+    .toolbar {
+      display: none !important;
+    }
+    .document-wrapper {
+      box-shadow: none;
+      padding: 0;
+      max-width: 100%;
+    }
+    .document-card {
+      padding: 24px 28px 20px 28px;
+    }
+    .doc-header {
+      flex-direction: row !important;
+      align-items: center !important;
+    }
+    .proof-meta-box {
+      width: auto !important;
+      min-width: 285px !important;
+    }
+    .detail-row {
+      flex-wrap: nowrap !important;
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      margin-bottom: 14px !important;
+    }
+    .label-en { width: 105px !important; order: 0 !important; }
+    .label-ar { width: 105px !important; order: 0 !important; }
+    .name-values {
+      order: 0 !important;
+      flex-direction: row !important;
+      width: auto !important;
+      padding: 0 12px !important;
+    }
+    .name-values span,
+    .reg-date-val,
+    .field-text-val {
+      border: none !important;
+      background: transparent !important;
+    }
+    .detail-row .digit-boxes,
+    .detail-row .reg-date-val {
+      order: 0 !important;
+      width: auto !important;
+      margin-top: 0 !important;
+    }
+    .address-grid-row {
+      flex-direction: row !important;
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      margin-bottom: 14px !important;
+    }
+    .addr-side-left, .addr-side-right {
+      width: auto !important;
+    }
+    .city-country-row {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+    .verify-banner {
+      flex-direction: row !important;
+    }
+    .verify-text {
+      text-align: left !important;
+    }
+    [contenteditable="true"]:hover,
+    [contenteditable="true"]:focus {
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span class="edit-hint">📱 متوافق مع شاشة الهاتف — اضغط على أي نص أو مربع لتعديله</span>
+
+    <button type="button" class="btn btn-print" onclick="window.print()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 6 2 18 2 18 9"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
+      <span>طباعة / PDF</span>
+    </button>
+
+    <button type="button" class="btn btn-save-html" onclick="downloadEditedHTML()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span>حفظ التعديلات</span>
+    </button>
+
+    <button type="button" class="btn btn-reset" onclick="resetForm()">
+      <span>إعادة ضبط</span>
+    </button>
+  </div>
+
+  <div class="document-wrapper" id="docRoot">
+    <div class="document-card">
+      
+      <!-- Header -->
+      <div class="doc-header">
+        <div class="proof-meta-box">
+          <div class="meta-row">
+            <span class="meta-en">Proof Number</span>
+            <span class="meta-val" contenteditable="true" inputmode="numeric">30156550109</span>
+            <span class="meta-ar">رقم الإثبات</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-en">Original Date</span>
+            <span class="meta-val" contenteditable="true">24/02/2025</span>
+            <span class="meta-ar">تاريخ الإصدار</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-en">Expiration Date</span>
+            <span class="meta-val" contenteditable="true">23/08/2025</span>
+            <span class="meta-ar">تاريخ الانتهاء</span>
+          </div>
+        </div>
+
+        <div class="logo-area">
+          <div class="logo-text">
+            <div class="logo-text-ar">العنوان الوطني</div>
+            <div class="logo-text-en">NATIONAL ADDRESS</div>
+          </div>
+          <svg width="52" height="52" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="30" fill="#8b1d41"/>
+            <circle cx="32" cy="32" r="24" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="110 25"/>
+            <path d="M32 14 C24.5 14 19 19.5 19 26.5 C19 35.5 32 49 32 49 C32 49 45 35.5 45 26.5 C45 19.5 39.5 14 32 14 Z" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+            <circle cx="32" cy="26.5" r="4.5" fill="#ffffff"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Main Title -->
+      <div class="main-title">
+        <h1 contenteditable="true">إثبات عنوان</h1>
+        <h2 contenteditable="true">Address Proof</h2>
+      </div>
+
+      <!-- Address Holder Details -->
+      <div class="section-header">
+        <span>Address Holder Details</span>
+        <span>بيانات صاحب العنوان</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label-en">Name</span>
+        <div class="name-values">
+          <span contenteditable="true">HANAN ABDULAZIZ MOHSEN MUSA</span>
+          <span dir="rtl" contenteditable="true">حنان عبدالعزيز محسن موسى</span>
+        </div>
+        <span class="label-ar">الاسم</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label-en">ID No.</span>
+        <div class="digit-boxes" data-group="id-no">
+          <div class="digit-box" contenteditable="true" inputmode="numeric">1</div>
+          <div class="digit-box" contenteditable="true" inputmode="numeric">0</div>
+          <div class="digit-box" contenteditable="true" inputmode="numeric">9</div>
+          <div class="digit-box" contenteditable="true" inputmode="numeric">6</div>
+          <div class="digit-box" contenteditable="true" inputmode="numeric">5</div>
+          <div class="digit-box" contenteditable="true" inputmode="numeric">8</div>
+          <div class="digit-box" contenteditable="true" inputmode="numeric">6</div>
+          <div class="digit-box" contenteditable="true" inputmode="numeric">8</div>
+          <div class="digit-box" contenteditable="true" inputmode="numeric">4</div>
+          <div class="digit-box" contenteditable="true" inputmode="numeric">1</div>
+        </div>
+        <span class="label-ar">رقم الهوية</span>
+      </div>
+
+      <div class="detail-row" style="margin-bottom: 18px;">
+        <span class="label-en">Reg. Date</span>
+        <span class="reg-date-val" contenteditable="true">25/02/2025</span>
+        <span class="label-ar">تاريخ التسجيل</span>
+      </div>
+
+      <!-- Address Details -->
+      <div class="section-header">
+        <span>Address Details</span>
+        <span>تفاصيل العنوان</span>
+      </div>
+
+      <!-- Short Address -->
+      <div class="detail-row">
+        <span class="label-en">Short Address</span>
+        <div class="digit-boxes" data-group="short-addr">
+          <div class="digit-box" contenteditable="true">R</div>
+          <div class="digit-box" contenteditable="true">C</div>
+          <div class="digit-box" contenteditable="true">N</div>
+          <div class="digit-box" contenteditable="true">D</div>
+          <div class="digit-box" contenteditable="true">2</div>
+          <div class="digit-box" contenteditable="true">4</div>
+          <div class="digit-box" contenteditable="true">6</div>
+          <div class="digit-box" contenteditable="true">7</div>
+        </div>
+        <span class="label-ar">العنوان المختصر</span>
+      </div>
+
+      <!-- Building No & Street -->
+      <div class="address-grid-row">
+        <div class="addr-side-left">
+          <div class="field-group">
+            <span class="sub-label">Building No.</span>
+            <div class="digit-boxes" data-sync="building">
+              <div class="digit-box" contenteditable="true" inputmode="numeric">7</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">6</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">4</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">2</div>
+            </div>
+          </div>
+          <div class="field-group">
+            <span class="sub-label">Street</span>
+            <div class="field-text-val" contenteditable="true">Eurayeara</div>
+          </div>
+        </div>
+
+        <div class="addr-side-right">
+          <div class="field-group">
+            <span class="sub-label">رقم المبنى</span>
+            <div class="digit-boxes" data-sync="building-ar">
+              <div class="digit-box" contenteditable="true" inputmode="numeric">7</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">6</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">4</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">2</div>
+            </div>
+          </div>
+          <div class="field-group">
+            <span class="sub-label">الشارع</span>
+            <div class="field-text-val" contenteditable="true">عريعرة</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary No & District -->
+      <div class="address-grid-row">
+        <div class="addr-side-left">
+          <div class="field-group">
+            <span class="sub-label">Secondary No.</span>
+            <div class="digit-boxes" data-sync="secondary">
+              <div class="digit-box" contenteditable="true" inputmode="numeric">9</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">1</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">1</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">8</div>
+            </div>
+          </div>
+          <div class="field-group">
+            <span class="sub-label">District</span>
+            <div class="field-text-val" contenteditable="true">Manfuhah Dist</div>
+          </div>
+        </div>
+
+        <div class="addr-side-right">
+          <div class="field-group">
+            <span class="sub-label">الرقم الفرعي</span>
+            <div class="digit-boxes" data-sync="secondary-ar">
+              <div class="digit-box" contenteditable="true" inputmode="numeric">9</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">1</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">1</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">8</div>
+            </div>
+          </div>
+          <div class="field-group">
+            <span class="sub-label">الحي</span>
+            <div class="field-text-val" contenteditable="true">حي منفوحة</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Postal Code -->
+      <div class="address-grid-row">
+        <div class="addr-side-left">
+          <div class="field-group">
+            <span class="sub-label">Postal Code</span>
+            <div class="digit-boxes" data-sync="postal">
+              <div class="digit-box" contenteditable="true" inputmode="numeric">1</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">8</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">6</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">2</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">1</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="addr-side-right">
+          <div class="field-group">
+            <span class="sub-label">الرمز البريدي</span>
+            <div class="digit-boxes" data-sync="postal-ar">
+              <div class="digit-box" contenteditable="true" inputmode="numeric">1</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">8</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">6</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">2</div>
+              <div class="digit-box" contenteditable="true" inputmode="numeric">1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- City -->
+      <div class="city-country-row">
+        <div>
+          <div class="sub-label">City</div>
+          <div class="city-val-en" contenteditable="true">RIYADH,</div>
+        </div>
+        <div style="text-align: right;">
+          <div class="sub-label">المدينة</div>
+          <div class="city-val-ar" contenteditable="true">الرياض</div>
+        </div>
+      </div>
+
+      <!-- Country -->
+      <div class="city-country-row" style="margin-bottom: 10px;">
+        <div class="country-en" contenteditable="true">KINGDOM OF SAUDI ARABIA</div>
+        <div class="country-ar" contenteditable="true">المملكة العربية السعودية</div>
+      </div>
+
+      <!-- Verification Banner -->
+      <div class="verify-banner">
+        <svg width="60" height="60" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+          <rect width="64" height="64" fill="#ffffff"/>
+          <rect x="4" y="4" width="18" height="18" fill="none" stroke="#111111" stroke-width="3"/>
+          <rect x="9" y="9" width="8" height="8" fill="#111111"/>
+          <rect x="42" y="4" width="18" height="18" fill="none" stroke="#111111" stroke-width="3"/>
+          <rect x="47" y="9" width="8" height="8" fill="#111111"/>
+          <rect x="4" y="42" width="18" height="18" fill="none" stroke="#111111" stroke-width="3"/>
+          <rect x="9" y="47" width="8" height="8" fill="#111111"/>
+          <rect x="27" y="6" width="4" height="4" fill="#111111"/>
+          <rect x="33" y="10" width="4" height="8" fill="#111111"/>
+          <rect x="26" y="18" width="6" height="4" fill="#111111"/>
+          <rect x="6" y="27" width="8" height="4" fill="#111111"/>
+          <rect x="18" y="26" width="4" height="10" fill="#111111"/>
+          <rect x="27" y="27" width="10" height="10" fill="#111111"/>
+          <rect x="42" y="27" width="6" height="4" fill="#111111"/>
+          <rect x="52" y="26" width="8" height="6" fill="#111111"/>
+          <rect x="44" y="35" width="4" height="8" fill="#111111"/>
+          <rect x="27" y="42" width="4" height="8" fill="#111111"/>
+          <rect x="34" y="46" width="8" height="4" fill="#111111"/>
+          <rect x="27" y="54" width="10" height="6" fill="#111111"/>
+          <rect x="44" y="52" width="6" height="8" fill="#111111"/>
+          <rect x="54" y="46" width="6" height="14" fill="#111111"/>
+        </svg>
+        <div class="verify-text">
+          <div class="verify-title">To Verify &nbsp; للتحقق</div>
+          <div class="verify-url" contenteditable="true">https://proof.address.gov.sa/VerifyProofNA.aspx</div>
+        </div>
+      </div>
+
+      <!-- Disclaimers -->
+      <div class="legal-ar" contenteditable="true">
+        <strong>تم إصدار هذا الإثبات إلكترونياً ولا يتطلب التوقيع عليه</strong>
+        تم إصدار هذا الإثبات بناء على طلب الموضح أعلاه، ويحظر قطعياً تقليده أو إدخال أي تعديلات عليه سواء بالإضافة أو الحذف، ويعد الإثبات لاغياً إذا شابه شيء من ذلك، كما يعرض صاحبه للمساءلة القانونية.
+      </div>
+
+      <div class="legal-en" contenteditable="true">
+        <strong>This proof has been issued electronically and does not require a signature</strong>
+        This proof has been issued upon the request of the above-named, and it is absolutely prohibited to imitate it or make any modifications to it, whether by addition or deletion, and the proof is considered void if it is marred by something, and its owner is subject to legal accountability.
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="doc-footer">
+      <div class="footer-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#00857c" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="11" fill="#00857c"/>
+          <path d="M16.5 14.2c-1 0-1.9-.2-2.8-.5-.3-.1-.6 0-.8.2l-1.6 1.6c-2.2-1.1-4-2.9-5.1-5.1l1.6-1.6c.2-.2.3-.5.2-.8-.3-.9-.5-1.8-.5-2.8 0-.4-.3-.7-.7-.7H5.2c-.4 0-.7.3-.7.7 0 7.2 5.8 13 13 13 .4 0 .7-.3.7-.7v-2.6c0-.4-.3-.7-.7-.7z" fill="#ffffff"/>
+        </svg>
+        <span contenteditable="true">19992</span>
+      </div>
+      <div class="footer-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00857c" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10"/>
+          <ellipse cx="12" cy="12" rx="4.5" ry="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+        </svg>
+        <span class="footer-link" contenteditable="true">https://splonline.com.sa/ar/national-address-1/</span>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const initialHTML = document.getElementById('docRoot').innerHTML;
+
+  document.addEventListener('input', function(e) {
+    if (e.target.classList.contains('digit-box')) {
+      const text = e.target.innerText.trim();
+      if (text.length > 1) {
+        const boxes = Array.from(e.target.parentElement.querySelectorAll('.digit-box'));
+        const startIdx = boxes.indexOf(e.target);
+        for (let i = 0; i < text.length && (startIdx + i) < boxes.length; i++) {
+          boxes[startIdx + i].innerText = text[i];
+        }
+        const nextIdx = Math.min(startIdx + text.length, boxes.length - 1);
+        boxes[nextIdx].focus();
+      } else if (text.length === 1) {
+        const next = e.target.nextElementSibling;
+        if (next && next.classList.contains('digit-box')) {
+          next.focus();
+          selectAllText(next);
+        }
+      }
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.target.classList.contains('digit-box')) {
+      if (e.key === 'Backspace' && e.target.innerText.trim() === '') {
+        const prev = e.target.previousElementSibling;
+        if (prev && prev.classList.contains('digit-box')) {
+          prev.focus();
+          selectAllText(prev);
+        }
+      } else if (e.key === 'ArrowRight') {
+        const next = e.target.nextElementSibling;
+        if (next && next.classList.contains('digit-box')) {
+          next.focus();
+          selectAllText(next);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        const prev = e.target.previousElementSibling;
+        if (prev && prev.classList.contains('digit-box')) {
+          prev.focus();
+          selectAllText(prev);
+        }
+      }
+    }
+  });
+
+  function selectAllText(el) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+
+  function resetForm() {
+    document.getElementById('docRoot').innerHTML = initialHTML;
+  }
+
+  function downloadEditedHTML() {
+    const fullHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Address_Proof_Mobile_Edited.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+</script>
+
+</body>
+</html>
