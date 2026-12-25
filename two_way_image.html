@@ -2,11 +2,10 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Background Image Processor</title>
+  <title>Two Way Silent Image Worker</title>
 </head>
 <body>
 <script>
-  // دالة يستدعيها التطبيق في الخلفية لتحويل رابط أو مسار الصورة إلى نص قصير وحفظه في Tiny_DB1
   function processAndSaveImage(imageSource) {
     if (!imageSource || imageSource.trim() === "") return;
 
@@ -35,10 +34,8 @@
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, width, height);
 
-      // إنتاج نص مضغوط خفيف وسريع
       const base64Text = canvas.toDataURL('image/jpeg', 0.6);
 
-      // إرسال النص بصمت تام إلى التطبيق لحفظه في Tiny_DB1
       if (window.AppInventor) {
         window.AppInventor.setWebViewString(base64Text);
       }
