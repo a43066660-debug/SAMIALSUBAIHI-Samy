@@ -1,278 +1,50 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html>
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>محول الصور والنصوص ثنائي الاتجاه (TinyDB)</title>
-  <style>
-    body {
-      font-family: Tahoma, Arial, sans-serif;
-      background-color: #f4f6f9;
-      margin: 0;
-      padding: 15px;
-      text-align: center;
-      color: #333;
-    }
-    .container {
-      max-width: 500px;
-      margin: auto;
-      background: #fff;
-      padding: 18px;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
-    h2 {
-      color: #0066cc;
-      margin-bottom: 12px;
-      font-size: 18px;
-    }
-    input[type="file"] {
-      display: none;
-    }
-    .btn {
-      display: inline-block;
-      background-color: #0066cc;
-      color: white;
-      padding: 11px 16px;
-      border: none;
-      border-radius: 8px;
-      font-size: 14px;
-      cursor: pointer;
-      margin: 5px 0;
-      width: 95%;
-      box-sizing: border-box;
-      font-weight: bold;
-    }
-    .btn-convert {
-      background-color: #fd7e14;
-    }
-    .btn-save {
-      background-color: #28a745;
-    }
-    .btn-load {
-      background-color: #6f42c1;
-    }
-    .btn-copy {
-      background-color: #17a2b8;
-      width: 46%;
-    }
-    .btn-clear {
-      background-color: #dc3545;
-      width: 46%;
-    }
-    textarea {
-      width: 95%;
-      height: 110px;
-      margin-top: 12px;
-      padding: 8px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 11px;
-      direction: ltr;
-      resize: vertical;
-      box-sizing: border-box;
-    }
-    img {
-      max-width: 95%;
-      max-height: 200px;
-      margin-top: 12px;
-      border-radius: 8px;
-      border: 1px solid #ddd;
-      display: none;
-    }
-    .info-text {
-      font-size: 12px;
-      color: #666;
-      margin-top: 5px;
-    }
-    .status {
-      color: #28a745;
-      font-size: 14px;
-      margin-top: 10px;
-      font-weight: bold;
-    }
-  </style>
+  <title>Background Image Processor</title>
 </head>
 <body>
-
-<div class="container">
-  <h2>تحويل الصورة إلى نص والعكس (TinyDB)</h2>
-
-  <!-- 1. اختيار صورة لتحويلها إلى نص -->
-  <label for="imageInput" class="btn">1. اختر صورة لتحويلها إلى نص قصير</label>
-  <input type="file" id="imageInput" accept="image/*">
-
-  <!-- معاينة الصورة -->
-  <br>
-  <img id="previewImage" alt="معاينة الصورة" onerror="handleImageError()">
-
-  <!-- مربع النص (للإظهار أو للّصق المباشر) -->
-  <textarea id="base64Output" oninput="autoConvertTextToImage()" placeholder="سيظهر نص الصورة هنا، أو الصق أي نص صورة لتحويله فوراً..."></textarea>
-  <div id="charCount" class="info-text"></div>
-
-  <!-- زر يدوي لتحويل النص الملصق إلى صورة -->
-  <button class="btn btn-convert" onclick="convertTextToImage()">تحويل النص الموضوع إلى صورة</button>
-
-  <!-- أزرار النسخ والمسح السريع -->
-  <div>
-    <button class="btn btn-copy" onclick="copyTextFast()">نسخ النص</button>
-    <button class="btn btn-clear" onclick="clearAll()">مسح الكل</button>
-  </div>
-
-  <!-- زر تخزين النص في Tiny_DB1 -->
-  <button class="btn btn-save" onclick="saveToTinyDB()">2. تخزين النص في Tiny_DB1</button>
-
-  <!-- زر جلب وعرض الصورة المخزنة في Tiny_DB1 -->
-  <button class="btn btn-load" onclick="requestFromTinyDB()">3. جلب وعرض الصورة من Tiny_DB1</button>
-
-  <div id="statusMsg" class="status"></div>
-</div>
-
 <script>
-  const imageInput = document.getElementById('imageInput');
-  const base64Output = document.getElementById('base64Output');
-  const previewImage = document.getElementById('previewImage');
-  const statusMsg = document.getElementById('statusMsg');
-  const charCount = document.getElementById('charCount');
+  // دالة يستدعيها التطبيق في الخلفية لتحويل رابط أو مسار الصورة إلى نص قصير وحفظه في Tiny_DB1
+  function processAndSaveImage(imageSource) {
+    if (!imageSource || imageSource.trim() === "") return;
 
-  // 1. تحويل الصورة المختارة إلى نص قصير
-  imageInput.addEventListener('change', function(event) {
-    const file = event.target.files[0];
-    if (!file) return;
+    const img = new Image();
+    img.crossOrigin = "Anonymous";
+    img.onload = function() {
+      const maxDim = 200;
+      let width = img.width;
+      let height = img.height;
 
-    statusMsg.style.color = "#0066cc";
-    statusMsg.textContent = "جاري إنشاء النص القصير...";
-
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const img = new Image();
-      img.onload = function() {
-        const maxDim = 120;
-        let width = img.width;
-        let height = img.height;
-
-        if (width > height) {
-          if (width > maxDim) {
-            height = Math.round(height * (maxDim / width));
-            width = maxDim;
-          }
-        } else {
-          if (height > maxDim) {
-            width = Math.round(width * (maxDim / height));
-            height = maxDim;
-          }
+      if (width > height) {
+        if (width > maxDim) {
+          height = Math.round(height * (maxDim / width));
+          width = maxDim;
         }
+      } else {
+        if (height > maxDim) {
+          width = Math.round(width * (maxDim / height));
+          height = maxDim;
+        }
+      }
 
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, width, height);
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, width, height);
 
-        const shortBase64 = canvas.toDataURL('image/jpeg', 0.45);
+      // إنتاج نص مضغوط خفيف وسريع
+      const base64Text = canvas.toDataURL('image/jpeg', 0.6);
 
-        base64Output.value = shortBase64;
-        previewImage.src = shortBase64;
-        previewImage.style.display = 'inline-block';
-        charCount.textContent = "عدد حروف النص: " + shortBase64.length + " حرف";
-
-        statusMsg.style.color = "#28a745";
-        statusMsg.textContent = "تم تحويل الصورة إلى نص قصير بنجاح!";
-      };
-      img.src = e.target.result;
+      // إرسال النص بصمت تام إلى التطبيق لحفظه في Tiny_DB1
+      if (window.AppInventor) {
+        window.AppInventor.setWebViewString(base64Text);
+      }
     };
-    reader.readAsDataURL(file);
-  });
-
-  // 2. تحويل تلقائي فوري عند لصق نص داخل المربع
-  function autoConvertTextToImage() {
-    const text = base64Output.value.trim();
-    charCount.textContent = text ? ("عدد حروف النص: " + text.length + " حرف") : "";
-    if (text.length > 30) {
-      convertTextToImage();
-    }
-  }
-
-  // 3. دالة تحويل النص الموجود في المربع إلى صورة
-  function convertTextToImage() {
-    const text = base64Output.value.trim();
-    if (!text) {
-      statusMsg.style.color = "#dc3545";
-      statusMsg.textContent = "الرجاء وضع نص الصورة في المربع أولاً!";
-      return;
-    }
-    const finalSrc = text.startsWith("data:image") ? text : "data:image/jpeg;base64," + text;
-    previewImage.src = finalSrc;
-    previewImage.style.display = 'inline-block';
-    charCount.textContent = "عدد حروف النص: " + text.length + " حرف";
-    statusMsg.style.color = "#28a745";
-    statusMsg.textContent = "تم تحويل النص إلى صورة بنجاح!";
-  }
-
-  function handleImageError() {
-    previewImage.style.display = 'none';
-    statusMsg.style.color = "#dc3545";
-    statusMsg.textContent = "النص المدخل غير صالح كصورة!";
-  }
-
-  // 4. تخزين النص في Tiny_DB1
-  function saveToTinyDB() {
-    const text = base64Output.value.trim();
-    if (!text) {
-      statusMsg.style.color = "#dc3545";
-      statusMsg.textContent = "لا يوجد نص لحفظه في Tiny_DB1!";
-      return;
-    }
-    if (window.AppInventor) {
-      window.AppInventor.setWebViewString("SAVE:" + text);
-      statusMsg.style.color = "#28a745";
-      statusMsg.textContent = "تم حفظ النص في Tiny_DB1 بنجاح!";
-    } else {
-      statusMsg.style.color = "#fd7e14";
-      statusMsg.textContent = "افتح الصفحة داخل التطبيق (WebViewer) للحفظ في TinyDB.";
-    }
-  }
-
-  // 5. جلب النص من Tiny_DB1
-  function requestFromTinyDB() {
-    if (window.AppInventor) {
-      window.AppInventor.setWebViewString("LOAD");
-      statusMsg.style.color = "#0066cc";
-      statusMsg.textContent = "جاري جلب الصورة من Tiny_DB1...";
-    } else {
-      statusMsg.style.color = "#fd7e14";
-      statusMsg.textContent = "افتح الصفحة داخل التطبيق (WebViewer) للجلب.";
-    }
-  }
-
-  function loadSavedImage(savedText) {
-    if (!savedText || savedText === "") {
-      statusMsg.style.color = "#dc3545";
-      statusMsg.textContent = "لا توجد صورة محفوظة في Tiny_DB1!";
-      return;
-    }
-    base64Output.value = savedText;
-    convertTextToImage();
-    statusMsg.textContent = "تم استرجاع النص من Tiny_DB1 وتحويله لصورة!";
-  }
-
-  function copyTextFast() {
-    if (!base64Output.value) return;
-    base64Output.select();
-    document.execCommand("copy");
-    statusMsg.style.color = "#28a745";
-    statusMsg.textContent = "تم نسخ النص!";
-  }
-
-  function clearAll() {
-    base64Output.value = "";
-    previewImage.src = "";
-    previewImage.style.display = 'none';
-    charCount.textContent = "";
-    statusMsg.textContent = "";
-    imageInput.value = "";
+    img.src = imageSource;
   }
 </script>
-
 </body>
 </html>
